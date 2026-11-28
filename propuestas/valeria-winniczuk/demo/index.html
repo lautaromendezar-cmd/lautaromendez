@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Boceto · Valeria Winniczuk, médica</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --bosque: #10271c; --tinta: #1b2a20; --medio: #4d5b50; --flor: #f5f6e9; --lima: #cfe06a; --cardo: #8a2f76; --hoja: #dbe7a8; }
+    html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+    body { font-family: 'Montserrat', system-ui, sans-serif; color: var(--tinta); background: var(--flor); line-height: 1.6; font-size: 17px; -webkit-font-smoothing: antialiased; }
+    img, canvas { display: block; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--cardo); outline-offset: 4px; border-radius: 4px; }
+    .ancho { width: min(1240px, 100% - 48px); margin-inline: auto; }
+    h1, h2, h3 { font-weight: 600; letter-spacing: -.04em; line-height: 1.04; text-wrap: balance; }
+    h2 { font-size: clamp(2.2rem, 5.4vw, 4.6rem); }
+
+    .aviso { background: var(--cardo); color: #fff; text-align: center; font-size: 13px; font-weight: 500; padding: 9px 20px; line-height: 1.4; }
+    nav { position: sticky; top: 0; z-index: 20; background: var(--flor); }
+    nav .ancho { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 68px; }
+    nav b { font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+    nav ul { display: flex; gap: 28px; list-style: none; font-size: 15px; font-weight: 500; }
+    nav ul a { text-decoration: none; padding: 10px 0; }
+    nav ul a:hover { text-decoration: underline; text-underline-offset: 5px; }
+    .boton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 24px; border: 0; border-radius: 999px; background: var(--lima); color: var(--bosque); font-weight: 600; text-decoration: none; transition: transform .2s; }
+    nav .boton { background: var(--bosque); color: #fff; font-size: 15px; min-height: 44px; padding: 10px 20px; white-space: nowrap; }
+    .boton:active { transform: scale(.97); }
+
+    .portada { position: relative; min-height: calc(100svh - 104px); display: flex; overflow: hidden; background: var(--bosque); color: #fff; isolation: isolate; }
+    .foto-agua { position: absolute; inset: 0; z-index: -2; }
+    .foto-agua img, .foto-agua canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .portada::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(100deg, rgb(8 26 17 / .88) 0%, rgb(8 26 17 / .66) 38%, rgb(8 26 17 / 0) 72%); }
+    .portada .ancho { padding: clamp(48px, 9vh, 110px) 0; align-self: center; }
+    .portada h1 { font-size: clamp(2.7rem, 7vw, 6.4rem); max-width: 10.5ch; }
+    .portada p { max-width: 32em; margin: 28px 0 34px; font-size: clamp(1.05rem, 1.4vw, 1.25rem); font-weight: 500; }
+
+    .voz { padding: clamp(88px, 13vw, 190px) 0; }
+    .voz blockquote { font-size: clamp(1.9rem, 5vw, 4.3rem); font-weight: 600; letter-spacing: -.04em; line-height: 1.12; max-width: 18ch; }
+    .voz p { margin: 34px 0 0 auto; max-width: 27em; color: var(--medio); }
+
+    .practicas { position: relative; min-height: 100svh; background: var(--bosque); color: #fff; overflow: hidden; isolation: isolate; display: flex; }
+    .practicas .fondos { position: absolute; inset: 0; z-index: -2; }
+    .fondos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity .9s ease, transform 1.8s cubic-bezier(.2, .7, .2, 1); }
+    .fondos img.activa { opacity: 1; transform: none; }
+    .practicas::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgb(8 26 17 / .9), rgb(8 26 17 / .68) 55%, rgb(8 26 17 / .5)); }
+    .practicas .ancho { padding: clamp(72px, 9vw, 120px) 0; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px 72px; align-items: end; }
+    .practicas h2 { grid-column: 1 / -1; font-size: clamp(1.3rem, 2vw, 1.7rem); letter-spacing: -.02em; }
+    .lista { display: flex; flex-direction: column; align-items: flex-start; }
+    .lista button { background: none; border: 0; text-align: left; font-size: clamp(2rem, 5vw, 4.5rem); font-weight: 600; letter-spacing: -.045em; line-height: 1.08; padding: 8px 0; color: rgb(255 255 255 / .68); transition: color .35s, transform .5s cubic-bezier(.2, .7, .2, 1); }
+    .lista button[aria-pressed=true] { color: var(--lima); transform: translateX(14px); }
+    .detalle { min-height: 9.5em; font-size: 1.1rem; font-weight: 500; }
+
+    .recorrido { background: var(--hoja); padding: clamp(80px, 11vw, 160px) 0; }
+    .recorrido ol { list-style: none; margin-top: clamp(40px, 6vw, 88px); }
+    .recorrido li { display: grid; grid-template-columns: 1.1fr 1fr; gap: 10px 56px; padding: 26px 0; }
+    .recorrido li:nth-child(even) { margin-left: clamp(0px, 9vw, 150px); }
+    .recorrido h3 { font-size: clamp(1.6rem, 3.2vw, 2.8rem); }
+    .recorrido li p { color: #35452f; align-self: end; }
+
+    .consulta { padding: clamp(80px, 11vw, 160px) 0; overflow: hidden; }
+    .pasos { display: grid; grid-template-columns: repeat(12, 1fr); row-gap: 56px; margin-top: clamp(40px, 6vw, 80px); }
+    .paso { grid-column: span 5; }
+    .paso:nth-child(2) { grid-column: 6 / span 6; }
+    .paso:nth-child(3) { grid-column: 3 / span 6; }
+    .paso h3 { font-size: clamp(1.5rem, 2.6vw, 2.3rem); margin-bottom: 12px; }
+    .paso p { color: var(--medio); max-width: 30em; }
+    mark { background: #ecd3e6; color: #5c1a4d; padding: 1px 7px; border-radius: 5px; font-size: .92em; }
+
+    .talleres { position: relative; background: #431039; color: #fff; overflow: hidden; isolation: isolate; }
+    .talleres > img { position: absolute; right: 0; top: 0; width: 62%; height: 100%; object-fit: cover; z-index: -2; }
+    .talleres::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, #431039 42%, rgb(67 16 57 / .55) 70%, rgb(67 16 57 / .2)); }
+    .talleres .ancho { padding: clamp(80px, 11vw, 160px) 0; }
+    .talleres p { max-width: 28em; margin: 24px 0; font-size: 1.1rem; }
+    .fecha { max-width: 28em; min-height: 6.4em; font-weight: 500; }
+    .fecha strong { display: block; font-size: 1.5rem; letter-spacing: -.02em; line-height: 1.2; margin-bottom: 6px; }
+
+    .preguntas { padding: clamp(80px, 11vw, 160px) 0; }
+    .preguntas .ancho { display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px 80px; align-items: start; }
+    details { border-bottom: 1px solid #c9d0b7; }
+    summary { cursor: pointer; padding: 22px 0; font-size: 1.2rem; font-weight: 600; letter-spacing: -.02em; list-style: none; display: flex; justify-content: space-between; gap: 20px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; font-weight: 400; font-size: 1.5rem; line-height: 1; transition: transform .3s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { padding: 0 0 24px; color: var(--medio); max-width: 34em; }
+
+    .turno { background: var(--bosque); color: #fff; padding: clamp(80px, 11vw, 150px) 0; }
+    .modos { display: flex; flex-wrap: wrap; gap: 12px; margin: 36px 0 24px; }
+    .modos button { min-height: 60px; padding: 12px 30px; border-radius: 999px; border: 2px solid var(--lima); background: transparent; color: #fff; font-size: 1.15rem; font-weight: 600; transition: background .25s, color .25s; }
+    .modos button[aria-pressed=true] { background: var(--lima); color: var(--bosque); }
+    .mensaje { max-width: 34em; font-size: 1.1rem; min-height: 3.4em; margin-bottom: 20px; }
+    .nota { font-size: 15px; color: #c5d3c0; margin-top: 18px; max-width: 34em; }
+    footer { background: #0b1c14; color: #c5d3c0; font-size: 15px; padding: 36px 0; }
+    footer mark { background: #5c1a4d; color: #fff; }
+
+    .anim .rv { opacity: 0; transform: translateY(36px); }
+    .anim .rv.ya { opacity: 1; transform: none; transition: opacity .9s ease, transform 1s cubic-bezier(.2, .7, .2, 1); }
+
+    @media (max-width: 900px) {
+      nav ul { display: none; }
+      .practicas .ancho, .recorrido li, .preguntas .ancho { grid-template-columns: 1fr; }
+      .recorrido li:nth-child(even) { margin-left: 0; }
+      .paso, .paso:nth-child(2), .paso:nth-child(3) { grid-column: 1 / -1; }
+      .paso:nth-child(2) { padding-left: 12%; }
+    }
+    @media (max-width: 700px) {
+      .ancho { width: calc(100% - 40px); }
+      nav b span { display: none; }
+      .portada::after { background: linear-gradient(180deg, rgb(8 26 17 / .86) 0%, rgb(8 26 17 / .7) 58%, rgb(8 26 17 / .1) 92%); }
+      .portada .ancho { align-self: flex-start; padding-top: 40px; }
+      .portada p { margin: 20px 0 26px; }
+      .talleres > img { width: 100%; opacity: .45; }
+      .talleres::after { background: rgb(67 16 57 / .62); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+<p class="aviso">Boceto. Los textos son de ejemplo y lo marcado en violeta lo completa Valeria.</p>
+<nav aria-label="Principal">
+  <div class="ancho">
+    <b>Valeria Winniczuk<span>, médica</span></b>
+    <ul>
+      <li><a href="#practicas">Cómo acompaño</a></li>
+      <li><a href="#recorrido">Recorrido</a></li>
+      <li><a href="#consulta">Primera consulta</a></li>
+      <li><a href="#talleres">Talleres</a></li>
+    </ul>
+    <a class="boton" href="#turno">Pedir turno</a>
+  </div>
+</nav>
+
+<main>
+  <header class="portada">
+    <div class="foto-agua" data-agua data-noche="../img/arroyo-noche.webp" data-dia="../img/arroyo-dia.webp" data-mascara="../img/mascara.png" data-foco="0.5">
+      <img src="../img/arroyo-noche.webp" width="1920" height="1080" alt="Un arroyo entre árboles" fetchpriority="high" />
+    </div>
+    <div class="ancho">
+      <h1>Una consulta que empieza por escucharte</h1>
+      <p>Soy Valeria Winniczuk, médica. Trabajo desde la medicina Ayurveda, en Mar del Plata y online.</p>
+      <a class="boton" href="#consulta">Cómo es la primera consulta</a>
+    </div>
+  </header>
+
+  <section class="voz">
+    <div class="ancho">
+      <blockquote class="rv">«acompañando a las personas a focalizar su escucha interior»</blockquote>
+      <p class="rv">Esta frase ya es tuya: está en tu web de hoy. Acá pasa a ser lo primero que alguien lee después de la portada.</p>
+    </div>
+  </section>
+
+  <section class="practicas" id="practicas">
+    <div class="fondos" aria-hidden="true">
+      <img class="activa" src="img/hoja.webp" alt="" loading="lazy" />
+      <img src="img/flor.webp" alt="" loading="lazy" />
+      <img src="img/pasto.webp" alt="" loading="lazy" />
+      <img src="img/hongos.webp" alt="" loading="lazy" />
+    </div>
+    <div class="ancho">
+      <h2>Cómo acompaño</h2>
+      <div class="lista">
+        <button type="button" aria-pressed="true" data-t="Una consulta individual, con una mirada que une la formación médica y la medicina Ayurveda. Se conversa sobre tu historia, tus hábitos y lo que hoy te trae.">Ayurveda</button>
+        <button type="button" aria-pressed="false" data-t="Un espacio para mirar cómo comés y cómo vivís, y pensar cambios graduales, posibles para vos y para tu familia.">Alimentación</button>
+        <button type="button" aria-pressed="false" data-t="Acá va tu forma de trabajar con el cuerpo: qué son estas prácticas y qué puede esperar quien llega por primera vez. Lo escribimos a partir de lo que me cuentes.">Prácticas somáticas</button>
+        <button type="button" aria-pressed="false" data-t="Lugar reservado para tu formación en trauma. Se publica cuando tengas el certificado y definas cómo presentarla.">Abordaje del trauma</button>
+      </div>
+      <p class="detalle" aria-live="polite">Una consulta individual, con una mirada que une la formación médica y la medicina Ayurveda. Se conversa sobre tu historia, tus hábitos y lo que hoy te trae.</p>
+    </div>
+  </section>
+
+  <section class="recorrido" id="recorrido">
+    <div class="ancho">
+      <h2 class="rv">De la infectología a la medicina Ayurveda</h2>
+      <ol>
+        <li class="rv"><h3>Medicina en la UBA</h3><p>Donde empieza el recorrido.</p></li>
+        <li class="rv"><h3>Infectología</h3><p>Residencia, jefatura de residencia y posgrado en Enfermedades Infecciosas en la UCA.</p></li>
+        <li class="rv"><h3>Medicina tropical en Perú</h3><p>Rotación en Lima y prácticas clínicas en Iquitos.</p></li>
+        <li class="rv"><h3>Formación en Ayurveda</h3><p>Posgrado en la Universidad Maimónides y curso en Dev Sanskriti University, en India.</p></li>
+      </ol>
+      <p class="rv" style="margin-top:32px"><mark>Datos tomados de tu web actual. Los confirmás antes de publicar.</mark></p>
+    </div>
+  </section>
+
+  <section class="consulta" id="consulta">
+    <div class="ancho">
+      <h2 class="rv">Saber cómo es ayuda a dar el primer paso</h2>
+      <div class="pasos">
+        <div class="paso rv"><h3>Elegís cómo</h3><p>Presencial en Mar del Plata u online. Pedís el turno por WhatsApp, sin contar tu motivo por mensaje.</p></div>
+        <div class="paso rv"><h3>Nos encontramos</h3><p>Qué se conversa y cuánto dura la primera consulta. <mark>Duración a completar</mark></p></div>
+        <div class="paso rv"><h3>Vemos cómo seguir</h3><p>Qué te llevás y cómo continúa el acompañamiento. <mark>Lo cuenta Valeria</mark></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="talleres" id="talleres">
+    <img src="img/cardo.webp" alt="" loading="lazy" />
+    <div class="ancho">
+      <h2 class="rv">Talleres, charlas y movimiento</h2>
+      <p>Encuentros sobre alimentación, charlas y prácticas de movimiento.</p>
+      <div class="fecha" aria-live="polite"><strong>Por ahora no hay fechas</strong>Cuando haya un encuentro nuevo, lo vas a encontrar acá.</div>
+      <button class="boton" type="button" id="ver-fecha">Ver cómo queda con una fecha</button>
+    </div>
+  </section>
+
+  <section class="preguntas">
+    <div class="ancho">
+      <h2 class="rv">Antes de tu primera consulta</h2>
+      <div>
+        <details open><summary>¿Puedo atenderme online?</summary><p>Sí. Las consultas pueden ser presenciales, en Mar del Plata, u online.</p></details>
+        <details><summary>¿Qué es la medicina Ayurveda?</summary><p><mark>La explica Valeria, con sus palabras</mark></p></details>
+        <details><summary>¿Cuánto dura la consulta y qué tengo que llevar?</summary><p><mark>Lo completa Valeria</mark></p></details>
+        <details><summary>¿Cómo se relaciona con el tratamiento que ya hago?</summary><p><mark>Respuesta médica, la redacta Valeria</mark></p></details>
+        <details><summary>¿Qué son las prácticas somáticas?</summary><p><mark>Las explica Valeria, según su formación</mark></p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="turno" id="turno">
+    <div class="ancho">
+      <h2>¿Cómo preferís la consulta?</h2>
+      <div class="modos">
+        <button type="button" aria-pressed="false" data-m="presencial, en Mar del Plata">Presencial</button>
+        <button type="button" aria-pressed="false" data-m="online">Online</button>
+      </div>
+      <p class="mensaje" aria-live="polite">Elegí una opción y mirá el mensaje que te llegaría.</p>
+      <p class="nota">En la web publicada, este paso abre tu WhatsApp. En el boceto no se envía nada.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="ancho">Valeria Winniczuk, médica. <mark>Matrícula a completar</mark> <mark>Consultorio habilitado a completar</mark></div></footer>
+
+<script>
+(() => {
+  const todos = (s, r = document) => [...r.querySelectorAll(s)];
+  const marcar = (bs, b) => bs.forEach(x => x.setAttribute('aria-pressed', x === b));
+
+  const bs = todos('.lista button'), fotos = todos('.fondos img'), det = document.querySelector('.detalle');
+  bs.forEach((b, i) => b.addEventListener('click', () => {
+    marcar(bs, b);
+    fotos.forEach((f, k) => f.classList.toggle('activa', k === i));
+    det.textContent = b.dataset.t;
+  }));
+
+  const fecha = document.querySelector('.fecha'), bf = document.getElementById('ver-fecha'), sin = fecha.innerHTML;
+  let con = false;
+  bf.addEventListener('click', () => {
+    con = !con;
+    fecha.innerHTML = con ? '<strong>Taller de alimentación</strong>Fecha, lugar y forma de inscripción. Este taller es un ejemplo.' : sin;
+    bf.textContent = con ? 'Ver cómo queda sin fechas' : 'Ver cómo queda con una fecha';
+  });
+
+  const ms = todos('.modos button'), men = document.querySelector('.mensaje');
+  ms.forEach(b => b.addEventListener('click', () => {
+    marcar(ms, b);
+    men.textContent = '«Hola Valeria, quisiera pedir un turno para una consulta ' + b.dataset.m + '.»';
+  }));
+
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('ya'); io.unobserve(e.target); }
+    }), { threshold: .12 });
+    todos('.rv').forEach(el => io.observe(el));
+    document.documentElement.classList.add('anim');
+  }
+})();
+</script>
+<script src="../agua.js" defer></script>
+<script src="/propuestas/_visto.js" data-p="valeria-winniczuk" data-n="Valeria Winniczuk" data-e="boceto" defer></script>
+</body>
+</html>
