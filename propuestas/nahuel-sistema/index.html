@@ -265,6 +265,37 @@
     .pc-suma { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: var(--soft); border-radius: 6px; padding: 9px 10px; font-size: 11.5px; color: var(--mid); }
     .pc-suma b { color: var(--ink); font-weight: 560; }
 
+    /* De lo hablado al sistema */
+    .hab-h, .hab-f { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 40px; }
+    .hab-h { font-size: 12.5px; font-weight: 520; color: var(--dim); padding-bottom: 10px; border-bottom: 1px solid var(--line-strong); }
+    .hab-g { font-size: 13px; font-weight: 560; color: var(--ink); padding: 26px 0 10px; }
+    .hab-f { padding: 13px 0; border-top: 1px solid var(--line); font-size: 15px; line-height: 1.5; }
+    .hab-f p:first-child { color: var(--ink); }
+    .hab-f p:last-child { color: var(--mid); }
+    .hab-pie { font-size: 14px; color: var(--mid); margin-top: 26px; max-width: 660px; }
+
+    /* Qué cambia en cada paso */
+    .cambia { margin-top: 18px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); padding: 12px 14px; font-size: 14px; font-variant-numeric: tabular-nums; }
+    .cambia > b { display: block; font-size: 12.5px; font-weight: 560; color: var(--ink); margin-bottom: 4px; }
+    .cambia div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 5px 0; color: var(--text); }
+    .cambia div + div { border-top: 1px solid var(--line); }
+    .cambia em { font-style: normal; font-weight: 560; color: var(--ink); white-space: nowrap; }
+    .cambia em s { font-weight: 400; color: var(--dim); }
+
+    /* Quién usa cada pantalla */
+    .app-quien { display: none; font-size: 15px; color: var(--mid); max-width: 780px; margin-bottom: 18px; }
+    .app-quien.is-on { display: block; }
+    .app-quien b { color: var(--ink); font-weight: 560; }
+    .roles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .rol { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 20px; font-size: 14px; line-height: 1.5; color: var(--mid); }
+    .rol > b { display: block; font-size: 16px; font-weight: 560; color: var(--ink); }
+    .rol > small { display: block; font-size: 12.5px; color: var(--dim); }
+    .rol dt { font-size: 12.5px; font-weight: 560; color: var(--ink); margin-top: 14px; }
+    .fuera { list-style: none; border: 1px solid var(--line); border-radius: 8px; background: var(--card); max-width: 860px; }
+    .fuera li { display: grid; grid-template-columns: 240px 1fr; gap: 4px 20px; padding: 14px 20px; font-size: 14.5px; color: var(--mid); }
+    .fuera li + li { border-top: 1px solid var(--line); }
+    .fuera b { font-weight: 560; color: var(--ink); }
+
     /* Funciones */
     .areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .area { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 20px; }
@@ -324,7 +355,13 @@
 
     @media (max-width: 1139px) { .app-cols, .app-cols.is-ficha, .app-cols.is-par { grid-template-columns: 1fr; } }
     @media (max-width: 1000px) { .app-t .x-m { display: none; } }
+    @media (max-width: 1000px) { .roles { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 860px) {
+      .hab-h { display: none; }
+      .hab-f { grid-template-columns: 1fr; }
+      .hab-f p:first-child { font-weight: 560; }
+      .hab-g { border-top: 1px solid var(--line-strong); }
+      .fuera li { grid-template-columns: 1fr; }
       .paso { grid-template-columns: 1fr; gap: 24px; padding: 36px 0; }
       .paso:nth-child(even) .paso-txt { order: 0; }
       .areas { grid-template-columns: 1fr; }
@@ -350,7 +387,7 @@
       .hero { padding: 48px 0 44px; }
       section { padding: 52px 0; }
       h2 { font-size: 25px; }
-      .pruebas, .need-grid { grid-template-columns: 1fr; }
+      .pruebas, .need-grid, .roles { grid-template-columns: 1fr; }
       .semanas li { grid-template-columns: 1fr; gap: 2px; }
       .costo-precio, .costo-pagos { padding: 22px 18px; }
       .costo-valor { font-size: 36px; }
@@ -393,7 +430,7 @@
   <header class="hero fade">
     <div class="eyebrow">Propuesta para LaTiNa y Centenaria</div>
     <h1>Sistema de pedidos, stock y cuentas corrientes</h1>
-    <p class="hero-sub">Cómo funciona, cómo se ven las pantallas, cuánto tarda, cómo lo probamos y cuánto sale.</p>
+    <p class="hero-sub">Armada con lo que me contaste en la charla del 25 de noviembre y con tus respuestas del 27. Cómo funciona, cómo se ven las pantallas, quién usa cada una, cuánto tarda, cómo lo probamos y cuánto sale.</p>
     <div class="hero-meta">
       <div class="hero-meta-item"><label>Preparado para</label><span>Nahuel</span></div>
       <div class="hero-meta-item"><label>Preparado por</label><span>Lautaro Méndez</span></div>
@@ -402,12 +439,54 @@
   </header>
 </div>
 
+<div class="wrap">
+  <section class="fade" style="padding-top:0">
+    <div class="eyebrow">De dónde sale</div>
+    <h2>Lo que me dijiste y cómo queda en el sistema</h2>
+    <p class="section-intro">Fui anotando cada cosa que hablamos. Revisalo: si algo no es así, lo corregimos ahora, antes de construir.</p>
+    <div class="hab">
+      <div class="hab-h"><span>Lo que me dijiste</span><span>Cómo queda</span></div>
+      <div class="hab-g">Pedidos</div>
+      <div class="hab-f"><p>La vendedora levanta los pedidos en la calle y hoy los manda al grupo de WhatsApp.</p><p>Los carga en el celular y entran directo a la oficina. El grupo y el Excel del repartidor dejan de hacer falta.</p></div>
+      <div class="hab-f"><p>Le tiene que hacer la cuenta sola: el valor de cada producto y el total del pedido.</p><p>Elige cliente y cantidades; el precio y el total salen solos.</p></div>
+      <div class="hab-f"><p>Los pedidos que tomás vos y los de la oficina van por el mismo camino.</p><p>Se cargan con la misma pantalla y siguen los mismos pasos.</p></div>
+      <div class="hab-f"><p>Si la vendedora se equivoca (10 amarillas en vez de 10 blancas), se tiene que corregir fácil.</p><p>Se anula y se hace de nuevo.</p></div>
+      <div class="hab-g">Precios</div>
+      <div class="hab-f"><p>Tres listas según el tipo de cliente: Distribuidora, Matero y Comercio de la ciudad.</p><p>Cada cliente tiene su tipo y con eso el sistema ya sabe qué lista usar.</p></div>
+      <div class="hab-f"><p>A algunos clientes que compran toda la semana les hacés un precio diferenciado.</p><p>Precio especial por cliente, y además se puede cambiar el precio a mano en un pedido.</p></div>
+      <div class="hab-g">Remitos y stock</div>
+      <div class="hab-f"><p>Son notas de pedido comunes, sin nada fiscal.</p><p>Remito interno, sin facturación.</p></div>
+      <div class="hab-f"><p>El remito sale impreso de la oficina, con una copia para el repartidor.</p><p>La oficina lo pasa a remito con un clic y se imprime original y copia.</p></div>
+      <div class="hab-f"><p>Al hacerse el remito tiene que descontar del stock y cargarse como venta.</p><p>En ese momento baja el stock y el importe va a la cuenta del cliente.</p></div>
+      <div class="hab-f"><p>Si en el comercio rechazan el pedido o agregan producto, se hace un remito manual y se anula el del sistema.</p><p>Al anular, el stock y la deuda vuelven atrás solos. Después la oficina carga el remito que corresponde.</p></div>
+      <div class="hab-f"><p>Querés poder sumar productos más adelante, por ejemplo una mayonesa.</p><p>Los productos y las presentaciones los agregás vos, sin depender de mí.</p></div>
+      <div class="hab-g">Cuentas corrientes y cobros</div>
+      <div class="hab-f"><p>Todos los clientes van en cuenta corriente, aunque paguen en el momento.</p><p>Cada remito se carga en la cuenta. Si paga al recibir, el pago se anota en la rendición y el saldo queda en cero.</p></div>
+      <div class="hab-f"><p>La cuenta es por cliente, no por yerba.</p><p>Una sola cuenta por cliente, con LaTiNa y Centenaria juntas.</p></div>
+      <div class="hab-f"><p>No pagan boleta contra boleta: van pagando a medida que tienen la plata.</p><p>Cada pago baja el saldo total del cliente. No hay que elegir a qué boleta va.</p></div>
+      <div class="hab-f"><p>El repartidor cobra, en efectivo o por transferencia, y rinde en la oficina al final del día.</p><p>Sigue igual. La oficina carga la rendición: quién pagó, cuánto y cómo.</p></div>
+      <div class="hab-f"><p>El repartidor tiene que saber qué debe el cliente cuando llega al negocio.</p><p>Lo ve en su celular: los pedidos que levantó la vendedora y la cuenta de esos clientes. Solo consulta.</p></div>
+      <div class="hab-g">Lo que ves vos</div>
+      <div class="hab-f"><p>Saber cuánto tenés de cada cosa y qué se vendió, y apretar un botón para ver quién te debe.</p><p>Tu resumen: ventas del día y del mes, stock por producto y la lista de deudores.</p></div>
+      <div class="hab-f"><p>Vos ves todo y el resto, la parte operativa, cada uno con su clave.</p><p>Un usuario por persona. Más abajo está qué ve cada uno.</p></div>
+      <div class="hab-g">Lo que no hablamos y sumo por experiencia</div>
+      <div class="hab-f"><p>Corregir el stock a mano.</p><p>Cuando el conteo del depósito no coincide con el sistema, se ajusta y queda anotado.</p></div>
+      <div class="hab-f"><p>Ver los movimientos de cada producto.</p><p>Qué entró y qué salió, y con qué remito.</p></div>
+      <div class="hab-f"><p>Buscar remitos por cliente y entre fechas.</p><p>Para encontrar una entrega vieja sin revisar papeles.</p></div>
+      <div class="hab-f"><p>Buscador de clientes y de productos.</p><p>Con muchos clientes, una lista para elegir no alcanza.</p></div>
+      <div class="hab-f"><p>Que un pedido no se cargue dos veces.</p><p>Si se corta la señal justo al enviar, el pedido no se pierde ni se duplica.</p></div>
+      <div class="hab-f"><p>Copia de seguridad todos los días.</p><p>Los datos se guardan solos cada día.</p></div>
+    </div>
+    <p class="hab-pie">Lo de este último grupo lo aprendí con el sistema de la distribuidora de vinos que te conté: son cosas que se necesitaron apenas se empezó a usar. Si alguna no te sirve, la sacamos. El depósito de tu casa no va por separado: quedamos en manejar todo como un solo depósito.</p>
+  </section>
+</div>
+
 <div class="wrap-wide">
   <section>
     <div class="wrap" style="padding:0">
       <div class="eyebrow fade">Cómo funciona</div>
       <h2 class="fade">El recorrido de un pedido, en 5 pasos</h2>
-      <p class="section-intro fade">Así se verían las pantallas. Los productos, los clientes y los precios son de ejemplo.</p>
+      <p class="section-intro fade">Seguimos un pedido de ejemplo, el de Almacén Don Luis, desde que lo toma la vendedora hasta que lo ves en tu resumen. Los clientes, las cantidades y los precios son inventados.</p>
     </div>
 
     <div class="pasos">
@@ -421,16 +500,17 @@
             <li><svg class="ico"><use href="#i-check"/></svg>Si a ese cliente le hacés un precio especial, también lo toma.</li>
             <li><svg class="ico"><use href="#i-check"/></svg>Vos y la oficina cargan pedidos con la misma pantalla.</li>
           </ul>
+          <div class="cambia"><b>Al enviar el pedido</b><div><span>Aparece en la pantalla de la oficina</span><em>al instante</em></div><div><span>Stock y cuenta del cliente</span><em>todavía no cambian</em></div></div>
         </div>
         <div class="paso-mock">
           <div class="tel">
             <div class="tel-bar"><b>Nuevo pedido</b><span>Sofía</span></div>
             <div class="tel-body">
               <div class="m-card"><span class="m-label">Cliente</span><div class="m-row"><b>Almacén Don Luis</b><span class="m-chip">Comercio</span></div></div>
-              <div class="m-card"><div class="m-row"><div><b>Centenaria 1 kg</b><small>$4.800</small></div><span class="m-step"><i>−</i><em>6</em><i>+</i></span></div></div>
-              <div class="m-card"><div class="m-row"><div><b>Centenaria 500 g</b><small>$2.500</small></div><span class="m-step"><i>−</i><em>12</em><i>+</i></span></div></div>
+              <div class="m-card"><div class="m-row"><div><b>Centenaria Amarilla 1 kg</b><small>$4.800</small></div><span class="m-step"><i>−</i><em>6</em><i>+</i></span></div></div>
+              <div class="m-card"><div class="m-row"><div><b>Centenaria Amarilla ½ kg</b><small>$2.500</small></div><span class="m-step"><i>−</i><em>12</em><i>+</i></span></div></div>
               <div class="m-card"><div class="m-row"><div><b>LaTiNa 1 kg</b><small>$4.200</small></div><span class="m-add">+</span></div></div>
-              <div class="m-card"><div class="m-row"><div><b>LaTiNa 500 g</b><small>$2.200</small></div><span class="m-step"><i>−</i><em>10</em><i>+</i></span></div></div>
+              <div class="m-card"><div class="m-row"><div><b>LaTiNa ½ kg</b><small>$2.200</small></div><span class="m-step"><i>−</i><em>10</em><i>+</i></span></div></div>
               <div class="m-total"><span>Total</span><b>$80.800</b></div>
               <div class="m-btn">Enviar pedido</div>
             </div>
@@ -446,15 +526,14 @@
           <ul class="ticks">
             <li><svg class="ico"><use href="#i-check"/></svg>En ese momento se descuenta el stock.</li>
             <li><svg class="ico"><use href="#i-check"/></svg>El importe se suma solo a la cuenta corriente del cliente.</li>
-            <li><svg class="ico"><use href="#i-check"/></svg>Avisa cuando un producto se está quedando sin stock.</li>
-          </ul>
+            </ul>
+          <div class="cambia"><b>Al pasar a remito el pedido de Don Luis</b><div><span>Stock de Centenaria Amarilla ½ kg</span><em><s>50</s> → 38</em></div><div><span>Cuenta de Don Luis</span><em><s>$45.500</s> → $126.300</em></div></div>
         </div>
         <div class="paso-mock">
           <div class="pc">
             <div class="pc-bar"><i></i><i></i><i></i><span>Pedidos de hoy</span></div>
             <div class="pc-body">
               <div class="pc-title"><b>Pedidos de hoy</b><span class="m-chip">3 pedidos</span></div>
-              <div class="pc-aviso">Centenaria 500 g: quedan 38 paquetes</div>
               <div>
                 <div class="pc-fila"><div><b>Almacén Don Luis</b><small>Cargó Sofía · $80.800</small></div><div class="der"><span class="pc-btn">Pasar a remito</span></div></div>
                 <div class="pc-fila"><div><b>Autoservicio El Ceibo</b><small>R-0132 · $142.500</small></div><div class="der"><span class="m-chip">Impreso</span></div></div>
@@ -469,12 +548,13 @@
         <div class="paso-txt">
           <div class="paso-num"><i>3</i>El repartidor</div>
           <h3>Lleva el pedido y la cuenta en el bolsillo</h3>
-          <p>Desde su celular ve lo que tiene que entregar y cuánto debe cada cliente que visita. Es lo que me pediste hoy.</p>
+          <p>Desde su celular ve lo que tiene que entregar y cuánto debe cada cliente que visita. Es lo que me pediste el 27.</p>
           <ul class="ticks">
-            <li><svg class="ico"><use href="#i-check"/></svg>Solo ve los clientes de sus entregas, no el resto.</li>
-            <li><svg class="ico"><use href="#i-check"/></svg>Es de consulta: no puede cambiar nada.</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Solo ve los pedidos que levantó la vendedora y la cuenta de esos clientes.</li>
+            <li><svg class="ico"><use href="#i-check"/></svg>Es de consulta: no carga cobros ni cambia pedidos.</li>
             <li><svg class="ico"><use href="#i-check"/></svg>Si el cliente rechaza el pedido o suma algo, hace el remito manual y en la oficina se corrige.</li>
           </ul>
+          <div class="cambia"><b>Al entregar</b><div><span>Lleva el remito</span><em>impreso en la oficina</em></div><div><span>Stock y cuenta del cliente</span><em>no cambian</em></div></div>
         </div>
         <div class="paso-mock">
           <div class="tel">
@@ -507,6 +587,7 @@
             <li><svg class="ico"><use href="#i-check"/></svg>No hay que ver a qué boleta corresponde cada pago.</li>
             <li><svg class="ico"><use href="#i-check"/></svg>El total rendido queda a la vista para controlar la plata.</li>
           </ul>
+          <div class="cambia"><b>Al cargar el pago de Don Luis</b><div><span>Pagó en efectivo</span><em>$50.000</em></div><div><span>Cuenta de Don Luis</span><em><s>$126.300</s> → $76.300</em></div></div>
         </div>
         <div class="paso-mock">
           <div class="pc">
@@ -545,10 +626,10 @@
               </div>
               <div class="m-card">
                 <span class="m-label">Stock</span>
-                <div class="m-mov"><span>Centenaria 1 kg</span><span>420</span></div>
-                <div class="m-mov"><span>Centenaria 500 g</span><span class="m-chip is-warn">38 · bajo</span></div>
+                <div class="m-mov"><span>Centenaria Amarilla 1 kg</span><span>420</span></div>
+                <div class="m-mov"><span>Centenaria Amarilla ½ kg</span><span>38</span></div>
                 <div class="m-mov"><span>LaTiNa 1 kg</span><span>310</span></div>
-                <div class="m-mov"><span>LaTiNa 500 g</span><span>264</span></div>
+                <div class="m-mov"><span>LaTiNa ½ kg</span><span>264</span></div>
               </div>
               <div class="m-card">
                 <span class="m-label">Quién me debe</span>
@@ -567,8 +648,8 @@
 <section class="alt fade">
   <div class="app-wrap">
     <div class="eyebrow">En la computadora</div>
-    <h2>Así se ve en la oficina</h2>
-    <p class="section-intro">El mismo sistema, en pantalla grande. Tocá cada solapa para recorrerlo.</p>
+    <h2>Las 7 pantallas de la computadora</h2>
+    <p class="section-intro">El mismo sistema, en pantalla grande. Tocá cada solapa: arriba de la pantalla dice para qué es.</p>
     <div class="app-tabs" role="tablist" aria-label="Pantallas del sistema">
       <button class="app-tab is-on" data-v="pedidos" role="tab" aria-selected="true">Pedidos</button>
       <button class="app-tab" data-v="remitos" role="tab" aria-selected="false">Remitos</button>
@@ -578,6 +659,13 @@
       <button class="app-tab" data-v="precios" role="tab" aria-selected="false">Precios</button>
       <button class="app-tab" data-v="resumen" role="tab" aria-selected="false">Resumen</button>
     </div>
+    <p class="app-quien is-on" data-view="pedidos"><b>La usa la oficina.</b> Acá entran los pedidos de la vendedora, los tuyos y los que se cargan en la oficina. La pantalla muestra el pedido de Don Luis justo antes de pasarlo a remito.</p>
+    <p class="app-quien" data-view="remitos"><b>La usa la oficina, antes de que salga el reparto.</b> Cada remito se imprime con original y copia. Si en el comercio rechazan o agregan algo, acá se anula y se carga el que corresponde: el stock y la deuda se corrigen solos.</p>
+    <p class="app-quien" data-view="rendicion"><b>La usa la oficina, al final del día.</b> Cuando el repartidor rinde, se anota cuánto pagó cada cliente y cómo.</p>
+    <p class="app-quien" data-view="stock"><b>Cuánto hay de cada producto.</b> Los remitos bajan el stock solos y la mercadería que llega se carga como ingreso.</p>
+    <p class="app-quien" data-view="cuentas"><b>Una cuenta por cliente.</b> Todo lo que compró y lo que pagó, con LaTiNa y Centenaria juntas. Cada pago baja el saldo total, sin elegir boleta.</p>
+    <p class="app-quien" data-view="precios"><b>Las 3 listas y los precios especiales.</b> Cada cliente toma la lista de su tipo, salvo que tenga un precio especial.</p>
+    <p class="app-quien" data-view="resumen"><b>Tu pantalla.</b> Ventas del día y del mes, stock de cada producto y quién te debe.</p>
     <div class="app">
       <div class="app-bar"><i></i><i></i><i></i><span class="app-url">Sistema · LaTiNa y Centenaria</span></div>
       <div class="app-grid">
@@ -591,7 +679,7 @@
           </nav>
           <div class="app-grupo">Control</div>
           <nav class="app-nav">
-            <button data-v="stock"><svg class="ico"><use href="#i-box"/></svg>Stock<span class="app-badge is-warn">1</span></button>
+            <button data-v="stock"><svg class="ico"><use href="#i-box"/></svg>Stock</button>
             <button data-v="cuentas"><svg class="ico"><use href="#i-wallet"/></svg>Cuentas corrientes</button>
             <button data-v="precios"><svg class="ico"><use href="#i-tag"/></svg>Precios</button>
             <button data-v="resumen"><svg class="ico"><use href="#i-chart"/></svg>Resumen</button>
@@ -621,7 +709,7 @@
                       <tr class="grp"><td colspan="4">Hoy</td></tr>
                       <tr class="is-sel"><td><b>Almacén Don Luis</b><small>Comercio</small></td><td class="x-m">Sofía · 10:42</td><td class="n">$80.800</td><td><span class="st is-warn">Sin remito</span></td></tr>
                       <tr><td><b>Autoservicio El Ceibo</b><small>Comercio</small></td><td class="x-m">Sofía · 9:15</td><td class="n">$142.500</td><td><span class="st">R-0132</span></td></tr>
-                      <tr><td><b>Distribuidora del Litoral</b><small>Distribuidora</small></td><td class="x-m">Nahuel · 8:50</td><td class="n">$612.000</td><td><span class="st">R-0131</span></td></tr>
+                      <tr><td><b>Distribuidora del Litoral</b><small>Distribuidora</small></td><td class="x-m">Sofía · 8:50</td><td class="n">$612.000</td><td><span class="st">R-0131</span></td></tr>
                       <tr class="grp"><td colspan="4">Ayer</td></tr>
                       <tr class="is-old"><td><b>Distribuidora Río Uruguay</b><small>Distribuidora</small></td><td class="x-m">Nahuel · 16:20</td><td class="n">$404.500</td><td><span class="st is-off">R-0130</span></td></tr>
                       <tr class="is-old"><td><b>Mercadito San José</b><small>Comercio</small></td><td class="x-m">Sofía · 12:05</td><td class="n">$118.000</td><td><span class="st is-off">R-0129</span></td></tr>
@@ -634,14 +722,13 @@
                   <div class="app-box-t"><span>Pedido de las 10:42</span><span>Cargó Sofía</span></div>
                   <div class="app-det">
                     <div class="app-det-h"><b>Almacén Don Luis</b><small>San Martín 450 · Lista Comercio de la ciudad</small></div>
-                    <div class="lin"><span>6 × Centenaria 1 kg</span><span>$28.800</span><small>$4.800 c/u</small></div>
-                    <div class="lin"><span>12 × Centenaria 500 g</span><span>$30.000</span><small>$2.500 c/u</small></div>
-                    <div class="lin"><span>10 × LaTiNa 500 g</span><span>$22.000</span><small>$2.200 c/u</small></div>
+                    <div class="lin"><span>6 × Centenaria Amarilla 1 kg</span><span>$28.800</span><small>$4.800 c/u</small></div>
+                    <div class="lin"><span>12 × Centenaria Amarilla ½ kg</span><span>$30.000</span><small>$2.500 c/u</small></div>
+                    <div class="lin"><span>10 × LaTiNa ½ kg</span><span>$22.000</span><small>$2.200 c/u</small></div>
                     <div class="tot"><span>Total</span><b>$80.800</b></div>
-                    <div class="app-nota"><svg class="ico"><use href="#i-box"/></svg><span><b>Hay stock de todo.</b> Centenaria 500 g queda en 38 paquetes.</span></div>
                     <div class="app-nota"><svg class="ico"><use href="#i-wallet"/></svg><span>Hoy debe <b>$45.500</b>. Con este remito pasa a <b>$126.300</b>.</span></div>
                     <span class="app-btn"><svg class="ico"><use href="#i-print"/></svg>Pasar a remito e imprimir</span>
-                    <span class="app-btn is-ghost">Editar pedido</span>
+                    <span class="app-btn is-ghost">Anular pedido</span>
                   </div>
                 </div>
               </div>
@@ -684,9 +771,9 @@
                     <table>
                       <thead><tr><th>Cant.</th><th>Producto</th><th class="n x-m">Precio</th><th class="n">Importe</th></tr></thead>
                       <tbody>
-                        <tr><td>6</td><td>Centenaria 1 kg</td><td class="n x-m">$4.800</td><td class="n">$28.800</td></tr>
-                        <tr><td>12</td><td>Centenaria 500 g</td><td class="n x-m">$2.500</td><td class="n">$30.000</td></tr>
-                        <tr><td>10</td><td>LaTiNa 500 g</td><td class="n x-m">$2.200</td><td class="n">$22.000</td></tr>
+                        <tr><td>6</td><td>Centenaria Amarilla 1 kg</td><td class="n x-m">$4.800</td><td class="n">$28.800</td></tr>
+                        <tr><td>12</td><td>Centenaria Amarilla ½ kg</td><td class="n x-m">$2.500</td><td class="n">$30.000</td></tr>
+                        <tr><td>10</td><td>LaTiNa ½ kg</td><td class="n x-m">$2.200</td><td class="n">$22.000</td></tr>
                       </tbody>
                     </table>
                     <div class="remito-t"><span>Total</span><b>$80.800</b></div>
@@ -728,16 +815,15 @@
                 <div><b>Stock</b><small>Un depósito · cantidades en paquetes</small></div>
                 <div class="app-acc"><span class="app-btn is-ghost">Ajustar stock</span><span class="app-btn">+ Ingreso de mercadería</span></div>
               </div>
-              <div class="app-aviso">Centenaria 500 g está por debajo del mínimo: quedan 38 paquetes.</div>
               <div class="app-cols">
                 <div class="app-box">
                   <table class="app-t">
-                    <thead><tr><th>Producto</th><th class="n">En depósito</th><th class="n x-m">Salió hoy</th><th class="x-m" style="width:20%">Nivel</th><th>Estado</th></tr></thead>
+                    <thead><tr><th>Producto</th><th class="n">En depósito</th><th class="n x-m">Salió hoy</th><th class="x-m" style="width:24%">Nivel</th></tr></thead>
                     <tbody>
-                      <tr><td><b>Centenaria 1 kg</b><small>Mínimo 100</small></td><td class="n">420</td><td class="n x-m">96</td><td class="x-m"><div class="nivel"><i style="width:84%"></i></div></td><td><span class="st">Bien</span></td></tr>
-                      <tr><td><b>Centenaria 500 g</b><small>Mínimo 60</small></td><td class="n baja">38</td><td class="n x-m">62</td><td class="x-m"><div class="nivel is-warn"><i style="width:9%"></i></div></td><td><span class="st is-warn">Bajo</span></td></tr>
-                      <tr><td><b>LaTiNa 1 kg</b><small>Mínimo 100</small></td><td class="n">310</td><td class="n x-m">54</td><td class="x-m"><div class="nivel"><i style="width:62%"></i></div></td><td><span class="st">Bien</span></td></tr>
-                      <tr><td><b>LaTiNa 500 g</b><small>Mínimo 60</small></td><td class="n">264</td><td class="n x-m">41</td><td class="x-m"><div class="nivel"><i style="width:53%"></i></div></td><td><span class="st">Bien</span></td></tr>
+                      <tr><td><b>Centenaria Amarilla 1 kg</b></td><td class="n">420</td><td class="n x-m">96</td><td class="x-m"><div class="nivel"><i style="width:84%"></i></div></td></tr>
+                      <tr><td><b>Centenaria Amarilla ½ kg</b></td><td class="n">38</td><td class="n x-m">62</td><td class="x-m"><div class="nivel"><i style="width:9%"></i></div></td></tr>
+                      <tr><td><b>LaTiNa 1 kg</b></td><td class="n">310</td><td class="n x-m">54</td><td class="x-m"><div class="nivel"><i style="width:62%"></i></div></td></tr>
+                      <tr><td><b>LaTiNa ½ kg</b></td><td class="n">264</td><td class="n x-m">41</td><td class="x-m"><div class="nivel"><i style="width:53%"></i></div></td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -748,7 +834,7 @@
                       <tr><td><b>Remito R-0133</b><small>Hoy · Almacén Don Luis</small></td><td class="n">− 28</td></tr>
                       <tr><td><b>Remito R-0132</b><small>Hoy · Autoservicio El Ceibo</small></td><td class="n">− 45</td></tr>
                       <tr><td><b>Remito R-0131</b><small>Hoy · Distribuidora del Litoral</small></td><td class="n">− 180</td></tr>
-                      <tr><td><b>Ingreso de mercadería</b><small>25/11 · Centenaria 1 kg</small></td><td class="n">+ 600</td></tr>
+                      <tr><td><b>Ingreso de mercadería</b><small>25/11 · Centenaria Amarilla 1 kg</small></td><td class="n">+ 600</td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -776,10 +862,9 @@
                   </table>
                 </div>
                 <div>
-                  <div class="app-kpis" style="grid-template-columns:repeat(3,1fr)">
+                  <div class="app-kpis" style="grid-template-columns:repeat(2,1fr)">
                     <div class="app-kpi is-neg"><span>Saldo de Don Luis</span><b>$76.300</b><small>LaTiNa y Centenaria juntas</small></div>
                     <div class="app-kpi"><span>Último pago</span><b>$50.000</b><small>Hoy · efectivo</small></div>
-                    <div class="app-kpi"><span>Compró este mes</span><b>$142.800</b><small>2 remitos</small></div>
                   </div>
                   <div class="app-box">
                     <div class="app-box-t"><span>Almacén Don Luis · movimientos</span><span>San Martín 450</span></div>
@@ -800,7 +885,7 @@
             <!-- PRECIOS -->
             <div class="app-view" data-view="precios">
               <div class="app-head">
-                <div><b>Precios</b><small>Una lista por tipo de cliente · precio por paquete</small></div>
+                <div><b>Precios</b><small>Una lista por tipo de cliente</small></div>
                 <div class="app-acc"><span class="app-btn">Editar precios</span></div>
               </div>
               <div class="app-cols">
@@ -809,11 +894,11 @@
                     <thead><tr><th>Producto</th><th class="n">Distribuidora</th><th class="n">Matero</th><th class="n">Comercio</th></tr></thead>
                     <tbody>
                       <tr class="grp"><td colspan="4">Centenaria</td></tr>
-                      <tr><td><b>Centenaria 1 kg</b></td><td class="n">$4.100</td><td class="n">$4.400</td><td class="n">$4.800</td></tr>
-                      <tr><td><b>Centenaria 500 g</b></td><td class="n">$2.150</td><td class="n">$2.300</td><td class="n">$2.500</td></tr>
+                      <tr><td><b>Centenaria Amarilla 1 kg</b></td><td class="n">$4.100</td><td class="n">$4.400</td><td class="n">$4.800</td></tr>
+                      <tr><td><b>Centenaria Amarilla ½ kg</b></td><td class="n">$2.150</td><td class="n">$2.300</td><td class="n">$2.500</td></tr>
                       <tr class="grp"><td colspan="4">LaTiNa</td></tr>
                       <tr><td><b>LaTiNa 1 kg</b></td><td class="n">$3.600</td><td class="n">$3.850</td><td class="n">$4.200</td></tr>
-                      <tr><td><b>LaTiNa 500 g</b></td><td class="n">$1.900</td><td class="n">$2.050</td><td class="n">$2.200</td></tr>
+                      <tr><td><b>LaTiNa ½ kg</b></td><td class="n">$1.900</td><td class="n">$2.050</td><td class="n">$2.200</td></tr>
                     </tbody>
                   </table>
                 </div>
@@ -822,7 +907,7 @@
                   <table class="app-t">
                     <tbody>
                       <tr><td><b>Kiosco La Esquina</b><small>LaTiNa 1 kg · lista $4.200</small></td><td class="n"><b>$4.000</b></td></tr>
-                      <tr><td><b>Distribuidora del Litoral</b><small>Centenaria 1 kg · lista $4.100</small></td><td class="n"><b>$3.950</b></td></tr>
+                      <tr><td><b>Distribuidora del Litoral</b><small>Centenaria Amarilla 1 kg · lista $4.100</small></td><td class="n"><b>$3.950</b></td></tr>
                     </tbody>
                   </table>
                   <div class="app-det"><div class="app-nota"><svg class="ico"><use href="#i-tag"/></svg><span>El precio especial le gana a la lista. En cada pedido también se puede cambiar a mano.</span></div></div>
@@ -834,7 +919,6 @@
             <div class="app-view" data-view="resumen">
               <div class="app-head">
                 <div><b>Resumen</b><small>Viernes 27 de noviembre</small></div>
-                <div class="app-seg" style="margin:0"><span class="is-on">Hoy</span><span>Semana</span><span>Mes</span></div>
               </div>
               <div class="app-kpis">
                 <div class="app-kpi is-neg"><span>Vendido hoy</span><b>$835.300</b><small>3 pedidos</small></div>
@@ -867,19 +951,19 @@
                   <div class="app-box-t"><span>Pedidos de hoy</span><span>3 pedidos</span></div>
                   <table class="app-t">
                     <tbody>
-                      <tr><td><b>Distribuidora del Litoral</b><small>Cargó Nahuel · R-0131</small></td><td class="n">$612.000</td></tr>
+                      <tr><td><b>Distribuidora del Litoral</b><small>Cargó Sofía · R-0131</small></td><td class="n">$612.000</td></tr>
                       <tr><td><b>Autoservicio El Ceibo</b><small>Cargó Sofía · R-0132</small></td><td class="n">$142.500</td></tr>
                       <tr><td><b>Almacén Don Luis</b><small>Cargó Sofía · R-0133</small></td><td class="n">$80.800</td></tr>
                     </tbody>
                   </table>
                 </div>
                 <div class="app-box">
-                  <div class="app-box-t"><span>Stock</span><span>1 producto bajo</span></div>
+                  <div class="app-box-t"><span>Stock</span><span>4 productos</span></div>
                   <div class="app-lista">
-                    <div><span>Centenaria 1 kg</span><b>420</b><div class="nivel"><i style="width:84%"></i></div></div>
-                    <div><span>Centenaria 500 g</span><b style="color:var(--warn)">38</b><div class="nivel is-warn"><i style="width:9%"></i></div></div>
+                    <div><span>Centenaria Amarilla 1 kg</span><b>420</b><div class="nivel"><i style="width:84%"></i></div></div>
+                    <div><span>Centenaria Amarilla ½ kg</span><b>38</b><div class="nivel"><i style="width:9%"></i></div></div>
                     <div><span>LaTiNa 1 kg</span><b>310</b><div class="nivel"><i style="width:62%"></i></div></div>
-                    <div><span>LaTiNa 500 g</span><b>264</b><div class="nivel"><i style="width:53%"></i></div></div>
+                    <div><span>LaTiNa ½ kg</span><b>264</b><div class="nivel"><i style="width:53%"></i></div></div>
                   </div>
                 </div>
               </div>
@@ -889,11 +973,25 @@
         </div>
       </div>
     </div>
-    <p class="ejemplo" style="margin-top:14px">Pantallas de muestra con datos inventados. El diseño final se ajusta con tus productos y tu forma de trabajar.</p>
+    <p class="ejemplo" style="margin-top:14px">Pantallas de muestra con datos inventados. El diseño final se ajusta con tus productos y tu forma de trabajar, y la unidad de precio (kilo, paquete o funda) sale de tus listas.</p>
   </div>
 </section>
 
 <section class="fade">
+  <div class="wrap-wide">
+    <div class="eyebrow">Quién usa qué</div>
+    <h2>Cada persona entra con su clave y ve lo suyo</h2>
+    <p class="section-intro">Como hablamos: vos ves todo y el resto, solo la parte operativa. Son unas 5 personas, cada una con su usuario.</p>
+    <div class="roles">
+      <div class="rol"><b>La vendedora</b><small>En el celular</small><dl><dt>Qué hace</dt><dd>Carga los pedidos: elige el cliente y las cantidades, ve el precio y el total, y lo envía.</dd></dl></div>
+      <div class="rol"><b>La oficina</b><small>En la computadora</small><dl><dt>Qué hace</dt><dd>Pasa los pedidos a remito y los imprime. Si hubo cambios en el comercio, anula el remito y carga el que corresponde. Al final del día carga la rendición.</dd></dl></div>
+      <div class="rol"><b>El repartidor</b><small>En el celular, solo consulta</small><dl><dt>Qué hace</dt><dd>Ve los pedidos que levantó la vendedora y la cuenta corriente de esos clientes. No carga cobros: rinde en la oficina.</dd></dl></div>
+      <div class="rol"><b>Vos</b><small>Ves todo</small><dl><dt>Qué hace</dt><dd>Ventas del día y del mes, stock de cada producto y deudores. Cargás pedidos con la misma pantalla que la vendedora.</dd></dl></div>
+    </div>
+  </div>
+</section>
+
+<section class="fade" style="padding-top:0">
   <div class="wrap-wide">
     <div class="eyebrow">Qué incluye</div>
     <h2>Todas las funciones</h2>
@@ -930,6 +1028,16 @@
         <li><svg class="ico"><use href="#i-check"/></svg>Vos ves todo.</li>
       </ul></div>
     </div>
+    <h3 style="margin-top:44px">Qué no incluye esta etapa</h3>
+    <p class="p">Lo dejo escrito para que no haya malentendidos. Cualquiera de estas cosas se puede sumar después, como una segunda etapa con su presupuesto.</p>
+    <ul class="fuera">
+      <li><b>Facturación electrónica</b><span>Los remitos son notas de pedido internas. No se conecta con ARCA.</span></li>
+      <li><b>Más de un depósito</b><span>Todo el stock se maneja como un solo depósito.</span></li>
+      <li><b>Cobros desde el celular del repartidor</b><span>El repartidor solo consulta. Los cobros se cargan en la oficina cuando rinde.</span></li>
+      <li><b>Conexión con la Tienda Nube</b><span>El sistema no se conecta con la tienda online.</span></li>
+      <li><b>Uso sin internet</b><span>Se usa con internet, desde el celular o la computadora.</span></li>
+      <li><b>App de Play Store o App Store</b><span>Se instala desde el navegador y queda con su ícono en el celular.</span></li>
+    </ul>
   </div>
 </section>
 
@@ -956,7 +1064,7 @@
     <p class="section-intro">Acá se maneja mercadería y plata, así que no se empieza a usar hasta que los números cierren.</p>
     <div class="pruebas">
       <div class="prueba"><span class="ico-box"><svg class="ico"><use href="#i-copy"/></svg></span><div><b>Una semana en paralelo con el Excel</b><span>Los mismos pedidos se cargan en los dos lados. Al final, el stock y los saldos tienen que dar igual.</span></div></div>
-      <div class="prueba"><span class="ico-box"><svg class="ico"><use href="#i-phone"/></svg></span><div><b>En sus celulares de verdad</b><span>Lo instalamos en el celular de la vendedora y de cada repartidor antes de arrancar.</span></div></div>
+      <div class="prueba"><span class="ico-box"><svg class="ico"><use href="#i-phone"/></svg></span><div><b>En sus celulares de verdad</b><span>Lo instalamos en el celular de la vendedora y del repartidor antes de arrancar.</span></div></div>
       <div class="prueba"><span class="ico-box"><svg class="ico"><use href="#i-signal"/></svg></span><div><b>Con mala señal</b><span>Si se corta la señal justo al enviar, el pedido no se pierde y no se carga dos veces.</span></div></div>
       <div class="prueba"><span class="ico-box"><svg class="ico"><use href="#i-list"/></svg></span><div><b>Saldos revisados uno por uno</b><span>El día del arranque comparamos el saldo de cada cliente contra el Excel antes de darlo por bueno.</span></div></div>
       <div class="prueba"><span class="ico-box"><svg class="ico"><use href="#i-shield"/></svg></span><div><b>Copia de seguridad todos los días</b><span>Los datos se guardan solos cada día. Si alguien borra algo por error, se recupera.</span></div></div>
@@ -1002,7 +1110,6 @@
       <div class="need"><svg class="ico"><use href="#i-users"/></svg><span>La lista de clientes<small>Con el tipo de cada uno</small></span></div>
       <div class="need"><svg class="ico"><use href="#i-file"/></svg><span>Una foto de un remito actual<small>Para que el impreso tenga lo mismo</small></span></div>
     </div>
-    <p class="p" style="margin-top:22px"><strong>Por ahora no incluye:</strong> facturación electrónica, más de un depósito, conexión con la Tienda Nube ni uso sin internet. Cualquiera de esas se puede sumar más adelante como una segunda etapa.</p>
   </section>
 </div>
 
