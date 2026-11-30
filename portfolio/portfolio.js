@@ -56,6 +56,7 @@ const PROYECTOS = [
      se ubica donde corresponda. */
   { img: 'port-lga.webp',               n: 'Legal Group Abogados',       r: 'Servicios · Landings por área',     cat: 'servicios',   url: 'https://lga-beta.vercel.app/' },
   { img: 'port-uantu-turismo.webp',     n: 'Uantu Turismo',              r: 'Turismo · Agencia',                 cat: 'turismo',     url: 'https://uantuturismo.com.ar/' },
+  { img: 'port-claudio-benitez.webp',   n: 'Claudio Benítez Entertainment', r: 'Espectáculos · Producción y booking', cat: 'servicios', url: 'https://claudiobenitez.com.ar/' },
   { img: 'port-barba.webp',             n: 'Grupo Barba',                r: 'Distribución · One-page',           cat: 'otros',       url: 'https://grupobarba.com.ar/' },
   { img: 'port-learngroup.webp',        n: 'Learn Group App',            r: 'Educación · Escuela online de IA',  cat: 'educacion',   url: 'https://learngroupapp.com/' },
   { img: 'port-fosque.webp',            n: 'Fosque',                     r: 'Servicios · Pilates Reformer',      cat: 'servicios',   url: 'https://fosque.com/' },
