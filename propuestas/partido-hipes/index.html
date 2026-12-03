@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="La web de Hispanoamericanos Por España en dos etapas, con boceto: presentación y afiliación ahora, novedades y donaciones después." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:site_name" content="Lautaro Méndez" />
+  <meta property="og:url" content="https://lautaromendez.com.ar/propuestas/partido-hipes/" />
+  <meta property="og:title" content="Propuesta para Hispanoamericanos Por España" />
+  <meta property="og:description" content="La web del partido en dos etapas. Primera etapa: 350 €." />
+  <meta property="og:image" content="https://lautaromendez.com.ar/propuestas/partido-hipes/og.jpg" />
+  <meta property="og:image:secure_url" content="https://lautaromendez.com.ar/propuestas/partido-hipes/og.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Propuesta para Hispanoamericanos Por España" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://lautaromendez.com.ar/propuestas/partido-hipes/og.jpg" />
+  <title>Propuesta — Hispanoamericanos Por España</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" />
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fbfbf9;
+      --bg-alt: #f1f2f4;
+      --card: #ffffff;
+      --ink: #15213a;
+      --text: #36404f;
+      --mid: #5f6878;
+      --dim: #8f96a3;
+      --line: #e2e4e9;
+      --accent: #1f4690;
+      --accent-dark: #163470;
+      --accent-soft: #e8eef9;
+      --sans: 'General Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    strong { color: var(--ink); font-weight: 560; }
+
+    #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--accent); z-index: 999; transition: width .1s linear; }
+
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+    .hero { padding: 80px 0 56px; }
+    .eyebrow { font-size: 13px; font-weight: 560; letter-spacing: .02em; color: var(--accent); margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(32px, 5vw, 46px); font-weight: 560; line-height: 1.1; letter-spacing: -0.025em; color: var(--ink); margin-bottom: 18px; max-width: 680px; }
+    .hero-sub { font-size: 17px; color: var(--mid); max-width: 620px; margin-bottom: 36px; }
+    .hero-meta { display: flex; gap: 20px 40px; flex-wrap: wrap; padding-top: 24px; border-top: 1px solid var(--line); }
+    .hero-meta-item label { display: block; font-size: 12px; font-weight: 500; color: var(--dim); margin-bottom: 2px; }
+    .hero-meta-item span { font-size: 15px; font-weight: 560; color: var(--ink); }
+
+    section { padding: 68px 0; }
+    section.alt { background: var(--bg-alt); }
+    h2 { font-size: 30px; font-weight: 560; letter-spacing: -0.02em; color: var(--ink); line-height: 1.2; margin-bottom: 12px; }
+    .section-intro { font-size: 16px; color: var(--mid); margin-bottom: 30px; max-width: 640px; }
+
+    /* ETAPAS */
+    .etapas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+    .etapa { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .etapa.is-now { border: 2px solid var(--accent); }
+    .etapa-head { padding: 24px 24px 20px; border-bottom: 1px solid var(--line); }
+    .etapa-when { font-size: 13px; font-weight: 560; color: var(--accent); margin-bottom: 8px; }
+    .etapa-title { font-size: 21px; font-weight: 560; letter-spacing: -0.01em; color: var(--ink); line-height: 1.25; }
+    .etapa-price { padding: 18px 24px; border-bottom: 1px solid var(--line); background: #f8f9fb; }
+    .etapa-price-value { font-size: 32px; font-weight: 560; letter-spacing: -0.02em; color: var(--ink); line-height: 1.1; }
+    .etapa-price-note { margin-top: 6px; font-size: 13.5px; color: var(--mid); }
+    .etapa-body { padding: 8px 24px 22px; flex: 1; }
+    .item { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--text); line-height: 1.45; }
+    .item:last-child { border-bottom: 0; }
+    .item b { display: block; color: var(--ink); font-weight: 560; }
+    .item span { font-size: 13.5px; color: var(--mid); }
+
+    /* BOCETO */
+    .boceto { display: grid; grid-template-columns: 1fr 230px; gap: 18px; align-items: end; margin-bottom: 26px; }
+    .boceto a { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 10px 30px rgba(21,33,58,.08); transition: transform .2s; }
+    .boceto a:hover { transform: translateY(-2px); }
+    .boceto img { display: block; width: 100%; height: auto; }
+
+    /* SEGURIDAD */
+    .filas { border-top: 1px solid var(--line); max-width: 680px; }
+    .fila { display: grid; grid-template-columns: 220px 1fr; gap: 20px; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+    .fila b { color: var(--ink); font-weight: 560; }
+    .fila span { color: var(--mid); }
+    .nota { margin-top: 22px; font-size: 15px; color: var(--mid); max-width: 640px; }
+
+    /* PAGO Y NECESITO */
+    .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .caja { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 22px 24px; }
+    .caja h3 { font-size: 17px; font-weight: 560; color: var(--ink); margin-bottom: 10px; }
+    .caja p { font-size: 15px; color: var(--mid); margin-bottom: 10px; }
+    .caja p:last-child { margin-bottom: 0; }
+
+    .cierre p { font-size: 17px; color: var(--text); margin-bottom: 24px; max-width: 600px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--accent); border-radius: 6px; padding: 13px 20px; font-size: 14.5px; font-weight: 560; color: var(--accent); text-decoration: none; background: var(--card); transition: background .15s, color .15s; }
+    .btn:hover, .btn.is-fill { background: var(--accent); color: #fff; }
+    .btn.is-fill:hover { background: var(--accent-dark); }
+
+    footer { padding: 32px 0 40px; text-align: center; font-size: 13px; color: var(--dim); border-top: 1px solid var(--line); }
+
+    .js .fade { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+    .js .fade.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .js .fade { opacity: 1; transform: none; transition: none; } }
+
+    @media (max-width: 720px) {
+      .wrap { padding: 0 16px; }
+      .hero { padding: 48px 0 40px; }
+      section { padding: 50px 0; }
+      h2 { font-size: 25px; }
+      .etapas, .dos { grid-template-columns: 1fr; }
+      .boceto { grid-template-columns: 1fr; }
+      .boceto a:first-child { display: none; }
+      .boceto a:last-child { max-width: 300px; margin: 0 auto; }
+      .fila { grid-template-columns: 1fr; gap: 2px; }
+      .etapa-head, .etapa-price, .etapa-body { padding-left: 18px; padding-right: 18px; }
+    }
+    @media print {
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      #progress { display: none; }
+      .js .fade { opacity: 1; transform: none; transition: none; }
+      .etapa, .caja { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<div class="wrap">
+  <header class="hero fade">
+    <div class="eyebrow">Propuesta para Hispanoamericanos Por España</div>
+    <h1>La web del partido, en dos etapas</h1>
+    <p class="hero-sub">Ahora, lo necesario para presentarse y sumar afiliados. Cuando tengan la cuenta bancaria, las novedades y las donaciones.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><label>Preparado para</label><span>Clod · Hispanoamericanos Por España</span></div>
+      <div class="hero-meta-item"><label>Preparado por</label><span>Lautaro Méndez</span></div>
+      <div class="hero-meta-item"><label>Primera etapa</label><span>350 €, en 2 pagos</span></div>
+    </div>
+  </header>
+</div>
+
+<div class="wrap">
+  <section class="fade" data-visto="boceto" style="padding-top:20px">
+    <div class="eyebrow">El boceto</div>
+    <h2>Así se vería</h2>
+    <p class="section-intro">Lo armé con su logo, sus colores y lo que ya publican en Instagram. Se puede recorrer y probar el formulario de afiliación (todavía no envía datos).</p>
+    <div class="boceto">
+      <a href="demo/" target="_blank" rel="noopener"><img src="vista-pc.jpg" alt="Boceto de la web de HIPES en computadora" width="1440" height="900" loading="lazy" /></a>
+      <a href="demo/" target="_blank" rel="noopener"><img src="vista-movil.jpg" alt="Boceto de la web de HIPES en el celular" width="390" height="844" loading="lazy" /></a>
+    </div>
+    <a class="btn is-fill" href="demo/" target="_blank" rel="noopener">Ver el boceto</a>
+  </section>
+</div>
+
+<section class="alt fade" data-visto="opciones">
+  <div class="wrap">
+    <div class="eyebrow">Qué incluye</div>
+    <h2>Primero lo urgente</h2>
+    <p class="section-intro">La web se hace en WordPress, así después la pueden actualizar ustedes. Cada etapa se paga <strong>la mitad para arrancar y la mitad a la entrega</strong>.</p>
+
+    <div class="etapas">
+      <article class="etapa is-now">
+        <div class="etapa-head">
+          <div class="etapa-when">Etapa 1 · ahora</div>
+          <div class="etapa-title">Presentación y afiliación</div>
+        </div>
+        <div class="etapa-price">
+          <div class="etapa-price-value">350 €</div>
+          <div class="etapa-price-note">2 pagos de 175 € · lista en 2 semanas</div>
+        </div>
+        <div class="etapa-body">
+          <div class="item"><b>Quiénes son y qué proponen</b><span>Con su logo, sus textos y sus fotos.</span></div>
+          <div class="item"><b>Su Instagram en la web</b><span>Para que quien llega vea que el partido está activo.</span></div>
+          <div class="item"><b>Formulario de contacto</b></div>
+          <div class="item"><b>Formulario de afiliación</b><span>Con la casilla de consentimiento que pide la ley.</span></div>
+          <div class="item"><b>Toda la seguridad de abajo</b><span>Incluida desde el primer día.</span></div>
+        </div>
+      </article>
+
+      <article class="etapa">
+        <div class="etapa-head">
+          <div class="etapa-when">Etapa 2 · con la cuenta abierta</div>
+          <div class="etapa-title">Novedades y donaciones</div>
+        </div>
+        <div class="etapa-price">
+          <div class="etapa-price-value">250 €</div>
+          <div class="etapa-price-note">2 pagos de 125 € · lista en 1 semana</div>
+        </div>
+        <div class="etapa-body">
+          <div class="item"><b>Sección de novedades</b><span>Las cargan ustedes desde el panel, como un blog.</span></div>
+          <div class="item"><b>Donaciones</b><span>Con los datos del donante y la transferencia a la cuenta exclusiva del partido, como pide la ley de financiación.</span></div>
+          <div class="item"><b>Aviso legal, privacidad y cookies</b><span>Los textos los pone el partido; yo los cargo y los dejo enlazados.</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="fade">
+    <div class="eyebrow">Seguridad y datos</div>
+    <h2>Lo que pide la ley</h2>
+    <p class="section-intro">No hay una norma técnica especial para webs de partidos. Lo que pesa es el RGPD: afiliarse revela una opinión política, y ese es un dato especialmente protegido. Por eso la web tiene:</p>
+    <div class="filas">
+      <div class="fila"><b>Conexión segura</b><span>El candado en el navegador: lo que se escribe viaja cifrado.</span></div>
+      <div class="fila"><b>Consentimiento explícito</b><span>Nadie se afilia sin marcar la casilla.</span></div>
+      <div class="fila"><b>Datos guardados en la web</b><span>Las solicitudes quedan en el panel, no circulando por mails.</span></div>
+      <div class="fila"><b>Doble verificación</b><span>Para entrar al panel hace falta la contraseña y un código del celular.</span></div>
+      <div class="fila"><b>Copias automáticas</b><span>Si algo se rompe, la web se recupera.</span></div>
+    </div>
+    <p class="nota">Los textos legales conviene que los revise quien lleve lo legal del partido.</p>
+  </section>
+</div>
+
+<section class="alt fade">
+  <div class="wrap">
+    <div class="dos">
+      <div class="caja">
+        <h3>Cómo se paga</h3>
+        <p>Como les quede más cómodo, en dos pagos por etapa:</p>
+        <p><strong>Transferencia en euros</strong> a mi cuenta con IBAN europeo. Desde un banco de España es como una transferencia nacional.</p>
+        <p><strong>Western Union</strong>. La comisión del envío la paga quien envía.</p>
+        <p>Les mando la factura por mail con cada pago.</p>
+      </div>
+      <div class="caja">
+        <h3>Qué necesito de ustedes</h3>
+        <p>El alojamiento contratado en IONOS, a nombre del partido. Les digo qué plan elegir.</p>
+        <p>El logo, los textos de quiénes son y las fotos que quieran usar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="fade cierre" data-visto="final">
+    <div class="eyebrow">Siguiente paso</div>
+    <h2>Cuando quieran, arrancamos</h2>
+    <p>Con el primer pago y el logo, la primera etapa está online en 2 semanas.</p>
+    <a class="btn" href="https://lautaromendez.com.ar/portfolio" target="_blank" rel="noopener">Ver trabajos anteriores</a>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">Propuesta preparada por Lautaro Méndez · 3 de diciembre de 2026 · Precios válidos por 15 días</div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    document.getElementById('progress').style.width = (h > 0 ? document.documentElement.scrollTop / h * 100 : 0) + '%';
+  });
+  const fades = document.querySelectorAll('.fade');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: 0.04 });
+    fades.forEach(el => io.observe(el));
+  } else {
+    fades.forEach(el => el.classList.add('visible'));
+  }
+</script>
+<script src="/propuestas/_visto.js" data-p="partido-hipes" data-n="Partido HIPES" defer></script>
+</body>
+</html>
