@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Google Ads — Claudio Benítez Entertainment</title>
+  <meta name="description" content="Prueba de 3 meses de Google Ads para Claudio Benítez Entertainment: datos reales de búsqueda, opciones de inversión y cómo trabajo." />
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #ffffff; --soft: #f6f5f2; --ink: #141210; --text: #36404b; --mid: #66717c; --dim: #97a0a8;
+      --line: #e6e3dc; --accent: #94702a; --accent-dark: #735518; --accent-soft: #f7f0e1;
+      --sans: 'General Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15.5px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    strong, b { color: var(--ink); font-weight: 560; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 0 28px; }
+    .verificar { }
+    body.revisar .verificar { background: #fff3a6; outline: 1px dashed #c9a400; }
+
+    header { padding: 56px 0 30px; border-bottom: 1px solid var(--line); }
+    .eyebrow { font-size: 13px; font-weight: 560; color: var(--accent); margin-bottom: 12px; letter-spacing: .02em; }
+    h1 { font-size: clamp(28px, 4.4vw, 40px); font-weight: 560; line-height: 1.12; letter-spacing: -0.025em; color: var(--ink); max-width: 760px; margin-bottom: 14px; }
+    .bajada { font-size: 16.5px; color: var(--mid); max-width: 680px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 6px 32px; margin-top: 22px; font-size: 13.5px; color: var(--mid); }
+    .meta b { font-weight: 560; }
+
+    section { padding: 36px 0; border-bottom: 1px solid var(--line); }
+    h2 { font-size: 13px; font-weight: 560; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 18px; }
+    .nota { font-size: 13.5px; color: var(--mid); margin-top: 14px; max-width: 760px; }
+
+    .cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+    .cifra .n { display: block; font-size: 34px; font-weight: 560; letter-spacing: -0.03em; color: var(--ink); line-height: 1.05; margin-bottom: 6px; }
+    .cifra p { font-size: 14px; color: var(--mid); line-height: 1.5; }
+
+    .opciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .op { border: 1px solid var(--line); border-radius: 8px; padding: 22px 22px 20px; display: flex; flex-direction: column; background: #fff; position: relative; }
+    .op.reco { border: 2px solid var(--accent); background: linear-gradient(var(--accent-soft), #fff 140px); }
+    .op .tag { position: absolute; top: -11px; left: 20px; font-size: 11.5px; font-weight: 560; padding: 2px 10px; border-radius: 999px; background: var(--accent); color: #fff; }
+    .op h3 { font-size: 18px; font-weight: 560; color: var(--ink); letter-spacing: -0.01em; margin-bottom: 4px; }
+    .op .para { font-size: 13.5px; color: var(--mid); min-height: 42px; margin-bottom: 14px; }
+    .op .total { font-size: 30px; font-weight: 560; letter-spacing: -0.03em; color: var(--ink); line-height: 1; }
+    .op .total small { font-size: 14px; font-weight: 500; color: var(--mid); letter-spacing: 0; }
+    .op .desglose { margin: 12px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--text); display: grid; gap: 4px; }
+    .op .desglose div { display: flex; justify-content: space-between; gap: 10px; }
+    .op .desglose span:last-child { font-weight: 560; color: var(--ink); white-space: nowrap; }
+    .op .trimestre { margin-top: 12px; font-size: 13px; color: var(--mid); }
+
+    .pasos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 40px; counter-reset: p; }
+    .paso { counter-increment: p; display: grid; grid-template-columns: 30px 1fr; gap: 12px; }
+    .paso::before { content: counter(p, decimal-leading-zero); font-size: 13px; font-weight: 560; color: var(--accent); padding-top: 2px; }
+    .paso b { display: block; font-size: 15.5px; margin-bottom: 2px; }
+    .paso p { font-size: 14px; color: var(--mid); }
+
+    .meses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .mes { background: var(--soft); border-radius: 8px; padding: 16px 18px; }
+    .mes b { display: block; font-size: 15px; margin-bottom: 4px; }
+    .mes p { font-size: 13.5px; color: var(--mid); }
+
+    .cierre { padding: 36px 0 56px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .cierre p { font-size: 15px; max-width: 560px; }
+    .btn { display: inline-block; padding: 13px 22px; border-radius: 6px; background: var(--accent); color: #fff; font-weight: 560; font-size: 15px; text-decoration: none; transition: background .15s; }
+    .btn:hover { background: var(--accent-dark); }
+    .firma { font-size: 13.5px; color: var(--mid); margin-top: 6px; }
+
+    @media screen and (max-width: 760px) {
+      header { padding-top: 40px; }
+      .cifras, .opciones, .pasos, .meses { grid-template-columns: minmax(0, 1fr); }
+      .op .para { min-height: 0; }
+      .opciones { gap: 22px; }
+    }
+    @media print {
+      @page { size: A4; margin: 9mm 11mm; }
+      body { font-size: 12.5px; }
+      .wrap { max-width: none; padding: 0; }
+      header { padding: 0 0 14px; }
+      h1 { font-size: 25px; }
+      .bajada { font-size: 13.5px; }
+      section { padding: 14px 0; }
+      h2 { margin-bottom: 10px; }
+      .cifra .n { font-size: 24px; }
+      .op { padding: 14px; } .op .total { font-size: 22px; } .op .para { min-height: 0; }
+      .cifra p, .paso p, .mes p, .op .desglose, .nota { font-size: 11.5px; }
+      .pasos { gap: 10px 28px; }
+      .cierre { padding: 12px 0 0; }
+      .cifras, .opciones, .meses { gap: 10px; }
+      .cifra .n { font-size: 21px; }
+      .meses .mes { padding: 10px 12px; }
+      header .meta { margin-top: 10px; }
+      .op .tag { top: -9px; }
+      .op .trimestre { margin-top: 6px; }
+      h1 { font-size: 21px; margin-bottom: 8px; }
+      section { padding: 10px 0; }
+      .op h3 { font-size: 14px; } .op .para { font-size: 11px; margin-bottom: 8px; } .op .total { font-size: 19px; } .op { padding: 12px 14px; }
+      .op .desglose { margin-top: 8px; padding-top: 8px; gap: 2px; }
+      .pasos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 18px; }
+      .paso { grid-template-columns: 20px 1fr; gap: 6px; } .paso b { font-size: 12.5px; }
+      .mes b { font-size: 12.5px; } .nota { margin-top: 8px; font-size: 10.5px; }
+      .cifra p { font-size: 11px; }
+      .mes p, .paso p { font-size: 10.8px; line-height: 1.4; } .cifra p, .nota { line-height: 1.4; }
+      .cierre p { font-size: 12px; } .firma { font-size: 11px !important; } h2 { margin-bottom: 7px; }
+      .bajada { font-size: 12.5px; }
+      .btn { padding: 0; background: none; color: var(--accent); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">Google Ads · Prueba de 3 meses</div>
+      <h1>Aparecer en Google cuando alguien busca contratar a un artista</h1>
+      <p class="bajada">Antes de pasarte un número, miré cuánta gente busca en Argentina contratar a los artistas de tu catálogo y cuánto cuesta aparecer arriba. Con eso armé tres opciones, todas con un tope de gasto claro.</p>
+      <div class="meta"><span>Para <b>Claudio Benítez</b></span><span>Preparado por <b>Lautaro Méndez</b></span><span>3 de diciembre de 2026</span></div>
+    </div>
+  </header>
+
+  <section>
+    <div class="wrap">
+      <h2>Lo que encontré</h2>
+      <div class="cifras">
+        <div class="cifra">
+          <span class="n">~1.300</span>
+          <p>búsquedas por mes de gente que quiere contratar: «contratar a…», «… contrataciones», «artistas para eventos». Suben en diciembre y enero.</p>
+        </div>
+        <div class="cifra">
+          <span class="n">$90 a $1.850</span>
+          <p>cuesta cada visita según el artista. Es un rubro barato: el clic promedio que estima Google ronda los $1.000.</p>
+        </div>
+        <div class="cifra">
+          <span class="n">1 sola</span>
+          <p>productora pagaba anuncios en las búsquedas que revisé: Ramasso. El resto de la competencia aparece solo en los resultados comunes.</p>
+        </div>
+      </div>
+      <p class="nota">Fuente: Planificador de palabras clave de Google, Argentina, noviembre 2025 a octubre 2026, sobre los 179 artistas de tu web; búsquedas revisadas a mano el 3 de diciembre desde CABA. Dejo afuera a propósito «cuánto cobra…», que se busca mucho pero lo buscan curiosos después de las notas de los festivales.</p>
+    </div>
+  </section>
+
+  <section data-visto="opciones">
+    <div class="wrap">
+      <h2>Opciones de inversión, por mes</h2>
+      <div class="opciones">
+        <div class="op">
+          <h3>Prueba chica</h3>
+          <p class="para">Los artistas más buscados y «contratar artistas».</p>
+          <div class="total">$220.000 <small>/ mes</small></div>
+          <div class="desglose">
+            <div><span>Pauta a Google</span><span>$70.000</span></div>
+            <div><span>Mi servicio</span><span>$150.000</span></div>
+          </div>
+          <p class="trimestre">3 meses: $660.000</p>
+        </div>
+        <div class="op reco">
+          <span class="tag">La que recomiendo</span>
+          <h3>Catálogo completo</h3>
+          <p class="para">Todo tu catálogo y las búsquedas de eventos.</p>
+          <div class="total">$250.000 <small>/ mes</small></div>
+          <div class="desglose">
+            <div><span>Pauta a Google</span><span>$100.000</span></div>
+            <div><span>Mi servicio</span><span>$150.000</span></div>
+          </div>
+          <p class="trimestre">3 meses: $750.000</p>
+        </div>
+        <div class="op">
+          <h3>Temporada alta</h3>
+          <p class="para">Igual que la anterior, con más pauta en diciembre y enero.</p>
+          <div class="total">$300.000 <small>/ mes</small></div>
+          <div class="desglose">
+            <div><span>Pauta a Google</span><span>$150.000</span></div>
+            <div><span>Mi servicio</span><span>$150.000</span></div>
+          </div>
+          <p class="trimestre">3 meses: $900.000</p>
+        </div>
+      </div>
+      <p class="nota">La pauta la pagás vos directo a Google, por transferencia, y Google le suma sus impuestos. Mi servicio se abona por mes adelantado. Más de $150.000 de pauta no tiene sentido en este rubro: no hay tanta gente buscando como para gastarla bien. Si un show cerrado te deja más de $750.000, con uno solo en 3 meses se paga la opción recomendada entera.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Cómo trabajo</h2>
+      <div class="pasos">
+        <div class="paso"><div><b>La cuenta es tuya</b><p>Creo la cuenta de Google Ads a tu nombre, prepaga y sin tarjeta. La plata de la pauta nunca pasa por mí.</p></div></div>
+        <div class="paso"><div><b>Solo búsquedas para contratar</b><p>«Contratar a…» y «… contrataciones», más eventos y empresas. Quedan afuera los curiosos y las bandas para cumpleaños.</p></div></div>
+        <div class="paso"><div><b>Cuento consultas, no clics</b><p>Quien llega desde el anuncio te escribe por WhatsApp con un mensaje que dice que viene de Google. Así los dos sabemos cuántas entraron de verdad.</p></div></div>
+        <div class="paso"><div><b>Una reunión por mes</b><p>Te muestro cuántas consultas llegaron, de qué artistas y cuánto costó cada una. Con eso ajusto, o te digo que no conviene seguir.</p></div></div>
+        <div class="paso"><div><b>Anuncios sin prometer de más</b><p>Hablan de tu productora y de tus 20 años contratando artistas. Nunca dicen que sos representante de nadie.</p></div></div>
+        <div class="paso"><div><b>Sin permanencia</b><p>Son 3 meses de prueba. Si no cierra, se corta sin penalidad, y si al terminar el mes 2 no entró ninguna consulta seria, te lo digo yo primero.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Los 3 meses</h2>
+      <div class="meses">
+        <div class="mes"><b>Mes 1 · diciembre</b><p>Cuenta, anuncios y el mensaje de WhatsApp listos en la primera semana. Arrancamos con la temporada de fiestas.</p></div>
+        <div class="mes"><b>Mes 2 · enero</b><p>Primera revisión con números reales: qué artistas trajeron consultas y cuáles no. Se ajusta.</p></div>
+        <div class="mes"><b>Mes 3 · febrero</b><p>Balance final: consultas, costo de cada una y shows cerrados. Decidís si seguimos.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="cierre">
+    <div>
+      <p><b>Para arrancar:</b> elegís la opción, te paso los datos para crear la cuenta y en una semana está andando.</p>
+      <p class="firma">Lautaro Méndez · WhatsApp 11 3001-1145</p>
+    </div>
+    <a class="btn" href="https://wa.me/5491130011145?text=Hola%20Lautaro%2C%20vi%20la%20propuesta%20de%20Google%20Ads" target="_blank" rel="noopener">Elegir una opción</a>
+  </div></div>
+
+  <div data-visto="final" aria-hidden="true" style="height:1px"></div>
+  <script>if (location.search.includes('revisar')) document.body.classList.add('revisar');</script>
+  <script src="/propuestas/_visto.js" data-p="claudio-benitez-ads" data-n="Claudio Benítez (Ads)" defer></script>
+</body>
+</html>
