@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#120709" />
+  <meta name="description" content="Boceto de la web de González Torres &amp; Asociados, estudio jurídico en Santa Fe." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="Lautaro Méndez" />
+  <meta property="og:url" content="https://lautaromendez.com.ar/propuestas/gonzalez-torres/demo/" />
+  <meta property="og:title" content="Boceto · González Torres &amp; Asociados" />
+  <meta property="og:description" content="Una idea de la web del estudio, con el turno por WhatsApp y la consulta arancelada a la vista." />
+  <meta property="og:image" content="https://lautaromendez.com.ar/propuestas/gonzalez-torres/og.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>González Torres &amp; Asociados · Estudio Jurídico en Santa Fe</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="img/hero.webp" fetchpriority="high" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@1&f[]=boska@300,301,400,401&display=swap" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --vino: #6E0F2B;
+      --vino-2: #8A1737;
+      --noche: #120709;
+      --noche-2: #1D0B10;
+      --rosa: #EBCFD5;
+      --tinta: #1B1315;
+      --texto: #473C3F;
+      --gris: #7B6F72;
+      --linea: #E5E1E2;
+      --fondo: #F4F4F5;
+      --sans: 'General Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --serif: 'Boska', Georgia, 'Times New Roman', serif;
+      --suave: cubic-bezier(.16, 1, .3, 1);
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { font-family: var(--sans); font-size: 17px; line-height: 1.6; color: var(--texto); background: #fff; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--vino-2); outline-offset: 4px; border-radius: 4px; }
+    .oscuro :focus-visible { outline-color: #fff; }
+    .ancho { width: min(1280px, 100% - 80px); margin-inline: auto; }
+    h1, h2, h3 { font-weight: 450; color: var(--tinta); letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
+    h2 { font-size: clamp(2.4rem, 5.4vw, 5rem); }
+    em { font-family: var(--serif); font-style: italic; font-weight: 300; letter-spacing: -.02em; }
+    .mono { font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; }
+    .sec { padding: clamp(88px, 11vw, 170px) 0; }
+    .gris { background: var(--fondo); }
+
+    .aviso { background: var(--vino); color: #fff; text-align: center; font-size: 13.5px; padding: 9px 20px; line-height: 1.35; }
+
+    /* Encabezado */
+    .cab { position: sticky; top: 0; z-index: 50; height: 78px; color: #fff; transition: background .4s, color .4s, box-shadow .4s; }
+    .cab .ancho { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+    .cab.fijo { background: rgb(255 255 255 / .94); backdrop-filter: blur(14px); color: var(--tinta); box-shadow: 0 1px 0 var(--linea); }
+    .marca { text-decoration: none; display: grid; line-height: 1.1; }
+    .marca b { font-size: 1.22rem; font-weight: 560; letter-spacing: -.03em; }
+    .marca span { font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; opacity: .72; margin-top: 3px; }
+    .menu { display: flex; align-items: center; gap: 34px; font-size: 15px; }
+    .menu a { text-decoration: none; opacity: .86; transition: opacity .2s; }
+    .menu a:hover { opacity: 1; }
+    .pill { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 10px 22px; border-radius: 999px; border: 1px solid currentColor; font-weight: 500; font-size: 15px; text-decoration: none; opacity: 1 !important; transition: background .3s, color .3s, border-color .3s, transform .3s var(--suave); }
+    .cab.fijo .pill { background: var(--vino); border-color: var(--vino); color: #fff; }
+    .pill:active { transform: scale(.97); }
+    .pill svg { width: 18px; height: 18px; fill: currentColor; flex: none; }
+
+    /* Portada */
+    .hero { position: relative; margin-top: -78px; min-height: 100svh; display: flex; flex-direction: column; color: #fff; background: var(--noche); overflow: hidden; isolation: isolate; }
+    .hero .foto { position: absolute; inset: 0; z-index: -2; }
+    .hero .foto img { width: 100%; height: 100%; object-fit: cover; object-position: 94% center; }
+    .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(12 6 7 / .93) 0%, rgb(12 6 7 / .78) 42%, rgb(12 6 7 / .12) 78%), linear-gradient(0deg, rgb(12 6 7 / .88) 0%, rgb(12 6 7 / 0) 34%); }
+    .hero .ancho { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 130px 0 48px; }
+    .hero .mono { color: var(--rosa); display: flex; flex-wrap: wrap; gap: 6px 22px; margin-bottom: 30px; }
+    .hero h1 { color: #fff; font-size: clamp(2.9rem, min(6.9vw, 13.5vh), 7rem); line-height: .98; letter-spacing: -.045em; }
+    .hero h1 em { color: var(--rosa); letter-spacing: -.035em; }
+    .ln { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+    .ln > span { display: block; }
+    .hero .bajada { margin-top: 32px; font-size: clamp(1.05rem, 1.45vw, 1.3rem); line-height: 1.5; max-width: 30em; color: rgb(255 255 255 / .84); }
+    .acciones { margin-top: 38px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+    .boton { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 58px; padding: 14px 30px; border-radius: 999px; border: 0; background: #fff; color: var(--tinta); font-weight: 560; font-size: 1.02rem; text-decoration: none; transition: transform .35s var(--suave), background .3s; }
+    .boton svg { width: 20px; height: 20px; fill: currentColor; flex: none; }
+    .boton.vino { background: var(--vino); color: #fff; }
+    .boton:active { transform: scale(.97); }
+    @media (hover: hover) { .boton:hover { transform: translateY(-3px); } .boton.vino:hover { background: var(--vino-2); } }
+    .nota { font-size: 14.5px; color: rgb(255 255 255 / .74); max-width: 22em; line-height: 1.4; }
+    .nota b { color: #fff; font-weight: 560; }
+    .hero .pilares { flex: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; padding: 0 0 44px; }
+    .pilares div { border-top: 1px solid rgb(255 255 255 / .3); padding-top: 18px; display: flex; gap: 16px; font-size: 1.02rem; line-height: 1.3; color: rgb(255 255 255 / .92); }
+    .pilares i { font-style: normal; font-size: 12px; letter-spacing: .12em; color: var(--rosa); padding-top: 4px; }
+
+    /* Situaciones */
+    .dos { display: grid; grid-template-columns: 5fr 7fr; gap: 48px 96px; align-items: start; }
+    .dos .fija { position: sticky; top: 130px; }
+    .dos .fija p { margin-top: 24px; font-size: 1.1rem; max-width: 24em; }
+    .dos .mono { color: var(--vino); margin-bottom: 22px; }
+    .casos details { border-top: 1px solid var(--linea); }
+    .casos details:last-child { border-bottom: 1px solid var(--linea); }
+    .casos summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: 28px 0; font-size: clamp(1.3rem, 2.3vw, 2rem); font-weight: 450; letter-spacing: -.03em; line-height: 1.12; color: var(--tinta); transition: color .3s, padding .4s var(--suave); }
+    .casos summary::-webkit-details-marker { display: none; }
+    .casos summary::after { content: ''; width: 16px; height: 16px; background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat; transition: transform .4s var(--suave); }
+    .casos details[open] summary { color: var(--vino); }
+    .casos details[open] summary::after { transform: rotate(45deg); }
+    @media (hover: hover) { .casos summary:hover { color: var(--vino); padding-left: 12px; } }
+    .casos .resp { padding: 0 0 32px; max-width: 34em; }
+    .casos .resp a { display: inline-block; margin-top: 16px; color: var(--vino); font-weight: 560; text-underline-offset: 5px; }
+
+    /* Frase */
+    .frase { font-size: clamp(1.9rem, 4.6vw, 4.3rem); line-height: 1.08; letter-spacing: -.04em; font-weight: 450; color: var(--tinta); max-width: 21ch; }
+    .frase em { color: var(--vino); }
+
+    /* Áreas */
+    .areas { display: grid; grid-template-columns: 5fr 7fr; gap: 48px 96px; align-items: start; margin-top: clamp(48px, 6vw, 84px); }
+    .marco { position: relative; }
+    .marco::before { content: ''; position: absolute; inset: 22px -22px -22px 22px; border: 1px solid var(--vino); }
+    .marco .foto { position: relative; overflow: hidden; aspect-ratio: 4 / 5; }
+    .marco .foto img { width: 100%; height: 112%; object-fit: cover; }
+    .filas { list-style: none; }
+    .filas li { display: grid; grid-template-columns: 56px 1fr; gap: 8px 20px; padding: 26px 0; border-top: 1px solid var(--linea); }
+    .filas li:last-child { border-bottom: 1px solid var(--linea); }
+    .filas i { font-style: normal; font-size: 12.5px; letter-spacing: .12em; color: var(--vino); padding-top: 9px; }
+    .filas h3 { font-size: clamp(1.3rem, 2.1vw, 1.85rem); line-height: 1.12; }
+    .filas p { grid-column: 2; max-width: 32em; color: var(--gris); }
+
+    /* La consulta */
+    .oscuro { background: var(--noche-2); color: rgb(255 255 255 / .8); }
+    .oscuro h2, .oscuro h3 { color: #fff; }
+    .oscuro h2 em { color: var(--rosa); }
+    .oscuro .mono { color: var(--rosa); margin-bottom: 22px; }
+    .consulta { display: grid; grid-template-columns: 1fr 1fr; gap: 56px 96px; align-items: start; }
+    .arancel { margin-top: 44px; border-top: 1px solid rgb(255 255 255 / .22); padding-top: 28px; display: grid; grid-template-columns: auto 1fr; gap: 12px 32px; align-items: end; }
+    .arancel b { font-size: clamp(3.6rem, 8vw, 7rem); line-height: .86; letter-spacing: -.05em; font-weight: 450; color: #fff; white-space: nowrap; }
+    .arancel b small { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: .52em; letter-spacing: -.02em; color: var(--rosa); margin-left: .12em; }
+    .arancel p { font-size: 15.5px; line-height: 1.45; max-width: 24em; padding-bottom: 6px; }
+    .pasos { list-style: none; counter-reset: p; }
+    .pasos li { counter-increment: p; display: grid; grid-template-columns: 56px 1fr; gap: 4px 20px; padding: 24px 0; border-top: 1px solid rgb(255 255 255 / .16); }
+    .pasos li:last-child { border-bottom: 1px solid rgb(255 255 255 / .16); }
+    .pasos li::before { content: '0' counter(p); font-size: 12.5px; letter-spacing: .12em; color: var(--rosa); padding-top: 7px; }
+    .pasos h3 { font-size: 1.4rem; letter-spacing: -.025em; line-height: 1.15; }
+    .pasos p { grid-column: 2; font-size: 16px; max-width: 30em; }
+
+    .turno { margin-top: clamp(64px, 8vw, 110px); padding: clamp(28px, 4vw, 56px); background: #fff; color: var(--texto); display: grid; grid-template-columns: 7fr 5fr; gap: 40px 72px; align-items: center; }
+    .turno h3 { color: var(--tinta); font-size: clamp(1.7rem, 3vw, 2.6rem); }
+    .turno fieldset { border: 0; margin-top: 30px; }
+    .turno legend { font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--gris); margin-bottom: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips button { min-height: 46px; padding: 9px 18px; border-radius: 999px; border: 1px solid var(--linea); background: #fff; color: var(--tinta); font-size: 15.5px; font-weight: 500; transition: background .25s, color .25s, border-color .25s; }
+    .chips button[aria-pressed=true] { background: var(--vino); border-color: var(--vino); color: #fff; }
+    @media (hover: hover) { .chips button:hover { border-color: var(--vino); } }
+    .mensaje { background: #F4F4F5; padding: 22px 18px 18px; border-radius: 6px; }
+    .mensaje .rot { font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--gris); margin-bottom: 14px; }
+    .globo { background: #D9FDD3; color: #111B21; padding: 12px 14px; border-radius: 10px 10px 2px 10px; font-size: 15.5px; line-height: 1.42; box-shadow: 0 1px 1px rgb(0 0 0 / .1); min-height: 7.4em; }
+    .mensaje .boton { width: 100%; margin-top: 16px; }
+    .mensaje small { display: block; margin-top: 12px; font-size: 13px; color: var(--gris); line-height: 1.4; }
+
+    /* El estudio */
+    .estudio { display: grid; grid-template-columns: 7fr 5fr; gap: 48px 96px; align-items: end; }
+    .estudio .foto { overflow: hidden; aspect-ratio: 3 / 2; }
+    .estudio .foto img { width: 100%; height: 112%; object-fit: cover; }
+    .anio { font-size: clamp(5.5rem, 15vw, 14rem); line-height: .8; letter-spacing: -.07em; font-weight: 450; color: var(--vino); font-variant-numeric: tabular-nums; }
+    .estudio .mono { color: var(--vino); margin-bottom: 26px; }
+    .estudio h2 { font-size: clamp(1.9rem, 3.4vw, 3rem); margin-top: 30px; }
+    .estudio p { margin-top: 20px; max-width: 28em; }
+    .firma { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--linea); font-size: 15px; color: var(--gris); }
+    .firma b { display: block; color: var(--tinta); font-weight: 560; font-size: 1.05rem; }
+    .falta { background: #FBEFF2; color: var(--vino); padding: 1px 7px; border-radius: 4px; font-size: .92em; white-space: nowrap; }
+
+    /* Preguntas */
+    .preg details { border-top: 1px solid #DAD6D7; }
+    .preg details:last-child { border-bottom: 1px solid #DAD6D7; }
+    .preg summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: 24px 0; font-size: 1.2rem; font-weight: 500; letter-spacing: -.02em; color: var(--tinta); }
+    .preg summary::-webkit-details-marker { display: none; }
+    .preg summary::after { content: ''; width: 14px; height: 14px; background: linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat; transition: transform .4s var(--suave); }
+    .preg details[open] summary::after { transform: rotate(45deg); }
+    .preg details p { padding: 0 0 26px; max-width: 36em; }
+
+    /* Cierre */
+    .cierre { position: relative; background: var(--noche); color: rgb(255 255 255 / .78); overflow: hidden; isolation: isolate; }
+    .cierre .foto { position: absolute; inset: 0; z-index: -2; }
+    .cierre .foto img { width: 100%; height: 100%; object-fit: cover; object-position: 80% 60%; }
+    .cierre::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(12 6 7 / .95), rgb(12 6 7 / .82) 50%, rgb(12 6 7 / .45)); }
+    .cierre h2 { color: #fff; font-size: clamp(2.8rem, 7.4vw, 7rem); line-height: .96; letter-spacing: -.045em; max-width: 10ch; }
+    .cierre h2 em { color: var(--rosa); }
+    .cierre .acciones { margin-top: 40px; }
+    .cierre .tel { color: #fff; font-size: 1.15rem; text-underline-offset: 6px; }
+    .pie { margin-top: clamp(72px, 9vw, 130px); padding: 26px 0 0; border-top: 1px solid rgb(255 255 255 / .2); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; font-size: 14px; }
+
+    .barra { display: none; }
+
+    @media (max-width: 900px) {
+      body { font-size: 16.5px; }
+      .ancho { width: calc(100% - 44px); }
+      .menu a:not(.pill) { display: none; }
+      .cab { height: 66px; }
+      .cab .pill { min-height: 42px; padding: 8px 16px; font-size: 14px; white-space: nowrap; }
+      .cab .ancho { gap: 14px; }
+      .marca b { font-size: 1.08rem; }
+      .marca span { font-size: 8.5px; letter-spacing: .12em; white-space: nowrap; }
+      .hero { margin-top: -66px; }
+      .hero .foto img { object-position: 86% center; }
+      .hero::after { background: linear-gradient(180deg, rgb(12 6 7 / .9) 0%, rgb(12 6 7 / .74) 55%, rgb(12 6 7 / .86) 100%); }
+      .hero .ancho { padding: 120px 0 44px; justify-content: flex-end; }
+      .hero .boton { width: 100%; }
+      .hero .pilares { grid-template-columns: 1fr; padding-bottom: 96px; }
+      .pilares div { padding: 14px 0; }
+      .dos, .areas, .consulta, .turno, .estudio { grid-template-columns: 1fr; }
+      .dos .fija { position: static; }
+      .marco { margin-right: 22px; }
+      .marco::before { inset: 14px -14px -14px 14px; }
+      .filas li, .pasos li { grid-template-columns: 40px 1fr; gap: 4px 12px; }
+      .arancel { grid-template-columns: 1fr; }
+      .turno { margin-inline: -22px; padding: 36px 22px; }
+      .estudio .txt { order: 2; }
+      .cierre .boton { width: 100%; }
+      .cierre { padding-bottom: 150px; }
+      .barra { display: block; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 60; transform: translateY(140%); transition: transform .5s var(--suave); }
+      .barra.ver { transform: none; }
+      .barra .boton { width: 100%; box-shadow: 0 14px 34px -10px rgb(0 0 0 / .5); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.490-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.490.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.94.95-3.48-.22-.36A9.44 9.44 0 0 1 2.6 12.05C2.6 6.84 6.84 2.6 12.06 2.6c2.52 0 4.9.99 6.68 2.77a9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.45-9.45 9.45zM20.1 3.95A11.3 11.3 0 0 0 12.05.7C5.79.7.7 5.79.7 12.05c0 2 .52 3.950 1.52 5.67L.6 23.4l5.81-1.52a11.33 11.33 0 0 0 5.63 1.43h.01c6.26 0 11.35-5.09 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02z"/></symbol></svg>
+
+<p class="aviso">Boceto para González Torres &amp; Asociados. Los textos y las fotos son de ejemplo: en la web real van los suyos.</p>
+
+<header class="cab" id="cab">
+  <div class="ancho">
+    <a class="marca" href="#inicio" aria-label="González Torres y Asociados, inicio"><b>González Torres</b><span>&amp; Asociados · Estudio Jurídico</span></a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#situaciones">Situaciones</a>
+      <a href="#areas">Áreas</a>
+      <a href="#consulta">La consulta</a>
+      <a href="#estudio">El estudio</a>
+      <a class="pill" href="#turno">Reservar consulta</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="foto"><img src="img/hero.webp" width="2000" height="1116" alt="" fetchpriority="high" /></div>
+    <div class="ancho">
+      <p class="mono a-in"><span>Estudio jurídico</span><span>Santa Fe</span><span>Desde 2004</span></p>
+      <h1 id="titulo"><span class="ln"><span>Proteja sus derechos</span></span><span class="ln"><span><em>y su patrimonio.</em></span></span></h1>
+      <p class="bajada a-in">Deudas, embargos, cobros y concursos. Asesoramiento para particulares y empresas, con más de veinte años de ejercicio en Santa Fe.</p>
+      <div class="acciones a-in">
+        <a class="boton" href="#turno"><svg aria-hidden="true"><use href="#wa" /></svg>Reservar consulta</a>
+        <p class="nota"><b>Consulta arancelada.</b> Atención con turno previo.</p>
+      </div>
+    </div>
+    <div class="ancho pilares">
+      <div class="a-in"><i>01</i>Deudas, embargos e inhibiciones</div>
+      <div class="a-in"><i>02</i>Cobro de pesos y reclamos</div>
+      <div class="a-in"><i>03</i>Concursos y quiebras</div>
+    </div>
+  </section>
+
+  <section class="sec" id="situaciones">
+    <div class="ancho dos">
+      <div class="fija">
+        <p class="mono rv">Situaciones frecuentes</p>
+        <h2 class="rv">¿Qué le está <em>pasando?</em></h2>
+        <p class="rv">Si se reconoce en alguna de estas situaciones, el estudio puede orientarlo. Elija la suya y pida su turno.</p>
+      </div>
+      <div class="casos rv">
+        <details open>
+          <summary>Me embargaron el sueldo o una cuenta</summary>
+          <div class="resp"><p>Los embargos tienen límites que fija la ley, y no todos están bien trabados. En la consulta se revisa de dónde viene, si corresponde y qué se puede plantear.</p><a class="wa-tema" data-tema="un embargo" href="#turno">Consultar por un embargo</a></div>
+        </details>
+        <details>
+          <summary>Recibí una intimación de pago</summary>
+          <div class="resp"><p>Los plazos para responder son cortos y corren desde que la recibe. Conviene consultar antes de contestar, pagar o firmar un acuerdo.</p><a class="wa-tema" data-tema="una intimación de pago" href="#turno">Consultar por una intimación</a></div>
+        </details>
+        <details>
+          <summary>Figuro inhibido y no puedo vender</summary>
+          <div class="resp"><p>La inhibición impide vender o gravar bienes registrables. Se analiza quién la pidió, por qué deuda y cuál es el camino para levantarla.</p><a class="wa-tema" data-tema="una inhibición" href="#turno">Consultar por una inhibición</a></div>
+        </details>
+        <details>
+          <summary>Me deben dinero y no me pagan</summary>
+          <div class="resp"><p>Un cheque, un pagaré, una factura o un préstamo impago se pueden reclamar. Primero por la vía extrajudicial y, si hace falta, ante la justicia.</p><a class="wa-tema" data-tema="un cobro de pesos" href="#turno">Consultar por un cobro</a></div>
+        </details>
+        <details>
+          <summary>Mi empresa no llega a pagar sus deudas</summary>
+          <div class="resp"><p>El concurso preventivo permite ordenar el pasivo y negociar con los acreedores mientras la empresa sigue en actividad. Cuanto antes se consulta, más alternativas hay.</p><a class="wa-tema" data-tema="un concurso o quiebra" href="#turno">Consultar por un concurso</a></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec gris">
+    <div class="ancho">
+      <p class="frase" id="frase">Frente a una deuda o un embargo, <em>el tiempo cuenta.</em> Consultar a tiempo deja más caminos abiertos.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="areas">
+    <div class="ancho">
+      <h2 class="rv">Áreas de <em>práctica</em></h2>
+      <div class="areas">
+        <div class="marco rv"><div class="foto"><img src="img/manos.webp" width="1200" height="1489" alt="Revisión de un expediente sobre el escritorio" loading="lazy" /></div></div>
+        <ol class="filas">
+          <li class="rv"><i>01</i><h3>Deudas, embargos e inhibiciones</h3><p>Defensa en ejecuciones, revisión y levantamiento de medidas, y acuerdos de pago.</p></li>
+          <li class="rv"><i>02</i><h3>Cobro de pesos</h3><p>Recupero de créditos: cheques, pagarés, facturas, alquileres y préstamos impagos.</p></li>
+          <li class="rv"><i>03</i><h3>Reclamos extrajudiciales y judiciales</h3><p>Intimaciones, negociación y mediación antes del juicio. Y el juicio, cuando hace falta.</p></li>
+          <li class="rv"><i>04</i><h3>Asesoramiento a particulares y empresas</h3><p>Contratos, sociedades comerciales y consultas de todos los días, antes de que sean un problema.</p></li>
+          <li class="rv"><i>05</i><h3>Concursos y quiebras</h3><p>Concurso preventivo, quiebra y verificación de créditos, para deudores y para acreedores.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec oscuro" id="consulta">
+    <div class="ancho">
+      <div class="consulta">
+        <div>
+          <p class="mono rv">La consulta</p>
+          <h2 class="rv">Una consulta en serio, <em>sin sorpresas.</em></h2>
+          <div class="arancel rv">
+            <b>0,5<small>jus</small></b>
+            <p>Es el honorario de la consulta, según la Ley 6767 de la provincia de Santa Fe y sus modificatorias. El valor en pesos se informa al confirmar el turno.</p>
+          </div>
+        </div>
+        <ol class="pasos">
+          <li class="rv"><h3>Pide su turno por WhatsApp</h3><p>Elige el tema y envía el mensaje. No hace falta contar todo el caso por escrito.</p></li>
+          <li class="rv"><h3>El estudio confirma día y honorario</h3><p>Recibe el horario, el valor de la consulta y la documentación que conviene llevar.</p></li>
+          <li class="rv"><h3>Se analiza su caso</h3><p>En la consulta se revisan los papeles y se evalúa en qué situación está.</p></li>
+          <li class="rv"><h3>Sale con un panorama claro</h3><p>Sabe qué opciones tiene, cuáles son los pasos y qué plazos corren.</p></li>
+        </ol>
+      </div>
+
+      <div class="turno rv" id="turno">
+        <div>
+          <h3>Reserve su consulta</h3>
+          <fieldset>
+            <legend>Motivo de la consulta</legend>
+            <div class="chips" id="temas">
+              <button type="button" aria-pressed="true" data-v="un embargo">Embargo</button>
+              <button type="button" aria-pressed="false" data-v="una intimación de pago">Intimación de pago</button>
+              <button type="button" aria-pressed="false" data-v="una inhibición">Inhibición</button>
+              <button type="button" aria-pressed="false" data-v="un cobro de pesos">Cobro de pesos</button>
+              <button type="button" aria-pressed="false" data-v="un concurso o quiebra">Concurso o quiebra</button>
+              <button type="button" aria-pressed="false" data-v="otro tema">Otro tema</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Consulta como</legend>
+            <div class="chips" id="quien">
+              <button type="button" aria-pressed="true" data-v="particular">Particular</button>
+              <button type="button" aria-pressed="false" data-v="empresa">Empresa</button>
+            </div>
+          </fieldset>
+        </div>
+        <div class="mensaje">
+          <p class="rot">Así llega su mensaje</p>
+          <p class="globo" id="globo" aria-live="polite">Buen día. Quiero reservar una consulta por un embargo. Consulto como particular. Estoy al tanto de que la consulta es arancelada (0,5 jus).</p>
+          <a class="boton vino" id="enviar" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa" /></svg>Pedir turno por WhatsApp</a>
+          <small>El mensaje sale ya escrito. Usted solo lo envía.</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="estudio">
+    <div class="ancho estudio">
+      <div class="txt">
+        <p class="mono rv">El estudio</p>
+        <p class="anio rv" id="anio">2004</p>
+        <h2 class="rv">Más de veinte años de ejercicio <em>en Santa Fe.</em></h2>
+        <p class="rv">El estudio acompaña a particulares y empresas desde 2004. Trabaja junto a colegas asociados, que se suman según la materia de cada caso.</p>
+        <p class="firma rv"><b>Dr. González Torres</b>Abogado · <span class="falta">matrícula a completar</span></p>
+      </div>
+      <div class="foto rv revela"><img src="img/sala.webp" width="1500" height="1006" alt="Sala de reuniones del estudio" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <section class="sec gris" id="preguntas">
+    <div class="ancho dos">
+      <div class="fija">
+        <p class="mono rv">Antes de consultar</p>
+        <h2 class="rv">Preguntas <em>frecuentes</em></h2>
+      </div>
+      <div class="preg rv">
+        <details open><summary>¿La consulta tiene costo?</summary><p>Sí. La consulta se cobra 0,5 jus, conforme a la Ley 6767 de honorarios profesionales de Santa Fe y sus modificatorias. El valor en pesos se informa al confirmar el turno.</p></details>
+        <details><summary>¿Qué tengo que llevar?</summary><p>Su DNI y todo lo que haya recibido o firmado: intimaciones, cédulas, contratos, recibos de sueldo o resúmenes de cuenta. Al confirmar el turno le indican qué conviene sumar.</p></details>
+        <details><summary>¿Atienden sin turno?</summary><p>No. La atención es con turno previo, para dedicarle a cada caso el tiempo que necesita. El turno se pide por WhatsApp.</p></details>
+        <details><summary>¿Trabajan con empresas?</summary><p>Sí. El estudio asesora a comercios, pymes y sociedades, tanto para reclamar lo que les deben como para ordenar sus propias deudas.</p></details>
+        <details><summary>¿Dónde atienden?</summary><p>En la ciudad de Santa Fe. <span class="falta">Dirección y horarios a completar</span></p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec cierre" id="contacto">
+    <div class="foto"><img src="img/hero.webp" width="2000" height="1116" alt="" loading="lazy" /></div>
+    <div class="ancho">
+      <h2 class="rv">Reserve <em>su consulta.</em></h2>
+      <div class="acciones rv">
+        <a class="boton" href="#turno"><svg aria-hidden="true"><use href="#wa" /></svg>Pedir turno por WhatsApp</a>
+        <a class="tel" href="tel:+543425465577">342 546 55 77</a>
+      </div>
+      <div class="pie">
+        <span>González Torres &amp; Asociados · Estudio Jurídico</span>
+        <span>Santa Fe, Argentina</span>
+        <span>Consulta arancelada · Ley 6767</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="barra" id="barra"><a class="boton vino" href="#turno"><svg aria-hidden="true"><use href="#wa" /></svg>Reservar consulta</a></div>
+
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const WA = '5493425465577';
+
+  /* Encabezado: transparente sobre la portada, blanco al bajar */
+  const cab = $('#cab'), barra = $('#barra'), turno = $('#turno');
+  let turnoVisible = false;
+  const alBajar = () => {
+    cab.classList.toggle('fijo', scrollY > 60);
+    barra.classList.toggle('ver', scrollY > innerHeight * .7 && !turnoVisible);
+  };
+  addEventListener('scroll', alBajar, { passive: true });
+  if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => { turnoVisible = e.isIntersecting; alBajar(); }, { threshold: .2 }).observe(turno);
+  alBajar();
+
+  /* Turno: el mensaje de WhatsApp se arma con lo elegido */
+  const temas = $$('#temas button'), quien = $$('#quien button'), globo = $('#globo'), enviar = $('#enviar');
+  const armar = () => {
+    const t = temas.find(b => b.getAttribute('aria-pressed') === 'true').dataset.v;
+    const q = quien.find(b => b.getAttribute('aria-pressed') === 'true').dataset.v;
+    const msj = `Buen día. Quiero reservar una consulta por ${t}. Consulto como ${q}. Estoy al tanto de que la consulta es arancelada (0,5 jus).`;
+    globo.textContent = msj;
+    enviar.href = `https://wa.me/${WA}?text=${encodeURIComponent(msj)}`;
+  };
+  const grupo = bs => bs.forEach(b => b.addEventListener('click', () => {
+    bs.forEach(x => x.setAttribute('aria-pressed', x === b));
+    armar();
+    if (window.gsap && !quieto) gsap.fromTo(globo, { opacity: .35, y: 8 }, { opacity: 1, y: 0, duration: .5, ease: 'power3.out' });
+  }));
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  grupo(temas); grupo(quien); armar();
+  /* Desde una situación se llega al turno con ese tema ya elegido */
+  $$('.wa-tema').forEach(a => a.addEventListener('click', () => {
+    const b = temas.find(x => x.dataset.v === a.dataset.tema);
+    if (b) { temas.forEach(x => x.setAttribute('aria-pressed', x === b)); armar(); }
+  }));
+  /* Una situación abierta por vez */
+  $$('.casos details').forEach(d => d.addEventListener('toggle', () => { if (d.open) $$('.casos details').forEach(o => { if (o !== d) o.open = false; }); }));
+
+  /* Animaciones: sin GSAP o con menos movimiento, todo queda visible */
+  if (!window.gsap || !window.ScrollTrigger || quieto) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const ease = 'power3.out';
+
+  gsap.timeline({ defaults: { ease } })
+    .from('.hero .foto img', { scale: 1.16, duration: 2.4, ease: 'power2.out' }, 0)
+    .from('#titulo .ln > span', { yPercent: 108, duration: 1.25, stagger: .13, ease: 'power4.out' }, .15)
+    .from('.a-in', { y: 22, opacity: 0, duration: 1, stagger: .09, clearProps: 'transform,opacity' }, .7);
+
+  gsap.to('.hero .foto img', { yPercent: 9, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  $$('.marco .foto img, .estudio .foto img').forEach(img => {
+    gsap.fromTo(img, { yPercent: -10 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  /* La frase se pinta al bajar */
+  const frase = $('#frase');
+  const partir = el => [...el.childNodes].forEach(n => {
+    if (n.nodeType === 3) {
+      const f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(t => {
+        if (!t) return;
+        if (/^\s+$/.test(t)) f.append(t); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = t; f.append(s); }
+      });
+      n.replaceWith(f);
+    } else if (n.nodeType === 1) partir(n);
+  });
+  partir(frase);
+  gsap.fromTo('#frase .w', { opacity: .14 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: frase, start: 'top 80%', end: 'bottom 48%', scrub: true } });
+
+  /* 2004 cuenta hasta el año */
+  const anio = $('#anio'), c = { v: 1984 };
+  gsap.to(c, { v: 2004, duration: 1.8, ease: 'power2.out', onUpdate: () => { anio.textContent = Math.round(c.v); }, scrollTrigger: { trigger: anio, start: 'top 85%' } });
+
+  gsap.from('.revela', { clipPath: 'inset(0 0 100% 0)', duration: 1.5, ease: 'power4.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: '.revela', start: 'top 82%' } });
+
+  /* Entradas por tandas. El bloque del turno es destino de ancla: solo opacidad */
+  $$('.rv').forEach(el => gsap.set(el, el.id === 'turno' ? { opacity: 0 } : { y: 36, opacity: 0 }));
+  ScrollTrigger.batch('.rv', {
+    start: 'top 90%',
+    onEnter: b => gsap.to(b, { y: 0, opacity: 1, duration: 1.1, stagger: .09, ease, clearProps: 'transform,opacity' })
+  });
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+<script src="/propuestas/_visto.js" data-p="gonzalez-torres" data-n="González Torres (Luciano)" data-e="boceto" defer></script>
+</body>
+</html>

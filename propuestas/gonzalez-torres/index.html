@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#120709" />
+  <meta name="description" content="Una propuesta de web para González Torres &amp; Asociados, con boceto y tres opciones." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="Lautaro Méndez" />
+  <meta property="og:url" content="https://lautaromendez.com.ar/propuestas/gonzalez-torres/" />
+  <meta property="og:title" content="Propuesta para González Torres &amp; Asociados" />
+  <meta property="og:description" content="Una web para que encuentren al estudio en Santa Fe y pidan turno. Con boceto y tres opciones." />
+  <meta property="og:image" content="https://lautaromendez.com.ar/propuestas/gonzalez-torres/og.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>Propuesta para González Torres &amp; Asociados</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="demo/img/hero.webp" fetchpriority="high" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@1&f[]=boska@300,301,400,401&display=swap" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --vino: #6E0F2B; --vino-2: #8A1737; --noche: #120709; --noche-2: #1D0B10; --rosa: #EBCFD5;
+      --tinta: #1B1315; --texto: #473C3F; --gris: #7B6F72; --linea: #E5E1E2; --fondo: #F4F4F5;
+      --sans: 'General Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --serif: 'Boska', Georgia, 'Times New Roman', serif;
+      --suave: cubic-bezier(.16, 1, .3, 1);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); font-size: 18px; line-height: 1.58; color: var(--texto); background: #fff; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--vino-2); outline-offset: 4px; border-radius: 4px; }
+    .osc :focus-visible { outline-color: #fff; }
+    .ancho { width: min(1240px, 100% - 80px); margin-inline: auto; }
+    h1, h2, h3 { font-weight: 450; color: var(--tinta); letter-spacing: -.035em; line-height: 1.02; text-wrap: balance; }
+    h2 { font-size: clamp(2.4rem, 5.6vw, 5.2rem); max-width: 14ch; }
+    h3 { font-size: clamp(1.3rem, 2vw, 1.75rem); line-height: 1.14; letter-spacing: -.03em; }
+    em { font-family: var(--serif); font-style: italic; font-weight: 300; letter-spacing: -.02em; }
+    .mono { font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--vino); margin-bottom: 22px; }
+    .sec { padding: clamp(88px, 11vw, 168px) 0; }
+    .gris { background: var(--fondo); }
+    .bajada { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; max-width: 32em; margin-top: 26px; text-wrap: pretty; }
+    .boton { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 58px; padding: 14px 32px; border-radius: 999px; border: 0; background: var(--vino); color: #fff; font-weight: 560; font-size: 1.05rem; text-decoration: none; text-align: center; transition: transform .35s var(--suave), background .3s; }
+    .boton.claro { background: #fff; color: var(--tinta); }
+    .boton:active { transform: scale(.97); }
+    @media (hover: hover) { .boton:hover { transform: translateY(-3px); } }
+
+    /* Portada */
+    .hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; background: var(--noche); overflow: hidden; isolation: isolate; }
+    .fondo { position: absolute; inset: 0; z-index: -2; }
+    .fondo img { width: 100%; height: 100%; object-fit: cover; object-position: 94% center; }
+    .hero::after, .fin::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(12 6 7 / .94) 0%, rgb(12 6 7 / .8) 44%, rgb(12 6 7 / .14) 80%), linear-gradient(0deg, rgb(12 6 7 / .9) 0%, rgb(12 6 7 / 0) 36%); }
+    .hero .ancho { padding: 120px 0 0; }
+    .hero .mono { color: var(--rosa); }
+    .hero h1 { color: #fff; font-size: clamp(2.8rem, min(6.6vw, 12.5vh), 6.6rem); line-height: .98; letter-spacing: -.045em; max-width: 17ch; text-wrap: wrap; }
+    .hero h1 em { color: var(--rosa); letter-spacing: -.035em; }
+    .hero .bajada { color: rgb(255 255 255 / .84); max-width: 29em; }
+    .ln { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
+    .ln > span { display: block; }
+    .anim .ln > span { animation: subir 1.2s var(--suave) both; animation-delay: calc(var(--i) * 130ms + .1s); }
+    @keyframes subir { from { transform: translateY(110%); } to { transform: none; } }
+    .datos { margin-top: clamp(48px, 8vh, 90px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; padding-bottom: 44px; }
+    .datos div { border-top: 1px solid rgb(255 255 255 / .3); padding-top: 16px; font-size: 1.02rem; color: #fff; }
+    .datos span { display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--rosa); margin-bottom: 4px; }
+
+    /* Boceto */
+    .cabeza { display: grid; grid-template-columns: 7fr 5fr; gap: 28px 80px; align-items: end; }
+    .cabeza .bajada { margin-top: 0; }
+    .vistas { position: relative; margin-top: clamp(48px, 6vw, 84px); padding-bottom: clamp(40px, 6vw, 90px); }
+    .pc { width: 86%; border-radius: 10px; overflow: hidden; box-shadow: 0 50px 100px -40px rgb(27 19 21 / .55), 0 0 0 1px rgb(27 19 21 / .08); }
+    .cel { position: absolute; right: 0; bottom: 0; width: 22%; min-width: 150px; border-radius: 26px; overflow: hidden; border: 7px solid #16090c; background: #16090c; box-shadow: 0 40px 80px -30px rgb(27 19 21 / .7); }
+    .abrir { margin-top: clamp(36px, 5vw, 64px); display: grid; grid-template-columns: 7fr 5fr; gap: 28px 80px; align-items: center; }
+    .abrir p { max-width: 30em; }
+
+    /* Diagnóstico */
+    .tira { margin-top: clamp(44px, 6vw, 80px); display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #DAD6D7; border-bottom: 1px solid #DAD6D7; }
+    .tira div { padding: 30px 32px 30px 0; }
+    .tira div + div { border-left: 1px solid #DAD6D7; padding-left: 32px; }
+    .tira b { display: block; font-size: clamp(2.8rem, 5.6vw, 5rem); font-weight: 450; letter-spacing: -.05em; line-height: .9; color: var(--vino); }
+    .tira b small { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: .5em; letter-spacing: -.02em; margin-left: .1em; }
+    .tira p { margin-top: 12px; font-size: 16px; line-height: 1.4; max-width: 17em; }
+    .dos { display: grid; grid-template-columns: 5fr 7fr; gap: 40px 96px; align-items: start; margin-top: clamp(56px, 7vw, 100px); }
+    .dos > p { font-size: clamp(1.25rem, 2vw, 1.7rem); line-height: 1.3; letter-spacing: -.02em; color: var(--tinta); text-wrap: pretty; }
+    .filas { list-style: none; counter-reset: f; }
+    .filas li { counter-increment: f; display: grid; grid-template-columns: 52px 1fr; gap: 4px 16px; padding: 24px 0; border-top: 1px solid #DAD6D7; }
+    .filas li:last-child { border-bottom: 1px solid #DAD6D7; }
+    .filas li::before { content: '0' counter(f); font-size: 12.5px; letter-spacing: .12em; color: var(--vino); padding-top: 8px; }
+    .filas p { grid-column: 2; font-size: 16.5px; max-width: 32em; }
+
+    /* Opciones */
+    .osc { background: var(--noche-2); color: rgb(255 255 255 / .8); }
+    .osc h2, .osc h3 { color: #fff; }
+    .osc h2 em { color: var(--rosa); }
+    .osc .mono { color: var(--rosa); }
+    .elegir { display: none; flex-wrap: wrap; gap: 10px; margin-top: clamp(40px, 5vw, 64px); }
+    .anim .elegir { display: flex; }
+    .elegir button { min-height: 56px; padding: 12px 26px; border: 1px solid rgb(255 255 255 / .4); border-radius: 999px; background: transparent; color: #fff; font-weight: 500; font-size: 1.05rem; transition: background .3s, color .3s, border-color .3s; }
+    .elegir button[aria-pressed=true] { background: #fff; border-color: #fff; color: var(--tinta); }
+    .opcion { margin-top: 48px; padding-top: 44px; border-top: 1px solid rgb(255 255 255 / .2); display: grid; grid-template-columns: 6fr 6fr; gap: 36px 96px; align-items: start; }
+    .anim .opcion:not(.activa) { display: none; }
+    .anim .opcion.activa { animation: entra .7s var(--suave); }
+    @keyframes entra { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    .opcion .nombre { font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--rosa); font-weight: 500; }
+    .precio { font-size: clamp(3.6rem, 10vw, 8.6rem); font-weight: 450; letter-spacing: -.06em; line-height: .92; color: #fff; white-space: nowrap; font-variant-numeric: tabular-nums; margin-top: 14px; }
+    .pago { margin-top: 20px; font-size: 16px; line-height: 1.5; max-width: 25em; }
+    .pago b { color: #fff; font-weight: 560; }
+    .opcion .para { font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.25; letter-spacing: -.02em; color: #fff; max-width: 22em; }
+    .opcion ul { list-style: none; margin-top: 26px; }
+    .opcion li { padding: 16px 0; border-top: 1px solid rgb(255 255 255 / .16); font-size: 16.5px; line-height: 1.45; }
+    .opcion li:last-child { border-bottom: 1px solid rgb(255 255 255 / .16); }
+    .opcion .plazo { margin-top: 18px; font-size: 15px; color: var(--rosa); }
+
+    /* Condiciones */
+    .cond { display: grid; grid-template-columns: 1fr 1fr; gap: 0 96px; margin-top: clamp(44px, 6vw, 80px); }
+    .cond div { padding: 28px 0; border-top: 1px solid var(--linea); }
+    .cond p { margin-top: 10px; font-size: 16.5px; max-width: 30em; }
+
+    /* Cierre */
+    .fin { position: relative; background: var(--noche); color: rgb(255 255 255 / .82); overflow: hidden; isolation: isolate; }
+    .fin h2 { color: #fff; font-size: clamp(2.8rem, 7vw, 6.6rem); letter-spacing: -.045em; line-height: .97; max-width: 11ch; }
+    .fin h2 em { color: var(--rosa); }
+    .fin .bajada { max-width: 27em; }
+    .fin .acc { margin-top: 38px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; }
+    .fin .otro { color: #fff; text-underline-offset: 6px; padding: 8px 0; }
+    .fin .pie { margin-top: clamp(64px, 8vw, 110px); padding-top: 24px; border-top: 1px solid rgb(255 255 255 / .2); font-size: 14.5px; }
+
+    .anim .rv { opacity: 0; transform: translateY(38px); }
+    .anim .rv.ya { opacity: 1; transform: none; transition: opacity .9s ease, transform 1.1s var(--suave); transition-delay: calc(var(--d, 0) * 90ms); }
+
+    @media (max-width: 860px) {
+      body { font-size: 17px; }
+      .ancho { width: calc(100% - 44px); }
+      .hero::after, .fin::after { background: linear-gradient(180deg, rgb(12 6 7 / .9) 0%, rgb(12 6 7 / .76) 55%, rgb(12 6 7 / .9) 100%); }
+      .datos { grid-template-columns: 1fr; gap: 0; }
+      .datos div { padding: 12px 0; display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+      .datos span { margin: 0; }
+      .cabeza, .abrir, .dos, .opcion, .cond { grid-template-columns: 1fr; }
+      .pc { width: 100%; }
+      .cel { width: 38%; right: 6px; bottom: -6px; border-width: 5px; border-radius: 20px; }
+      .vistas { padding-bottom: 150px; }
+      .abrir .boton, .fin .boton { width: 100%; }
+      .tira { grid-template-columns: 1fr; }
+      .tira div { padding: 22px 0; display: grid; grid-template-columns: 8.4rem 1fr; gap: 16px; align-items: center; }
+      .tira div + div { border-left: 0; border-top: 1px solid #DAD6D7; padding-left: 0; }
+      .tira p { margin: 0; }
+      .filas li { grid-template-columns: 40px 1fr; gap: 4px 10px; }
+      .elegir button { flex: 1 1 auto; padding: 12px 16px; }
+      .opcion { margin-top: 36px; padding-top: 32px; }
+      .fin { padding-bottom: 60px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header class="hero">
+    <div class="fondo"><img src="demo/img/hero.webp" width="2000" height="1116" alt="" fetchpriority="high" /></div>
+    <div class="ancho">
+      <p class="mono">Propuesta para González Torres &amp; Asociados</p>
+      <h1><span class="ln"><span style="--i:0">Que te encuentren</span></span><span class="ln"><span style="--i:1">en Santa Fe</span></span><span class="ln"><span style="--i:2"><em>y pidan su turno.</em></span></span></h1>
+      <p class="bajada">Una web para el estudio, pensada para que quien busca su problema en Google llegue a tu WhatsApp sabiendo que la consulta tiene costo.</p>
+    </div>
+    <div class="ancho datos">
+      <div><span>Preparada para</span>Luciano</div>
+      <div><span>Por</span>Lautaro Méndez</div>
+      <div><span>Fecha</span>4 de diciembre de 2026</div>
+    </div>
+  </header>
+
+  <section class="sec">
+    <div class="ancho">
+      <div class="cabeza">
+        <div><p class="mono rv">El boceto</p><h2 class="rv">Así se vería <em>el estudio.</em></h2></div>
+        <p class="bajada rv">Armé una primera idea con el bordó de tu flyer y con tu frase de siempre en la portada. Las fotos y los textos son de ejemplo.</p>
+      </div>
+      <div class="vistas rv">
+        <img class="pc" src="vista-pc.webp" width="1440" height="900" alt="Boceto de la portada de la web en una computadora" />
+        <img class="cel" src="turno-movil.webp" width="780" height="1560" alt="Boceto del pedido de turno en un celular" loading="lazy" />
+      </div>
+      <div class="abrir">
+        <h3 class="rv" style="font-size:clamp(1.7rem,3.2vw,2.8rem)">Recorrelo completo, también desde el celular.</h3>
+        <div class="rv"><p>Probá «Reserve su consulta»: elegí un motivo y mirá el mensaje que te llegaría. El botón ya apunta a tu número.</p>
+        <a class="boton" href="demo/" target="_blank" rel="noopener" style="margin-top:24px">Abrir el boceto</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec gris">
+    <div class="ancho">
+      <p class="mono rv">Cómo está hoy</p>
+      <h2 class="rv">Veinte años de estudio, <em>y todavía sin web.</em></h2>
+      <div class="tira rv">
+        <div><b>2004</b><p>El año en que abriste el estudio. Esa trayectoria hoy no se ve en ningún lado.</p></div>
+        <div><b>0</b><p>Páginas propias del estudio. No hay web y el Instagram está a tu nombre.</p></div>
+        <div><b>0,5<small>jus</small></b><p>El valor de la consulta. Hoy se aclara por chat, a una persona por vez.</p></div>
+      </div>
+      <div class="dos">
+        <p class="rv">Busqué el estudio por su nombre y no encontré ningún resultado propio. Quien no te conoce, hoy no tiene cómo llegar a vos.</p>
+        <ol class="filas">
+          <li class="rv"><h3>La gente busca su problema, no un abogado</h3><p>Escribe «me embargaron el sueldo» o «cómo levantar una inhibición». Por eso el boceto arranca por las situaciones, con las palabras de quien consulta.</p></li>
+          <li class="rv"><h3>La consulta arancelada se dice antes</h3><p>Está en la portada, en un bloque propio y en el mensaje de WhatsApp. Te escribe quien ya lo leyó y viene a sacar turno.</p></li>
+          <li class="rv"><h3>El turno sale ordenado</h3><p>Cada mensaje llega con el motivo y con si consulta un particular o una empresa. Vos solo confirmás día y hora.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec osc" id="opciones">
+    <div class="ancho">
+      <p class="mono rv">Tres opciones</p>
+      <h2 class="rv" data-visto="opciones">Elegí hasta <em>dónde llegar.</em></h2>
+      <p class="bajada rv">Cada opción suma a la anterior. Ninguna tiene abono mensual: la web queda a nombre del estudio.</p>
+      <div class="elegir" role="group" aria-label="Opciones">
+        <button type="button" aria-pressed="false">Presencia</button>
+        <button type="button" aria-pressed="true">Posicionamiento, recomendada</button>
+        <button type="button" aria-pressed="false">Con notas</button>
+      </div>
+      <div id="paneles">
+        <article class="opcion" data-nombre="Presencia" data-precio="360000">
+          <div><p class="nombre">Opción 1 · Presencia</p><p class="precio">$360.000</p><p class="pago"><b>En dos pagos:</b> mitad al empezar y mitad al entregar. <b>En un pago al empezar: $324.000.</b></p><p class="plazo">Lista en 2 a 3 semanas</p></div>
+          <div><p class="para">Para tener un lugar serio adonde mandar a quien pregunta por el estudio.</p><ul>
+            <li>Una página con el diseño del boceto: portada, áreas, la consulta y contacto.</li>
+            <li>Pedido de turno por WhatsApp, con la consulta arancelada a la vista.</li>
+            <li>Dominio propio a nombre del estudio y preparación básica para Google.</li>
+            <li>Adaptada a celular, con 30 días de garantía.</li>
+          </ul></div>
+        </article>
+        <article class="opcion activa" data-nombre="Posicionamiento" data-precio="480000">
+          <div><p class="nombre">Opción 2 · Posicionamiento, la recomendada</p><p class="precio">$480.000</p><p class="pago"><b>En dos pagos:</b> mitad al empezar y mitad al entregar. <b>En un pago al empezar: $432.000.</b></p><p class="plazo">Lista en 3 a 4 semanas</p></div>
+          <div><p class="para">Para lo que me pediste: que el estudio se encuentre cuando alguien busca su problema en Santa Fe.</p><ul>
+            <li>Todo lo de Presencia, con el recorrido completo del boceto.</li>
+            <li>Una página por cada área y por cada situación frecuente. Son las que Google puede mostrar cuando alguien busca «embargo de sueldo en Santa Fe».</li>
+            <li>La ficha del estudio en Google y en Google Maps, armada y conectada a la web.</li>
+            <li>Preguntas frecuentes y medición de visitas y de pedidos de turno.</li>
+          </ul></div>
+        </article>
+        <article class="opcion" data-nombre="Con notas" data-precio="600000">
+          <div><p class="nombre">Opción 3 · Con notas</p><p class="precio">$600.000</p><p class="pago"><b>En dos pagos:</b> mitad al empezar y mitad al entregar. <b>En un pago al empezar: $540.000.</b></p><p class="plazo">Lista en 4 a 5 semanas</p></div>
+          <div><p class="para">Para seguir sumando entradas desde Google con notas que publicás vos.</p><ul>
+            <li>Todo lo de Posicionamiento.</li>
+            <li>Una sección de notas con un panel simple, para publicar sin depender de mí.</li>
+            <li>Las primeras cuatro notas, escritas a partir de tus audios y revisadas por vos.</li>
+            <li>Un video corto que muestra cómo publicar.</li>
+          </ul></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="ancho">
+      <p class="mono rv">Para empezar</p>
+      <h2 class="rv">Qué necesito <em>de tu lado.</em></h2>
+      <div class="cond">
+        <div class="rv"><h3>El nombre y la matrícula</h3><p>Cómo va el nombre del estudio, tu matrícula y los datos que quieras mostrar.</p></div>
+        <div class="rv"><h3>Dirección y horarios</h3><p>O la aclaración de que atendés solo con turno. Hace falta también para la ficha de Google.</p></div>
+        <div class="rv"><h3>Tus palabras</h3><p>Unos audios contando cómo trabajás cada área. Con eso escribo los textos y vos los corregís: lo jurídico lo aprobás siempre vos.</p></div>
+        <div class="rv"><h3>Fotos, si tenés</h3><p>Tuyas o del estudio. Si no hay, se resuelve con fotos de archivo o con una sesión aparte.</p></div>
+        <div class="rv"><h3>Qué va aparte</h3><p>El dominio se paga una vez por año y queda a tu nombre. El manejo de redes y la publicidad en Google no están incluidos: la publicidad la puedo cotizar aparte.</p></div>
+        <div class="rv"><h3>Sobre el posicionamiento</h3><p>La web sale preparada para Google, pero aparecer lleva unos meses y nadie puede garantizar un puesto. Lo que sí se puede es hacer bien todo lo que depende de la web.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec fin">
+    <div class="fondo"><img src="demo/img/hero.webp" width="2000" height="1116" alt="" loading="lazy" /></div>
+    <div class="ancho">
+      <h2 class="rv" data-visto="final">¿Lo <em>charlamos?</em></h2>
+      <p class="bajada rv">Luciano, mirala con tiempo. Si alguna opción te cierra, escribime y arrancamos. Si tenés dudas, también.</p>
+      <div class="acc rv">
+        <a class="boton claro" id="wa" href="https://wa.me/5491130011145?text=Hola%20Lautaro%2C%20vi%20la%20propuesta%20para%20la%20web%20del%20estudio%20y%20quiero%20que%20la%20charlemos." target="_blank" rel="noopener">Escribirle a Lautaro</a>
+        <a class="otro" href="/portfolio/" target="_blank" rel="noopener">Ver otros trabajos</a>
+      </div>
+      <p class="pie">Lautaro Méndez, 4 de diciembre de 2026. Precios válidos por 15 días, hasta el 19 de diciembre de 2026.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window) || quieto) return; /* Sin movimiento, las tres opciones quedan a la vista */
+  document.documentElement.classList.add('anim');
+
+  /* Opciones: el precio cuenta hasta el nuevo valor y WhatsApp lleva la elegida */
+  const ops = $$('.opcion'), bo = $$('.elegir button'), wa = $('#wa');
+  const pesos = n => '$' + String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, '.');
+  let actual = 480000, conteo = 0;
+  bo.forEach((b, i) => b.addEventListener('click', () => {
+    bo.forEach(x => x.setAttribute('aria-pressed', x === b));
+    const op = ops[i], hasta = +op.dataset.precio, desde = actual, el = $('.precio', op), t0 = performance.now();
+    ops.forEach(o => { o.classList.toggle('activa', o === op); $('.precio', o).textContent = pesos(+o.dataset.precio); });
+    actual = hasta;
+    cancelAnimationFrame(conteo);
+    if (desde !== hasta) {
+      const paso = t => {
+        const k = Math.min(1, Math.max(0, (t - t0) / 700));
+        el.textContent = pesos(k === 1 ? hasta : desde + (hasta - desde) * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) conteo = requestAnimationFrame(paso);
+      };
+      conteo = requestAnimationFrame(paso);
+    }
+    wa.href = 'https://wa.me/5491130011145?text=' + encodeURIComponent(`Hola Lautaro, vi la propuesta para la web del estudio. Me interesa la opción ${op.dataset.nombre}.`);
+    wa.textContent = 'Escribirle por la opción ' + op.dataset.nombre;
+    if (window.lmVisto) window.lmVisto('seccion', { x: 'Opcion ' + op.dataset.nombre });
+  }));
+
+  /* Entradas al bajar, escalonadas dentro de cada grupo */
+  $$('.filas, .cond, .cabeza, .abrir').forEach(g => $$('.rv', g).forEach((el, i) => el.style.setProperty('--d', i)));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('ya'); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  $$('.rv').forEach(el => io.observe(el));
+})();
+</script>
+<script src="/propuestas/_visto.js" data-p="gonzalez-torres" data-n="González Torres (Luciano)" defer></script>
+</body>
+</html>
