@@ -70,6 +70,26 @@
       .costos { grid-template-columns: 1fr 1fr; }
     }
     @media print { .res, .p, .c, ol.pedidos li { -webkit-print-color-adjust: exact; print-color-adjust: exact; } section { break-inside: avoid; } }
+
+    .items li { display: flex; gap: 10px; align-items: flex-start; }
+    .mk { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; margin-top: 1px; }
+    .mk svg { width: 12px; height: 12px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ok { background: #3f8a52; }
+    .falta { background: #c0392b; }
+    .e2 { background: var(--blue); }
+    .nv { background: #fff; border: 1.5px solid #b9b9b3; }
+    .nv svg { stroke: #9a9a94; }
+    .items li small { display: block; font-size: 13px; color: var(--muted); margin-top: 1px; }
+    .items li .red { color: #c0392b; font-weight: 500; }
+    .leyenda { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); margin: 4px 0 40px; }
+    .leyenda span { display: inline-flex; align-items: center; gap: 7px; }
+    .leyenda .mk { width: 16px; height: 16px; margin: 0; }
+    .leyenda .mk svg { width: 10px; height: 10px; }
+    .destacado { background: var(--olive-soft); border-radius: 14px; padding: 24px 24px 18px; border: none; }
+    .destacado + section { border-top: none; }
+    .link { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+    .pago { margin-top: 14px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); font-size: 14.5px; }
+    .pago b { font-weight: 600; }
   </style>
 </head>
 <body>
@@ -78,52 +98,60 @@
   <header>
     <p class="kicker">EP · 5 de diciembre de 2026</p>
     <h1>Respuesta a tu lista</h1>
-    <p class="sub">Todo lo que pediste, en tres grupos.</p>
+    <p class="sub">Qué cambié por tu pedido, qué ya funcionaba, qué entra en la Etapa 2 y qué es nuevo.</p>
   </header>
 
-  <div class="resumen">
-    <a class="res r1" href="#hecho"><b>12</b><span>Ya están hechos</span></a>
-    <a class="res r2" href="#etapa-2"><b>9</b><span>Etapa 2, ya presupuestada</span></a>
-    <a class="res r3" href="#nuevo"><b>10</b><span>Nuevos: se cotizan aparte</span></a>
+  <div class="leyenda">
+    <span><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span>Hecho</span>
+    <span><span class="mk falta"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg></span>Falta un dato tuyo</span>
+    <span><span class="mk e2"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Etapa 2</span>
+    <span><span class="mk nv"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>Nuevo, a cotizar</span>
   </div>
 
-  <section id="hecho">
-    <div class="head">
-      <h2>Ya está hecho<small>Funciona hoy, sin costo extra.</small></h2>
-      <span class="tag t1">Listo</span>
-    </div>
+  <section class="destacado">
+    <div class="head"><h2>Lo que cambié esta semana por tu pedido<small>Ya está en la tienda y en el panel, sin costo.</small></h2></div>
     <ul class="items">
-      <li>Dominio propio: epesteticaintegral.ar</li>
-      <li>Precio público y profesional, protegido</li>
-      <li>Actualizar precios por Excel</li>
-      <li>Crear marcas, categorías y productos</li>
-      <li>Descargar clientes y pedidos en Excel</li>
-      <li>Certificado al registrarse como profesional</li>
-      <li>Retiro sin cargo, envío aparte (aclarado)</li>
-      <li>Copias de seguridad diarias</li>
-      <li>Preparada para Google</li>
-      <li>Google Analytics y píxel de Meta <em>falta acceso</em></li>
-      <li>Páginas de políticas <em>falta tu OK</em></li>
-      <li>Usuario para tu secretaria <em>falta su mail</em></li>
+      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Marcas y categorías nuevas desde el panel<small>Con foto de portada y vademécums en PDF.</small></span></li>
+      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Descargar clientes y pedidos en Excel<small>Con el historial de compras de cada cliente.</small></span></li>
+      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Certificado al registrarse como profesional<small>Lo abrís desde la solicitud.</small></span></li>
+      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>«Retiro sin cargo» y «envío aparte» en el pedido<small>El envío se coordina y se paga por separado.</small></span></li>
+      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Google Analytics instalado<small>Ya mide las visitas de la tienda.</small></span></li>
+      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Lista para aparecer en Google<small>Se activa cuando abramos la tienda al público.</small></span></li>
+      <li><span class="mk falta"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg></span><span>Páginas de políticas de privacidad y de devoluciones<small>Los textos los redacto yo. <span class="red">Falta: razón social, CUIT y mail.</span></small></span></li>
+      <li><span class="mk falta"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg></span><span>Usuario para tu secretaria<small><span class="red">Falta: su nombre y su mail.</span></small></span></li>
     </ul>
-    <p class="nota">Catálogo: 300 productos, todos los de tus listas. 50 sin foto (Carthage 29, Biobellus 19, Collage 2): hay que pedírselas a las marcas.</p>
+  </section>
+
+  <section id="hecho">
+    <div class="head"><h2>Lo que ya funcionaba</h2></div>
+    <ul class="items">
+      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Dominio propio: epesteticaintegral.ar</span></li>
+      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Precio público y profesional<small>Protegido en la base de datos, no solo oculto.</small></span></li>
+      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Actualizar precios por Excel<small>Panel → Importar lista.</small></span></li>
+      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Cargar y editar productos</span></li>
+      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Copias de seguridad diarias</span></li>
+      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Retiro en el local</span></li>
+      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Carga del catálogo completo, sin cargo<small>300 productos de tus listas, con fichas, precios y fotos.</small></span></li>
+      <li><span class="mk falta"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg></span><span>50 productos sin foto<small>Las marcas no las tienen sueltas. Las subís vos desde Productos → «Sin foto» (está en Ayuda).</small></span></li>
+    </ul>
+    <p class="nota">Píxel de Meta: cuando quieras hacer campañas en Facebook o Instagram, armamos tu cuenta comercial y lo conectamos.</p>
   </section>
 
   <section id="etapa-2">
     <div class="head">
-      <h2>Etapa 2<small>Ya presupuestada en la propuesta de octubre.</small></h2>
+      <h2>Etapa 2<small>Ya presupuestada en la <a class="link" href="/propuestas/estetica-eugenia/" target="_blank" rel="noopener">propuesta de octubre</a>.</small></h2>
       <span class="tag t2">$490.000</span>
     </div>
     <ul class="items">
-      <li>Mercado Pago</li>
-      <li>Transferencia con tus datos bancarios</li>
-      <li>Adjuntar el comprobante</li>
-      <li>Pedidos pagados y pendientes</li>
-      <li>Stock por cantidad, se descuenta solo</li>
-      <li>Agotado no se puede comprar</li>
-      <li>El stock vuelve si se cancela</li>
-      <li>Aviso de stock mínimo</li>
-      <li>Botón de arrepentimiento (obligatorio por ley)</li>
+      <li><span class="mk e2"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>Mercado Pago</span></li>
+      <li><span class="mk e2"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>Transferencia con tus datos bancarios</span></li>
+      <li><span class="mk e2"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>Adjuntar el comprobante</span></li>
+      <li><span class="mk e2"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>Pedidos pagados y pendientes</span></li>
+      <li><span class="mk e2"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>Stock por cantidad, se descuenta solo</span></li>
+      <li><span class="mk e2"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>Agotado no se puede comprar</span></li>
+      <li><span class="mk e2"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>El stock vuelve si se cancela</span></li>
+      <li><span class="mk e2"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>Aviso de stock mínimo</span></li>
+      <li><span class="mk e2"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span>Botón de arrepentimiento (obligatorio por ley)</span></li>
     </ul>
     <div class="precio">
       <div class="p">Para arrancar (50%)<b>$245.000</b></div>
@@ -131,6 +159,7 @@
       <div class="p total">O todo junto, −10%<b>$441.000</b></div>
       <div class="p">Plazo<b>4 a 6 semanas</b></div>
     </div>
+    <p class="pago"><b>Cómo arrancar:</b> transferí el 50% ($245.000) o el total ($441.000) a la misma cuenta de los pagos anteriores, mandame el comprobante por WhatsApp y te paso el cronograma.</p>
   </section>
 
   <section id="nuevo">
@@ -139,16 +168,16 @@
       <span class="tag t3">A cotizar</span>
     </div>
     <ul class="items">
-      <li>Ventas en el local con lector de códigos</li>
-      <li>Mismo stock para local y online</li>
-      <li>Ingreso de mercadería escaneando</li>
-      <li>Ajustes e historial de movimientos</li>
-      <li>Lotes y vencimientos con alertas</li>
-      <li>Costos, rentabilidad y valor del inventario</li>
-      <li>Estadísticas de ventas</li>
-      <li>Secretaria con permisos y sus ventas</li>
-      <li>Facturación electrónica con ARCA</li>
-      <li>Cupones, promociones y carritos abandonados</li>
+      <li><span class="mk nv"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Ventas en el local con lector de códigos</span></li>
+      <li><span class="mk nv"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Mismo stock para local y online</span></li>
+      <li><span class="mk nv"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Ingreso de mercadería escaneando</span></li>
+      <li><span class="mk nv"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Ajustes e historial de movimientos</span></li>
+      <li><span class="mk nv"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Lotes y vencimientos con alertas</span></li>
+      <li><span class="mk nv"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Costos, rentabilidad y valor del inventario</span></li>
+      <li><span class="mk nv"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Estadísticas de ventas</span></li>
+      <li><span class="mk nv"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Secretaria con permisos y sus ventas</span></li>
+      <li><span class="mk nv"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Facturación electrónica con ARCA</span></li>
+      <li><span class="mk nv"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Cupones, promociones y carritos abandonados</span></li>
     </ul>
   </section>
 
@@ -165,9 +194,8 @@
   <section>
     <div class="head"><h2>Lo que necesito de vos</h2></div>
     <ol class="pedidos">
-      <li>Si querés la Etapa 2: el 50% para arrancar.</li>
+      <li>Si querés la Etapa 2: el pago para arrancar.</li>
       <li>Nombre y mail de tu secretaria.</li>
-      <li>Acceso a tu cuenta comercial de Meta, para el píxel.</li>
       <li>Razón social, CUIT y mail de contacto, para las políticas (los textos los redacto yo).</li>
       <li>Cinco datos del catálogo:
         <ul>
