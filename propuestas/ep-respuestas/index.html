@@ -4,939 +4,185 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>EP · Respuesta a tus consultas</title>
-  <meta property="og:title" content="EP · Respuesta a tus consultas" />
-  <meta property="og:description" content="Cada punto de tu lista, con su estado: qué ya funciona, qué sumé, qué entra en la Etapa 2 y qué se cotiza aparte." />
+  <title>EP · Respuesta a tu lista</title>
+  <meta property="og:title" content="EP · Respuesta a tu lista" />
+  <meta property="og:description" content="Lo que ya está hecho, lo que entra en la Etapa 2 y lo que es nuevo." />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@200..700&display=swap" />
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    /* Paleta y tipografía del sitio (css/style.css) */
     :root {
-      --bg: #0A0B0D;
-      --bg-card: #101217;
-      --bg-soft: #14171D;
-      --ink: #EDEBE8;
-      --text: #E4E2DF;
-      --text-mid: #A3A9B4;
-      --text-dim: #858C99;
-      --border: #1F232B;
-      --border-strong: #343A45;
-      --accent: #FF2D46;
-      --accent-soft: rgb(255 45 70 / .12);
-      --icon: #C9CDD4;
-      --icon-bg: rgb(237 235 232 / .06);
-      --sans:  'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
-      --serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-      --mono:  'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+      --ink: #1c1c19; --muted: #6b6b66; --line: #e4e4e1; --surface: #f6f6f4;
+      --olive: #716d5b; --olive-deep: #4f4c3f; --olive-soft: #ecebe5;
+      --blue: #2f5a8f; --blue-soft: #e8eef6;
     }
+    body { background: #fff; color: var(--ink); font-family: 'General Sans', system-ui, sans-serif; font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
 
-    html { scroll-behavior: smooth; }
+    header { padding: 64px 0 36px; }
+    .kicker { font-size: 13px; color: var(--muted); }
+    h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 500; letter-spacing: -.025em; line-height: 1.1; margin: 8px 0 12px; }
+    .sub { font-size: 16px; color: var(--muted); }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: var(--sans);
-      font-variation-settings: 'wdth' 100, 'wght' 380;
-      font-size: 16px;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+    .resumen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 48px; }
+    .res { display: block; padding: 18px; border-radius: 12px; background: var(--surface); text-decoration: none; color: inherit; }
+    .res b { display: block; font-size: 34px; font-weight: 500; letter-spacing: -.03em; line-height: 1; margin-bottom: 6px; }
+    .res span { font-size: 14px; color: var(--muted); }
+    .res.r1 { background: var(--olive-soft); } .res.r1 b { color: var(--olive-deep); }
+    .res.r2 { background: var(--blue-soft); } .res.r2 b { color: var(--blue); }
+    .res.r3 { background: #fff; border: 1px dashed #c9c9c4; }
+
+    section { padding: 36px 0; border-top: 1px solid var(--line); }
+    .head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+    h2 { font-size: 24px; font-weight: 500; letter-spacing: -.02em; }
+    h2 small { display: block; font-size: 14px; font-weight: 400; color: var(--muted); letter-spacing: 0; margin-top: 2px; }
+    .tag { font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .t1 { background: var(--olive-soft); color: var(--olive-deep); }
+    .t2 { background: var(--blue-soft); color: var(--blue); }
+    .t3 { border: 1px dashed #c9c9c4; color: var(--muted); }
+
+    .items { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+    .items li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+    .items li em { font-style: normal; font-size: 12.5px; color: var(--olive-deep); background: var(--olive-soft); padding: 1px 7px; border-radius: 999px; margin-left: 6px; white-space: nowrap; }
+    .nota { margin-top: 14px; font-size: 13.5px; color: var(--muted); }
+
+    .precio { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+    .p { padding: 12px 16px; border-radius: 10px; background: var(--surface); font-size: 13px; color: var(--muted); }
+    .p b { display: block; font-size: 19px; font-weight: 500; color: var(--ink); letter-spacing: -.01em; }
+    .p.total { background: var(--blue-soft); } .p.total b { color: var(--blue); }
+
+    .costos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .c { padding: 14px 16px; border-radius: 10px; background: var(--surface); font-size: 13.5px; color: var(--muted); }
+    .c b { display: block; font-size: 15px; font-weight: 500; color: var(--ink); margin-bottom: 2px; }
+
+    ol.pedidos { list-style: none; counter-reset: n; display: grid; gap: 8px; }
+    ol.pedidos > li { counter-increment: n; position: relative; padding: 12px 16px 12px 46px; border-radius: 10px; background: var(--surface); font-size: 15px; }
+    ol.pedidos > li::before { content: counter(n); position: absolute; left: 18px; top: 12px; font-weight: 600; color: var(--olive); }
+    ol.pedidos ul { margin-top: 6px; padding-left: 18px; font-size: 14px; color: var(--muted); display: grid; gap: 3px; }
+
+    footer { padding: 32px 0 48px; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); margin-top: 12px; }
+
+    @media (max-width: 720px) {
+      header { padding: 44px 0 28px; }
+      .resumen { grid-template-columns: 1fr; }
+      .items { grid-template-columns: 1fr; }
+      .costos { grid-template-columns: 1fr 1fr; }
     }
-
-    strong { color: var(--ink); font-weight: 560; }
-
-    .ico {
-      width: 20px;
-      height: 20px;
-      flex-shrink: 0;
-      fill: none;
-      stroke: var(--icon);
-      stroke-width: 1.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-
-    .ico-box {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 4px;
-      background: var(--icon-bg);
-      flex-shrink: 0;
-    }
-
-    /* ── PROGRESS BAR ── */
-    #progress {
-      position: fixed;
-      top: 0; left: 0;
-      height: 2px;
-      width: 0%;
-      background: var(--accent);
-      z-index: 999;
-      transition: width 0.1s linear;
-    }
-
-    /* ── LAYOUT ── */
-    .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
-    .wrap-wide { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
-
-    /* ── HERO ── */
-    .hero { padding: 88px 0 64px; border-bottom: 1px solid var(--border); }
-
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      margin-bottom: 22px;
-    }
-
-    .eyebrow::before {
-      content: '';
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 0 4px var(--accent-soft);
-      flex: none;
-    }
-
-    .hero h1 {
-      font-size: clamp(34px, 5.6vw, 52px);
-      font-weight: 400;
-      font-variation-settings: 'wdth' 100, 'wght' 330;
-      line-height: 1.08;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-      margin-bottom: 18px;
-    }
-
-    .hero h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; font-variation-settings: normal; font-size: 1.16em; letter-spacing: -.008em; }
-
-    .hero-sub { font-size: 17px; color: var(--text-mid); max-width: 560px; margin-bottom: 40px; }
-
-    .hero-meta { display: flex; gap: 20px 40px; flex-wrap: wrap; }
-
-    .hero-meta-item label {
-      display: block;
-      font-size: 11px;
-      font-weight: 560;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-dim);
-      margin-bottom: 4px;
-    }
-
-    .hero-meta-item span { font-size: 15px; font-weight: 560; color: var(--ink); }
-
-    /* ── SECTIONS ── */
-    section { padding: 64px 0; border-bottom: 1px solid var(--border); }
-
-    h2 {
-      font-size: 28px;
-      font-weight: 400;
-      font-variation-settings: 'wdth' 100, 'wght' 380;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-      margin-bottom: 12px;
-    }
-
-    .section-intro { font-size: 15px; color: var(--text-mid); margin-bottom: 32px; max-width: 620px; }
-
-    /* ── DIAGNÓSTICO: datos ── */
-    .datos {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      overflow: hidden;
-      margin-bottom: 28px;
-    }
-
-    .dato { display: flex; gap: 14px; align-items: flex-start; padding: 20px; background: var(--bg-card); }
-    .dato + .dato { border-left: 1px solid var(--border); }
-    .dato b { display: block; font-size: 17px; font-weight: 560; color: var(--ink); line-height: 1.3; }
-    .dato span { font-size: 13px; color: var(--text-mid); line-height: 1.45; }
-
-    .callout {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-      padding: 18px 20px;
-      border-left: 2px solid var(--accent);
-      background: var(--bg-card);
-      border-radius: 0 4px 4px 0;
-      font-size: 15px;
-      color: var(--text);
-    }
-
-    /* ── MAQUETA PRODUCTOS ── */
-    .demo {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-    }
-
-    .demo-col-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 560;
-      color: var(--text-mid);
-      margin-bottom: 10px;
-    }
-
-    .demo-col-label .ico { width: 16px; height: 16px; }
-
-    .prod {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .prod-img {
-      height: 150px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: radial-gradient(circle at 50% 60%, #1C2029 0%, #101217 70%);
-      position: relative;
-    }
-
-    .prod-img svg { width: 64px; height: 100px; }
-
-    .prod-body { padding: 14px 16px 16px; }
-    .prod-brand { font-family: var(--mono); font-size: 10px; font-weight: 560; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); }
-    .prod-name { font-size: 14px; font-weight: 560; color: var(--ink); margin: 2px 0 10px; }
-    .prod-price { font-size: 20px; font-weight: 560; color: var(--ink); letter-spacing: -0.01em; }
-    .prod-price s { font-size: 13px; font-weight: 400; color: var(--text-dim); margin-right: 6px; }
-
-    .prod-tag {
-      display: inline-block;
-      margin-top: 8px;
-      font-size: 11px;
-      font-weight: 560;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .prod-locked .prod-img::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgb(10 11 13 / .55);
-      backdrop-filter: blur(3px);
-    }
-
-    .prod-lock {
-      position: absolute;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 560;
-      color: var(--ink);
-    }
-
-    .prod-lock .ico { width: 26px; height: 26px; }
-
-    .demo-caption { margin-top: 10px; font-size: 13px; color: var(--text-mid); line-height: 1.45; }
-
-    /* ── EN TODAS ── */
-    .feat-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
-
-    .feat {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 16px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      font-size: 13px;
-      color: var(--text);
-      line-height: 1.4;
-    }
-
-    .feat b { display: block; font-size: 14px; font-weight: 560; color: var(--ink); margin-bottom: 2px; }
-    .feat span { color: var(--text-mid); }
-
-    /* ── ESCALAS ── */
-    .especial {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      border: 1px solid var(--accent);
-      background: var(--accent-soft);
-      border-radius: 4px;
-      padding: 16px 20px;
-      font-size: 15px;
-      color: var(--text);
-      margin-bottom: 24px;
-    }
-
-    .especial .ico { width: 24px; height: 24px; }
-
-    .escalas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
-
-    .escala {
-      display: flex;
-      flex-direction: column;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .escala-head { padding: 24px 24px 20px; border-bottom: 1px solid var(--border); }
-    .escala-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-
-    .escala-num {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .escala-title { font-size: 19px; font-weight: 560; letter-spacing: -0.01em; color: var(--ink); line-height: 1.25; margin-bottom: 8px; }
-    .escala-tagline { font-size: 13px; color: var(--text-mid); line-height: 1.5; }
-
-    .escala-price { padding: 20px 24px; border-bottom: 1px solid var(--border); background: var(--bg-soft); }
-    .escala-price-old { font-size: 14px; color: var(--text-dim); text-decoration: line-through; margin-bottom: 2px; }
-    .escala-price-value { font-size: 30px; font-weight: 560; letter-spacing: -0.02em; color: var(--ink); line-height: 1.1; }
-
-    .escala-price-stages { display: flex; flex-direction: column; gap: 6px; }
-    .escala-price-stages div { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 13px; color: var(--text-mid); }
-    .escala-price-stages s { font-size: 13px; color: var(--text-dim); margin-right: 8px; }
-    .escala-price-stages b { font-size: 21px; font-weight: 560; color: var(--ink); letter-spacing: -0.01em; }
-
-    .escala-facts { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
-    .escala-facts div { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--text-mid); line-height: 1.4; }
-    .escala-facts .ico { width: 16px; height: 16px; margin-top: 1px; }
-    .escala-facts b { color: var(--text); font-weight: 560; }
-
-    .escala-body { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 18px; flex: 1; }
-
-    .ticks { list-style: none; display: flex; flex-direction: column; gap: 9px; }
-    .ticks li { display: flex; gap: 10px; font-size: 14px; color: var(--text); line-height: 1.45; }
-    .ticks .ico { width: 16px; height: 16px; margin-top: 2px; }
-
-    .escala-meta { display: flex; flex-direction: column; gap: 12px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); }
-    .escala-meta div { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--text-mid); line-height: 1.45; }
-    .escala-meta .ico { width: 16px; height: 16px; margin-top: 2px; stroke: var(--text-dim); }
-    .escala-meta b { display: block; font-size: 11px; font-weight: 560; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-dim); }
-
-    .etapas { display: flex; flex-direction: column; gap: 10px; }
-    .etapa { padding: 12px 14px; border-radius: 4px; background: var(--bg-soft); font-size: 13px; color: var(--text-mid); line-height: 1.45; }
-    .etapa b { display: block; font-size: 12px; font-weight: 560; color: var(--accent); margin-bottom: 2px; }
-
-    /* ── COMPARATIVA ── */
-    .cmp { margin-top: 40px; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
-    .cmp-row { display: grid; grid-template-columns: 180px repeat(3, 1fr); border-bottom: 1px solid var(--border); }
-    .cmp-row:last-child { border-bottom: none; }
-    .cmp-row > div { padding: 13px 18px; font-size: 13px; line-height: 1.5; color: var(--text); }
-    .cmp-row > div + div { border-left: 1px solid var(--border); }
-    .cmp-head > div { font-family: var(--mono); font-size: 11px; font-weight: 560; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); background: var(--bg-soft); }
-    .cmp-k { font-weight: 560; color: var(--ink) !important; background: var(--bg-card); }
-
-    /* ── FLUJO CATÁLOGO ── */
-    .flow {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
-      align-items: stretch;
-      gap: 8px;
-      margin-bottom: 28px;
-    }
-
-    .flow-step {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 16px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      font-size: 13px;
-      color: var(--text-mid);
-      line-height: 1.4;
-    }
-
-    .flow-step b { display: block; font-size: 14px; color: var(--ink); font-weight: 560; margin-bottom: 2px; }
-    .flow-step.is-last { border-color: var(--accent); }
-
-    .flow-arrow { display: flex; align-items: center; justify-content: center; }
-    .flow-arrow .ico { width: 18px; height: 18px; stroke: var(--text-dim); }
-
-    .serv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
-
-    .serv { display: flex; gap: 14px; align-items: flex-start; padding: 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px; }
-    .serv b { display: block; font-size: 14px; font-weight: 560; color: var(--ink); margin-bottom: 2px; }
-    .serv span { font-size: 13px; color: var(--text-mid); line-height: 1.45; }
-
-    .quote {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding: 18px 20px;
-      border-radius: 4px;
-      border: 1px dashed var(--border-strong);
-    }
-
-    .quote-value { font-size: 16px; font-weight: 560; color: var(--accent); }
-    .quote p { font-size: 13px; color: var(--text-mid); max-width: 460px; }
-
-    /* ── PAGOS ── */
-    .pago-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
-    .pago-opt { display: flex; gap: 14px; align-items: flex-start; background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px; padding: 16px; }
-    .pago-opt b { display: block; font-size: 15px; font-weight: 560; color: var(--ink); margin-bottom: 2px; }
-    .pago-opt span { font-size: 13px; color: var(--text-mid); }
-
-    .pagos { border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
-    .pagos-row { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; border-bottom: 1px solid var(--border); }
-    .pagos-row:last-child { border-bottom: none; }
-    .pagos-row > div { padding: 13px 18px; font-size: 14px; color: var(--text); font-variant-numeric: tabular-nums; }
-    .pagos-row > div + div { text-align: right; }
-    .pagos-head > div { font-family: var(--mono); font-size: 11px; font-weight: 560; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); background: var(--bg-soft); }
-    .pagos-name { font-weight: 560; color: var(--ink) !important; }
-    .pagos-name small { display: block; font-weight: 400; font-size: 12px; color: var(--text-dim); }
-    .pagos-name small s { margin-right: 6px; }
-    .pagos-best { color: var(--accent) !important; font-weight: 560; }
-
-    /* ── NECESITO / NO INCLUIDO ── */
-    .need-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .need { display: flex; gap: 12px; align-items: center; padding: 12px 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px; font-size: 14px; color: var(--text); line-height: 1.4; }
-    .need small { display: block; font-size: 12px; color: var(--text-dim); }
-
-    .no-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
-    .no-chip { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--border); border-radius: 999px; font-size: 13px; color: var(--text-mid); }
-    .no-chip .ico { width: 14px; height: 14px; stroke: var(--text-dim); }
-
-    /* ── CIERRE ── */
-    .cierre p { font-size: 17px; color: var(--text); margin-bottom: 24px; max-width: 600px; }
-
-    .portfolio-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      border: 1px solid var(--accent);
-      border-radius: 4px;
-      padding: 13px 20px;
-      font-size: 14px;
-      font-weight: 560;
-      color: var(--accent);
-      text-decoration: none;
-      transition: background 0.15s, color 0.15s;
-    }
-
-    .portfolio-link .ico { width: 16px; height: 16px; transition: stroke 0.15s; }
-    .portfolio-link:hover { background: var(--accent); color: var(--bg); }
-    .portfolio-link:hover .ico { stroke: var(--bg); }
-
-    footer { padding: 32px 0 40px; text-align: center; font-size: 13px; color: var(--text-dim); }
-
-    /* ── FADE IN (solo si corre el JS; sin JS la página se ve entera) ── */
-    .js .fade { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
-    .js .fade.visible { opacity: 1; transform: none; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .js .fade { opacity: 1; transform: none; transition: none; }
-    }
-
-    /* ── TABLET ── */
-    @media (max-width: 980px) {
-      .escalas { grid-template-columns: 1fr; max-width: 812px; margin: 0 auto; }
-      .cmp { max-width: 812px; margin-left: auto; margin-right: auto; }
-      .cmp-head { display: none; }
-      .cmp-row { grid-template-columns: 1fr; }
-      .cmp-row > div + div { border-left: none; border-top: 1px solid var(--border); }
-      .cmp-row > div[data-e]::before {
-        content: attr(data-e);
-        display: block;
-        font-size: 11px;
-        font-weight: 560;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin-bottom: 2px;
-      }
-      .cmp-k { font-size: 14px !important; }
-      .feat-grid { grid-template-columns: repeat(2, 1fr); }
-      .flow { grid-template-columns: 1fr; }
-      .flow-arrow { transform: rotate(90deg); height: 20px; }
-      .flow-step { flex-direction: row; align-items: flex-start; }
-    }
-
-    /* ── MOBILE ── */
-    @media (max-width: 640px) {
-      .wrap, .wrap-wide { padding: 0 16px; }
-      .hero { padding: 60px 0 48px; }
-      section { padding: 52px 0; }
-      .datos { grid-template-columns: 1fr; }
-      .dato + .dato { border-left: none; border-top: 1px solid var(--border); }
-      .demo { grid-template-columns: 1fr 1fr; }
-      .demo > div:last-child { grid-column: 1 / -1; }
-      .demo > div:last-child .prod { display: grid; grid-template-columns: 120px 1fr; }
-      .demo > div:last-child .prod-img { height: auto; min-height: 120px; }
-      .prod-img { height: 120px; }
-      .prod-img svg { width: 48px; height: 78px; }
-      .prod-body { padding: 12px; }
-      .prod-price { font-size: 17px; }
-      .escala-head, .escala-price, .escala-body { padding-left: 18px; padding-right: 18px; }
-      .feat { padding: 14px; }
-      .serv-grid, .pago-opts, .need-grid { grid-template-columns: 1fr; }
-      .pagos-head { display: none; }
-      .pagos-row { grid-template-columns: 1fr 1fr; }
-      .pagos-row > div { padding: 10px 16px; }
-      .pagos-row > div + div { text-align: left; }
-      .pagos-name { grid-column: 1 / -1; padding-top: 16px !important; padding-bottom: 4px !important; }
-      .pagos-row > div[data-k]::before {
-        content: attr(data-k);
-        display: block;
-        font-size: 11px;
-        font-weight: 560;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: var(--text-dim);
-      }
-      .pagos-row > div[data-k]:last-child { grid-column: 1 / -1; padding-bottom: 16px; }
-    }
-
-    @media print {
-      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      #progress { display: none; }
-      .js .fade { opacity: 1; transform: none; transition: none; }
-      .escala, .cmp-row, .pagos-row, .serv, .feat, .need { break-inside: avoid; }
-      h2 { break-after: avoid; }
-    }
-  
-    /* ── RESPUESTAS (5/12) ── */
-    .h2-sub { margin-top: 48px; }
-    .nota { margin-top: 16px; font-size: 13px; color: var(--text-dim); }
-
-    .estado {
-      display: inline-block; justify-self: start; white-space: nowrap;
-      font-family: var(--mono); font-size: 10.5px; font-weight: 560; letter-spacing: .1em; text-transform: uppercase;
-      padding: 5px 10px; border-radius: 999px; border: 1px solid transparent;
-    }
-    .e-ya { color: #8FD3AE; background: rgb(111 207 151 / .10); }
-    .e-ahora { color: var(--accent); background: var(--accent-soft); }
-    .e-etapa { color: #A9C1FF; background: rgb(120 160 255 / .12); }
-    .e-gestion { color: var(--text-mid); border-color: var(--border-strong); border-style: dashed; }
-    .e-info { color: var(--text); background: var(--icon-bg); }
-
-    .resumen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .res { display: flex; flex-direction: column; gap: 10px; padding: 18px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px; text-decoration: none; color: var(--text-mid); font-size: 13px; line-height: 1.45; transition: border-color .15s; }
-    .res:hover { border-color: var(--border-strong); }
-    .res b { font-size: 40px; font-weight: 400; font-variation-settings: 'wdth' 100, 'wght' 330; letter-spacing: -.03em; color: var(--ink); line-height: 1; }
-
-    .lista { border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
-    .item { display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; padding: 16px 20px; background: var(--bg-card); }
-    .item + .item { border-top: 1px solid var(--border); }
-    .item-pedido { font-size: 15px; color: var(--ink); font-variation-settings: 'wdth' 100, 'wght' 480; line-height: 1.4; }
-    .item .estado { grid-column: 2; grid-row: 1; justify-self: end; align-self: start; }
-    .item-resp { grid-column: 1 / -1; font-size: 14px; color: var(--text-mid); line-height: 1.55; max-width: 640px; }
-
-    .bloque { display: grid; grid-template-columns: 1.4fr 1fr; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
-    .bloque-body { padding: 24px; background: var(--bg-card); }
-    .lineas { list-style: none; display: flex; flex-direction: column; gap: 16px; }
-    .lineas li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--text-mid); line-height: 1.5; }
-    .lineas li .ico { margin-top: 1px; }
-    .lineas b { display: block; color: var(--ink); font-weight: 560; font-size: 14px; }
-    .bloque-precio { padding: 24px; background: var(--bg-soft); border-left: 1px solid var(--border); display: flex; flex-direction: column; }
-    .precio-label { font-family: var(--mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #A9C1FF; margin-bottom: 6px; }
-    .precio { font-size: 38px; font-weight: 560; letter-spacing: -.02em; color: var(--ink); line-height: 1.1; margin-bottom: 18px; }
-    .precio-filas { display: flex; flex-direction: column; gap: 8px; }
-    .precio-filas div { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--text-mid); align-items: baseline; }
-    .precio-filas b { font-size: 17px; color: var(--ink); font-weight: 560; font-variant-numeric: tabular-nums; }
-    .precio-alt { padding-top: 8px; border-top: 1px solid var(--border); }
-    .precio-nota { margin-top: auto; padding-top: 18px; font-size: 12.5px; color: var(--text-dim); line-height: 1.45; }
-
-    .modulos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
-    .modulo { display: flex; gap: 14px; align-items: flex-start; padding: 16px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px; }
-    .modulo b { display: block; font-size: 14px; font-weight: 560; color: var(--ink); margin-bottom: 2px; }
-    .modulo span { font-size: 13px; color: var(--text-mid); line-height: 1.45; }
-    .modulo:last-child:nth-child(odd) { grid-column: 1 / -1; }
-
-    .tabla { border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
-    .fila { display: grid; grid-template-columns: 210px 1fr; }
-    .fila + .fila { border-top: 1px solid var(--border); }
-    .fila > div { padding: 14px 18px; font-size: 14px; line-height: 1.5; color: var(--text); }
-    .fila .k { background: var(--bg-card); color: var(--ink); font-weight: 560; }
-
-    .pasos { list-style: none; counter-reset: p; display: flex; flex-direction: column; gap: 10px; }
-    .pasos li { counter-increment: p; position: relative; padding: 14px 16px 14px 48px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 4px; font-size: 14.5px; color: var(--text-mid); line-height: 1.5; }
-    .pasos li::before { content: counter(p); position: absolute; left: 18px; top: 15px; font-family: var(--mono); font-size: 13px; color: var(--accent); }
-    .pasos b { color: var(--ink); font-weight: 560; }
-    .pasos-chicos li { font-size: 14px; }
-    .h3 { font-size: 18px; font-weight: 400; font-variation-settings: 'wdth' 100, 'wght' 440; color: var(--ink); margin: 40px 0 14px; }
-
-    .politica { border: 1px solid var(--border); border-radius: 4px; background: var(--bg-card); margin-bottom: 10px; }
-    .politica summary { cursor: pointer; padding: 16px 20px; font-size: 16px; color: var(--ink); font-weight: 560; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-    .politica summary::-webkit-details-marker { display: none; }
-    .politica summary::after { content: '+'; font-family: var(--mono); color: var(--text-dim); font-size: 18px; }
-    .politica[open] summary::after { content: '−'; }
-    .politica-texto { padding: 4px 20px 22px; font-size: 14.5px; color: var(--text); line-height: 1.65; max-width: 700px; }
-    .politica-texto h4 { font-size: 13px; font-family: var(--mono); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--text-dim); margin: 22px 0 6px; }
-    .politica-texto p + p { margin-top: 10px; }
-    mark { background: rgb(232 200 114 / .18); color: #F0D589; padding: 0 4px; border-radius: 3px; }
-
-    @media (max-width: 980px) {
-      .resumen { grid-template-columns: 1fr 1fr; }
-      .bloque { grid-template-columns: 1fr; }
-      .bloque-precio { border-left: none; border-top: 1px solid var(--border); }
-    }
-    @media (max-width: 640px) {
-      .item { grid-template-columns: 1fr; padding: 14px 16px; }
-      .item .estado { grid-column: 1; grid-row: 1; justify-self: start; }
-      .item-pedido { grid-row: 2; }
-      .modulos { grid-template-columns: 1fr; }
-      .fila { grid-template-columns: 1fr; }
-      .fila .k { padding-bottom: 4px; background: none; }
-      .fila > div + div { padding-top: 0; }
-      .res b { font-size: 32px; }
-    }
-    @media print {
-      .politica { break-inside: avoid; }
-      .item, .modulo, .pasos li { break-inside: avoid; }
-    }
+    @media print { .res, .p, .c, ol.pedidos li { -webkit-print-color-adjust: exact; print-color-adjust: exact; } section { break-inside: avoid; } }
   </style>
 </head>
 <body>
-
-<!-- Íconos de línea (trazo 1.6, color de acento) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
-  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8M16 17H8M10 9H8"/></symbol>
-  <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
-  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
-  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
-  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
-  <symbol id="i-usercheck" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></symbol>
-  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-  <symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.7 4.73a2 2 0 0 0 2 0L20.7 7"/></symbol>
-  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
-  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
-  <symbol id="i-image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.09-3.09a2 2 0 0 0-2.82 0L6 21"/></symbol>
-  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
-  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
-  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
-  <symbol id="i-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></symbol>
-  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
-  <symbol id="i-dashboard" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></symbol>
-  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
-  <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01M6 18h.01"/></symbol>
-  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
-  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></symbol>
-  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol>
-  <symbol id="i-bottle" viewBox="0 0 40 64"><rect x="15" y="2" width="10" height="9" rx="1.5"/><path d="M13 11h14v5a4 4 0 0 0 2 3.5c2.4 1.4 4 3.9 4 6.7V56a6 6 0 0 1-6 6H13a6 6 0 0 1-6-6V26.2c0-2.8 1.6-5.3 4-6.7a4 4 0 0 0 2-3.5z"/><path d="M7 34h26M7 48h26"/></symbol>
-</svg>
-
-<div id="progress"></div>
-
 <div class="wrap">
 
-  <header class="hero fade">
-    <div class="eyebrow">Respuesta a tus consultas</div>
-    <h1>Todo lo que pediste, <em>punto por punto</em></h1>
-    <p class="hero-sub">Revisé cada punto de tu lista y te cuento en qué estado está: si ya funciona, si lo sumé ahora, si entra en la Etapa 2 que ya estaba presupuestada o si es parte de un sistema de gestión nuevo, que se cotiza aparte.</p>
-    <div class="hero-meta">
-      <div class="hero-meta-item"><label>Preparado para</label><span>Eugenia · EP</span></div>
-      <div class="hero-meta-item"><label>Preparado por</label><span>Lautaro</span></div>
-      <div class="hero-meta-item"><label>Fecha</label><span>5 de diciembre de 2026</span></div>
-    </div>
+  <header>
+    <p class="kicker">EP · 5 de diciembre de 2026</p>
+    <h1>Respuesta a tu lista</h1>
+    <p class="sub">Todo lo que pediste, en tres grupos.</p>
   </header>
 
-  <!-- RESUMEN -->
-  <section class="fade">
-    <div class="eyebrow">En resumen</div>
-    <h2>Tus 37 puntos, en cuatro grupos</h2>
-    <p class="section-intro">Cada punto de tu lista lleva una de estas cuatro etiquetas.</p>
-    <div class="resumen">
-      <a class="res" href="#lista"><span class="estado e-ya">Ya funciona</span><b>6</b><span>Estaba hecho desde el lanzamiento.</span></a>
-      <a class="res" href="#lista"><span class="estado e-ahora">Sumado ahora</span><b>8</b><span>Lo hice esta semana, sin costo.</span></a>
-      <a class="res" href="#etapa-2"><span class="estado e-etapa">Etapa 2</span><b>9</b><span>Ya presupuestado en la propuesta: $490.000.</span></a>
-      <a class="res" href="#gestion"><span class="estado e-gestion">Sistema de gestión</span><b>13</b><span>Nuevo: no estaba en la propuesta. Se cotiza aparte.</span></a>
+  <div class="resumen">
+    <a class="res r1" href="#hecho"><b>12</b><span>Ya están hechos</span></a>
+    <a class="res r2" href="#etapa-2"><b>9</b><span>Etapa 2, ya presupuestada</span></a>
+    <a class="res r3" href="#nuevo"><b>10</b><span>Nuevos: se cotizan aparte</span></a>
+  </div>
+
+  <section id="hecho">
+    <div class="head">
+      <h2>Ya está hecho<small>Funciona hoy, sin costo extra.</small></h2>
+      <span class="tag t1">Listo</span>
     </div>
-    <p class="nota">El punto que queda, «verificar la cantidad de productos», es una consulta: la respondo en el punto 1.</p>
+    <ul class="items">
+      <li>Dominio propio: epesteticaintegral.ar</li>
+      <li>Precio público y profesional, protegido</li>
+      <li>Actualizar precios por Excel</li>
+      <li>Crear marcas, categorías y productos</li>
+      <li>Descargar clientes y pedidos en Excel</li>
+      <li>Certificado al registrarse como profesional</li>
+      <li>Retiro sin cargo, envío aparte (aclarado)</li>
+      <li>Copias de seguridad diarias</li>
+      <li>Preparada para Google</li>
+      <li>Google Analytics y píxel de Meta <em>falta acceso</em></li>
+      <li>Páginas de políticas <em>falta tu OK</em></li>
+      <li>Usuario para tu secretaria <em>falta su mail</em></li>
+    </ul>
+    <p class="nota">Catálogo: 300 productos, todos los de tus listas. 50 sin foto (Carthage 29, Biobellus 19, Collage 2): hay que pedírselas a las marcas.</p>
   </section>
 
-  <!-- LISTA -->
-  <section class="fade" id="lista">
-    <div class="eyebrow">Tu lista</div>
-    <h2>1. Marcas y productos</h2>
-    <div class="lista">
-      <div class="item">
-        <p class="item-pedido">Agregar marcas, categorías y productos por tu cuenta</p>
-        <span class="estado e-ahora">Sumado ahora</span>
-        <p class="item-resp">Los productos ya se podían cargar. Ahora el panel tiene <strong>Marcas y categorías</strong>: creás una marca con su foto de portada y sus vademécums en PDF, y sumás las categorías que quieras. En <strong>Ayuda</strong> tenés los pasos.</p>
-      </div>
-      <div class="item">
-        <p class="item-pedido">Actualizar precios y productos de forma masiva con Excel</p>
-        <span class="estado e-ya">Ya funciona</span>
-        <p class="item-resp">Es <strong>Importar lista</strong>: subís el Excel de la marca, te muestra qué productos son nuevos y qué precios cambiaron, y recién ahí lo aplicás. La única excepción es Carthage, que manda la lista en PDF: esos precios se cambian a mano, salvo que la marca te la pase en Excel.</p>
-      </div>
-      <div class="item">
-        <p class="item-pedido">Verificar la cantidad de productos y las imágenes pendientes</p>
-        <span class="estado e-info">Revisado</span>
-        <p class="item-resp">Hay <strong>300 productos</strong> (395 presentaciones), que son todos los de las listas que me pasaste: Collage 89, Biobellus 77 y Carthage 134. Si vendés más, me faltan esas listas. <strong>Sin foto hay 50</strong>: Carthage 29, Biobellus 19 y Collage 2. Son productos que no tienen foto suelta en el material de la marca: si se las pedís, las subís desde Productos con el filtro «Sin foto».</p>
-      </div>
+  <section id="etapa-2">
+    <div class="head">
+      <h2>Etapa 2<small>Ya presupuestada en la propuesta de octubre.</small></h2>
+      <span class="tag t2">$490.000</span>
     </div>
-
-    <h2 class="h2-sub">2. Medios de pago</h2>
-    <div class="lista">
-      <div class="item"><p class="item-pedido">Datos bancarios para pagar por transferencia</p><span class="estado e-etapa">Etapa 2</span><p class="item-resp">Aparecen al confirmar el pedido.</p></div>
-      <div class="item"><p class="item-pedido">Pagos online con Mercado Pago</p><span class="estado e-etapa">Etapa 2</span><p class="item-resp">La clienta paga en el momento y el pedido te llega marcado como pagado.</p></div>
-      <div class="item"><p class="item-pedido">Adjuntar el comprobante de transferencia</p><span class="estado e-etapa">Etapa 2</span><p class="item-resp">La clienta lo sube al hacer el pedido y lo ves en el panel.</p></div>
-      <div class="item"><p class="item-pedido">Diferenciar los pedidos pagados de los pendientes</p><span class="estado e-etapa">Etapa 2</span><p class="item-resp">Cada pedido muestra si está pagado o pendiente, y podés filtrar por eso.</p></div>
-    </div>
-
-    <h2 class="h2-sub">3. Envíos</h2>
-    <div class="lista">
-      <div class="item"><p class="item-pedido">Mantener el retiro en el local sin cargo</p><span class="estado e-ya">Ya funciona</span><p class="item-resp">Ahora además dice «Retiro sin cargo» al elegir la entrega.</p></div>
-      <div class="item"><p class="item-pedido">Aclarar que el envío no está incluido en el total</p><span class="estado e-ahora">Sumado ahora</span><p class="item-resp">Al elegir envío, el pedido dice: «El envío no está incluido en el total: lo coordinamos con vos por WhatsApp y se abona aparte».</p></div>
-    </div>
-
-    <h2 class="h2-sub">4. Stock e inventario</h2>
-    <div class="lista">
-      <div class="item"><p class="item-pedido">Cargar la cantidad disponible de cada producto</p><span class="estado e-etapa">Etapa 2</span><p class="item-resp">Hoy cada presentación se marca como «Disponible», «Pocas unidades» o «Sin stock». Con la Etapa 2 pasa a ser una cantidad.</p></div>
-      <div class="item"><p class="item-pedido">Que el stock se descuente solo con cada venta</p><span class="estado e-etapa">Etapa 2</span><p class="item-resp">Con cada venta de la tienda online.</p></div>
-      <div class="item"><p class="item-pedido">Que lo agotado aparezca así y no se pueda comprar</p><span class="estado e-etapa">Etapa 2</span><p class="item-resp">Hoy ya podés marcar una presentación como «Sin stock» y no se puede pedir. Con la Etapa 2 pasa solo, cuando la cantidad llega a cero.</p></div>
-      <div class="item"><p class="item-pedido">Que el stock vuelva si se cancela un pedido</p><span class="estado e-etapa">Etapa 2</span><p class="item-resp">Al cancelar, las unidades vuelven al stock.</p></div>
-      <div class="item"><p class="item-pedido">Alertas de stock mínimo</p><span class="estado e-etapa">Etapa 2</span><p class="item-resp">Elegís el mínimo de cada producto y el panel te avisa cuando lo alcanza.</p></div>
-      <div class="item"><p class="item-pedido">Que las ventas del local y las online compartan el mismo stock</p><span class="estado e-gestion">Sistema de gestión</span><p class="item-resp">Necesita registrar las ventas del local en el sistema: es el punto de venta.</p></div>
-      <div class="item"><p class="item-pedido">Usar la pistola lectora de códigos de barras</p><span class="estado e-gestion">Sistema de gestión</span><p class="item-resp">Para vender en el local, ingresar mercadería y hacer controles de inventario.</p></div>
-      <div class="item"><p class="item-pedido">Escanear un producto y sumar la cantidad recibida</p><span class="estado e-gestion">Sistema de gestión</span><p class="item-resp">El ingreso de mercadería.</p></div>
-      <div class="item"><p class="item-pedido">Ajustes a mano e historial de entradas y salidas</p><span class="estado e-gestion">Sistema de gestión</span><p class="item-resp">Cada movimiento queda registrado: quién, cuándo y por qué.</p></div>
-      <div class="item"><p class="item-pedido">Lotes, vencimientos y alertas de productos por vencer</p><span class="estado e-gestion">Sistema de gestión</span><p class="item-resp">Hoy cada producto tiene un campo de texto para el vencimiento. Llevarlo por lote, con alertas, es parte del sistema.</p></div>
-    </div>
-
-    <h2 class="h2-sub">5. Administración y gestión comercial</h2>
-    <div class="lista">
-      <div class="item"><p class="item-pedido">Un usuario para tu secretaria</p><span class="estado e-ahora">Sumado ahora</span><p class="item-resp">Te lo creo apenas me pases su mail. Va a tener el mismo acceso que vos. Que vea menos cosas (por ejemplo, sin los costos) es parte del sistema de gestión.</p></div>
-      <div class="item"><p class="item-pedido">Historial de compras de cada cliente y exportar la base</p><span class="estado e-ahora">Sumado ahora</span><p class="item-resp">En Profesionales, <strong>«Descargar clientes en Excel»</strong> baja la lista completa con cuántos pedidos hizo cada una, por cuánto y cuándo. En Pedidos, <strong>«Descargar en Excel»</strong> baja todos los pedidos con cada producto.</p></div>
-      <div class="item"><p class="item-pedido">Registrar todas las ventas, separando las del local y las online</p><span class="estado e-gestion">Sistema de gestión</span><p class="item-resp">Las online ya quedan registradas en Pedidos. Las del local entran con el punto de venta.</p></div>
-      <div class="item"><p class="item-pedido">Estadísticas por día, mes, marca y producto</p><span class="estado e-gestion">Sistema de gestión</span></div>
-      <div class="item"><p class="item-pedido">Cargar los costos de compra, visibles solo para administración</p><span class="estado e-gestion">Sistema de gestión</span></div>
-      <div class="item"><p class="item-pedido">Rentabilidad de los productos y valor total del inventario</p><span class="estado e-gestion">Sistema de gestión</span></div>
-      <div class="item"><p class="item-pedido">Facturación electrónica con ARCA</p><span class="estado e-gestion">Sistema de gestión</span><p class="item-resp">Se conecta con un servicio de facturación electrónica, que tiene su propio abono mensual.</p></div>
-      <div class="item"><p class="item-pedido">Saber qué ventas hizo tu secretaria, para sus incentivos</p><span class="estado e-gestion">Sistema de gestión</span></div>
-    </div>
-
-    <h2 class="h2-sub">6. Clientes y herramientas comerciales</h2>
-    <div class="lista">
-      <div class="item"><p class="item-pedido">Precios distintos para público y profesionales</p><span class="estado e-ya">Ya funciona</span><p class="item-resp">Una profesional aprobada ve su precio y las líneas exclusivas. El público no las ve.</p></div>
-      <div class="item"><p class="item-pedido">Adjuntar el certificado de formación al registrarse</p><span class="estado e-ahora">Sumado ahora</span><p class="item-resp">Es opcional para la profesional (PDF o foto). Lo abrís desde la solicitud, con «Ver archivo». Queda en una carpeta privada: solo lo ve quien administra.</p></div>
-      <div class="item"><p class="item-pedido">Promociones, descuentos y cupones</p><span class="estado e-gestion">Sistema de gestión</span><p class="item-resp">Hoy existe el descuento general para profesionales, en Ajustes.</p></div>
-      <div class="item"><p class="item-pedido">Identificar y recuperar carritos abandonados</p><span class="estado e-gestion">Sistema de gestión</span><p class="item-resp">Necesita primero el carrito con pago de la Etapa 2.</p></div>
-    </div>
-
-    <h2 class="h2-sub">7. Página web y seguridad</h2>
-    <div class="lista">
-      <div class="item"><p class="item-pedido">Dominio propio</p><span class="estado e-ya">Ya funciona</span><p class="item-resp">epesteticaintegral.ar, a tu nombre.</p></div>
-      <div class="item"><p class="item-pedido">Que los precios profesionales y los datos administrativos estén protegidos</p><span class="estado e-ya">Ya funciona</span><p class="item-resp">Están protegidos en la base de datos, no solo ocultos en la página: aunque alguien sepa buscarlos, sin una cuenta aprobada no los recibe.</p></div>
-      <div class="item"><p class="item-pedido">Copias de seguridad</p><span class="estado e-ya">Ya funciona</span><p class="item-resp">Automáticas, todos los días.</p></div>
-      <div class="item"><p class="item-pedido">Posicionamiento en Google</p><span class="estado e-ahora">Sumado ahora</span><p class="item-resp">Cada producto tiene su título y su descripción para Google, y ahora está el mapa del sitio que leen los buscadores. La tienda sigue oculta a propósito hasta que la abramos al público.</p></div>
-      <div class="item"><p class="item-pedido">Google Analytics y píxel de Meta</p><span class="estado e-ahora">Sumado ahora</span><p class="item-resp">La tienda ya está preparada. Google Analytics lo configuro yo. Para el píxel de Meta necesito acceso a tu cuenta comercial de Meta, la misma desde la que vas a hacer publicidad.</p></div>
-      <div class="item"><p class="item-pedido">Políticas de privacidad, cambios y devoluciones</p><span class="estado e-ahora">Sumado ahora</span><p class="item-resp">Cada una tiene su página y un link al pie de la tienda. Los textos los redacté yo: están al final de este documento, para que los revises.</p></div>
+    <ul class="items">
+      <li>Mercado Pago</li>
+      <li>Transferencia con tus datos bancarios</li>
+      <li>Adjuntar el comprobante</li>
+      <li>Pedidos pagados y pendientes</li>
+      <li>Stock por cantidad, se descuenta solo</li>
+      <li>Agotado no se puede comprar</li>
+      <li>El stock vuelve si se cancela</li>
+      <li>Aviso de stock mínimo</li>
+      <li>Botón de arrepentimiento (obligatorio por ley)</li>
+    </ul>
+    <div class="precio">
+      <div class="p">Para arrancar (50%)<b>$245.000</b></div>
+      <div class="p">Contra entrega<b>$245.000</b></div>
+      <div class="p total">O todo junto, −10%<b>$441.000</b></div>
+      <div class="p">Plazo<b>4 a 6 semanas</b></div>
     </div>
   </section>
 
-  <!-- ETAPA 2 -->
-  <section class="fade" id="etapa-2">
-    <div class="eyebrow">Ya presupuestado</div>
-    <h2>Etapa 2: cobrar online y llevar el stock</h2>
-    <p class="section-intro">Es la segunda etapa de la propuesta de octubre. Con esto la tienda deja de recibir pedidos para confirmar por WhatsApp y pasa a vender sola.</p>
-    <div class="bloque">
-      <div class="bloque-body">
-        <ul class="lineas">
-          <li><svg class="ico"><use href="#i-card"/></svg><span><b>Pagos</b> Mercado Pago, transferencia con tus datos bancarios y comprobante adjunto.</span></li>
-          <li><svg class="ico"><use href="#i-dashboard"/></svg><span><b>Pedidos</b> Pagados y pendientes, separados.</span></li>
-          <li><svg class="ico"><use href="#i-package"/></svg><span><b>Stock</b> Cantidad por presentación, descuento automático con cada venta, agotado sin poder comprarse, reposición si se cancela y aviso de stock mínimo.</span></li>
-          <li><svg class="ico"><use href="#i-truck"/></svg><span><b>Entrega</b> Retiro sin cargo, o envío coordinado aparte como pediste.</span></li>
-          <li><svg class="ico"><use href="#i-shield"/></svg><span><b>Botón de arrepentimiento</b> La ley lo exige a toda tienda que cobra online. Va incluido.</span></li>
+  <section id="nuevo">
+    <div class="head">
+      <h2>Nuevo: sistema de gestión<small>No estaba en la propuesta. Lo cotizo por módulos, para después de la Etapa 2.</small></h2>
+      <span class="tag t3">A cotizar</span>
+    </div>
+    <ul class="items">
+      <li>Ventas en el local con lector de códigos</li>
+      <li>Mismo stock para local y online</li>
+      <li>Ingreso de mercadería escaneando</li>
+      <li>Ajustes e historial de movimientos</li>
+      <li>Lotes y vencimientos con alertas</li>
+      <li>Costos, rentabilidad y valor del inventario</li>
+      <li>Estadísticas de ventas</li>
+      <li>Secretaria con permisos y sus ventas</li>
+      <li>Facturación electrónica con ARCA</li>
+      <li>Cupones, promociones y carritos abandonados</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="head"><h2>Titularidad y costos</h2></div>
+    <div class="costos">
+      <div class="c"><b>Dominio y datos</b>Son tuyos.</div>
+      <div class="c"><b>Tienda y alojamiento</b>En mis cuentas, como parte del servicio.</div>
+      <div class="c"><b>Infraestructura</b>Aprox. USD 45 por mes, desde diciembre.</div>
+      <div class="c"><b>Mantenimiento</b>Incluido el primer año.</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="head"><h2>Lo que necesito de vos</h2></div>
+    <ol class="pedidos">
+      <li>Si querés la Etapa 2: el 50% para arrancar.</li>
+      <li>Nombre y mail de tu secretaria.</li>
+      <li>Acceso a tu cuenta comercial de Meta, para el píxel.</li>
+      <li>Razón social, CUIT y mail de contacto, para las políticas (los textos los redacto yo).</li>
+      <li>Cinco datos del catálogo:
+        <ul>
+          <li>¿Vendés las otras marcas e insumos de la lista de Biobellus?</li>
+          <li>Collage: Ampolla Pro Age Complex, Blend Despigmentante y Ácido Láctico 10%, ¿al público o solo a profesionales?</li>
+          <li>Carthage, medidas grandes (ej. Crema Redensificante 200 g): ¿tienen precio al público?</li>
+          <li>Parafina Biobellus: ¿$8.600 público y $8.510 profesional es correcto?</li>
+          <li>Collage: Crema Gel Matificante, ¿2% o 5%? Gel Térmico, ¿L-Carnitina o Cafeína?</li>
         </ul>
-      </div>
-      <div class="bloque-precio">
-        <div class="precio-label">Etapa 2</div>
-        <div class="precio">$490.000</div>
-        <div class="precio-filas">
-          <div><span>Para arrancar (50%)</span><b>$245.000</b></div>
-          <div><span>Contra entrega (50%)</span><b>$245.000</b></div>
-          <div class="precio-alt"><span>O todo al inicio, 10% menos</span><b>$441.000</b></div>
-        </div>
-        <p class="precio-nota">De 4 a 6 semanas desde el pago inicial. Son los valores de la propuesta de octubre.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- GESTIÓN -->
-  <section class="fade" id="gestion">
-    <div class="eyebrow">Nuevo · se cotiza aparte</div>
-    <h2>Sistema de gestión de la distribuidora</h2>
-    <p class="section-intro">Lo que describís al final («que la página no funcione únicamente como tienda online, sino también como un sistema de gestión integral») es un sistema aparte. En la propuesta de octubre figuraba en <strong>«Qué no está incluido»</strong>, como sistemas de gestión o facturación. Se puede hacer sobre la misma tienda, con el mismo panel y los mismos productos.</p>
-    <div class="modulos">
-      <div class="modulo"><span class="ico-box"><svg class="ico"><use href="#i-cart"/></svg></span><div><b>Ventas en el local</b><span>Punto de venta con lector de códigos, mismo stock que la tienda, usuario de tu secretaria con permisos propios y registro de qué vendió cada una.</span></div></div>
-      <div class="modulo"><span class="ico-box"><svg class="ico"><use href="#i-package"/></svg></span><div><b>Mercadería</b><span>Ingreso escaneando, ajustes a mano, historial de movimientos, lotes y vencimientos con alertas.</span></div></div>
-      <div class="modulo"><span class="ico-box"><svg class="ico"><use href="#i-dashboard"/></svg></span><div><b>Números</b><span>Costos de compra, rentabilidad, valor del inventario y estadísticas por día, mes, marca y producto.</span></div></div>
-      <div class="modulo"><span class="ico-box"><svg class="ico"><use href="#i-tag"/></svg></span><div><b>Comercial</b><span>Promociones, descuentos, cupones y carritos abandonados.</span></div></div>
-      <div class="modulo"><span class="ico-box"><svg class="ico"><use href="#i-file"/></svg></span><div><b>Facturación</b><span>Factura electrónica con ARCA, por medio de un servicio de facturación con abono propio.</span></div></div>
-    </div>
-    <div class="callout">
-      <svg class="ico"><use href="#i-wrench"/></svg>
-      <div>Si te interesa, te lo cotizo <strong>por módulos</strong>, así arrancás por lo que más te sirve. Conviene hacerlo <strong>después de la Etapa 2</strong>, porque se apoya en el stock que se arma ahí. El lector de códigos lo comprás vos: sirve cualquier lector USB común.</div>
-    </div>
-  </section>
-
-  <!-- TITULARIDAD -->
-  <section class="fade">
-    <div class="eyebrow">Titularidad y costos</div>
-    <h2>Qué es tuyo y qué se paga por mes</h2>
-    <div class="tabla">
-      <div class="fila"><div class="k">Dominio</div><div>Es tuyo: epesteticaintegral.ar está registrado a tu nombre.</div></div>
-      <div class="fila"><div class="k">Tus datos</div><div>Productos, clientes y pedidos son tuyos. Los descargás en Excel cuando quieras desde el panel.</div></div>
-      <div class="fila"><div class="k">La tienda y el alojamiento</div><div>Funcionan en mis cuentas, como parte del servicio. Yo me ocupo de que estén andando, actualizados y con copias de seguridad.</div></div>
-      <div class="fila"><div class="k">Infraestructura</div><div><strong>Aprox. USD 45 por mes</strong>, desde diciembre: servidores y base de datos. Es lo que cobra el proveedor y puede cambiar si él cambia sus precios.</div></div>
-      <div class="fila"><div class="k">Mantenimiento</div><div><strong>Incluido el primer año</strong>, como estaba en la propuesta. Después, $90.000 por mes.</div></div>
-    </div>
-  </section>
-
-  <!-- NECESITO -->
-  <section class="fade">
-    <div class="eyebrow">Para seguir</div>
-    <h2>Lo que necesito de vos</h2>
-    <ol class="pasos">
-      <li><b>Etapa 2.</b> Si la querés, confirmame y transferí el 50% ($245.000) o el total con descuento ($441.000). Con eso arranco.</li>
-      <li><b>Tu secretaria.</b> Su nombre y su mail, para crearle el usuario.</li>
-      <li><b>Meta.</b> Acceso a tu cuenta comercial de Meta para el píxel. Si no la tenés, la armamos juntos en una llamada corta.</li>
-      <li><b>Políticas.</b> Tu nombre o razón social, tu CUIT y el mail de contacto que querés que figure, y tu OK a los textos de abajo.</li>
-      <li><b>Productos.</b> Las listas de cualquier marca o línea que vendas y no esté cargada, y las fotos que le pidas a las marcas.</li>
-      <li><b>Sistema de gestión.</b> Si te interesa que te lo cotice.</li>
-    </ol>
-
-    <h3 class="h3">Y las preguntas del 20 de noviembre, que siguen pendientes</h3>
-    <ol class="pasos pasos-chicos">
-      <li>La lista de Biobellus trae también otras marcas e insumos de manicura (unos 350 productos). ¿Los vendés? Por ahora cargué solo lo de Biobellus.</li>
-      <li>De Collage, la Ampolla Pro Age Complex, el Blend Despigmentante y el Ácido Láctico 10% figuran como de uso profesional exclusivo. ¿Los vendés al público o solo a profesionales?</li>
-      <li>En Carthage hay medidas grandes (por ejemplo, la Crema Redensificante de 200 g) que solo tienen precio profesional. Las dejé visibles solo para profesionales. ¿Está bien así, o tenés precio al público?</li>
-      <li>La Parafina de Biobellus figura a $8.600 al público y $8.510 profesional. ¿Es así o es un error de la lista?</li>
-      <li>Collage: la Crema Gel Matificante, ¿es con Niacinamida al 2% o al 5%? Y el Gel Térmico, ¿es con L-Carnitina o con Cafeína? La lista y el envase dicen cosas distintas.</li>
+      </li>
     </ol>
   </section>
 
-  <!-- POLÍTICAS -->
-  <section class="fade" id="politicas">
-    <div class="eyebrow">Para revisar</div>
-    <h2>Borradores de las políticas</h2>
-    <p class="section-intro">Están redactados según la Ley de Defensa del Consumidor (24.240) y la de Protección de Datos Personales (25.326). Lo marcado en color son los datos que faltan. Si tenés un abogado o un contador de confianza, conviene que les den una mirada. Cuando me des el OK, los publico.</p>
-
-    <details class="politica" open>
-      <summary>Política de privacidad</summary>
-      <div class="politica-texto">
-        <h4>Quién es responsable de tus datos</h4>
-        <p>Los datos que dejás en epesteticaintegral.ar los trata <mark>[nombre o razón social]</mark>, CUIT <mark>[CUIT]</mark>, con domicilio en Mateo S. Casco 1197, Luján, provincia de Buenos Aires (en adelante, «EP»).</p>
-        <h4>Qué datos pedimos y para qué</h4>
-        <p><strong>Al hacer un pedido:</strong> tu nombre, tu WhatsApp, tu mail si lo dejás, tu localidad y, si elegís envío, la dirección. Los usamos para confirmar el pedido, coordinar el pago y la entrega, y responder tus consultas.</p>
-        <p><strong>Al pedir acceso profesional:</strong> además, tu especialidad, tu matrícula o CUIT, tu ciudad, tu Instagram si lo dejás y, si lo adjuntás, tu certificado de formación. Los usamos solo para comprobar que sos profesional de la estética y darte acceso a los precios y productos exclusivos.</p>
-        <p><strong>Al navegar la tienda:</strong> usamos Google Analytics y el píxel de Meta, que guardan datos de uso por medio de cookies, para saber cuántas personas visitan la tienda y, cuando hacemos publicidad, mostrársela a quienes ya la visitaron. Podés bloquear estas cookies desde la configuración de tu navegador.</p>
-        <h4>Con quién los compartimos</h4>
-        <p>No vendemos ni cedemos tus datos. Los comparten con nosotros solo los servicios que hacen funcionar la tienda (alojamiento y base de datos, con servidores en Brasil y en Estados Unidos), Google y Meta para la medición de visitas, y la empresa de transporte cuando hay un envío.</p>
-        <h4>Cuánto tiempo los guardamos</h4>
-        <p>Mientras tengas pedidos o una cuenta con nosotros, y lo que exijan las normas contables e impositivas. Los certificados se guardan en un espacio privado al que solo accede la administración.</p>
-        <h4>Tus derechos</h4>
-        <p>Podés pedirnos ver, corregir, actualizar o borrar tus datos escribiendo a <mark>[mail de contacto]</mark> o al WhatsApp 2323 482708. Respondemos los pedidos de acceso dentro de los 10 días corridos y los de corrección o supresión dentro de los 5 días hábiles.</p>
-        <p>El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto conforme lo establecido en el artículo 14, inciso 3 de la Ley N° 25.326. La Agencia de Acceso a la Información Pública, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</p>
-        <h4>Cambios a esta política</h4>
-        <p>Si la cambiamos, publicamos la versión nueva en esta misma página. Última actualización: <mark>[fecha de publicación]</mark>.</p>
-      </div>
-    </details>
-
-    <details class="politica">
-      <summary>Cambios y devoluciones</summary>
-      <div class="politica-texto">
-        <h4>Arrepentimiento de la compra</h4>
-        <p>Si compraste a través de la tienda, podés arrepentirte dentro de los <strong>10 días corridos</strong> desde que recibiste el producto, sin dar explicaciones (artículo 34 de la Ley 24.240 de Defensa del Consumidor). Avisanos por WhatsApp o por mail con tu número de pedido. El producto tiene que volver en el mismo estado en que lo recibiste: cerrado, sin uso y en su envase original. Te devolvemos el total que pagaste, y el costo de la devolución corre por nuestra cuenta.</p>
-        <h4>Productos que llegan con un problema</h4>
-        <p>Si un producto llega dañado, con una falla, distinto del que pediste o vencido, escribinos apenas lo recibas con una foto y tu número de pedido. Te lo cambiamos sin cargo o, si preferís, te devolvemos el dinero.</p>
-        <h4>Cambios</h4>
-        <p>Por higiene y seguridad, <strong>no cambiamos productos abiertos o usados</strong>. Si el producto está cerrado, sin uso y en su envase original, podés cambiarlo por otro dentro de los <mark>[10]</mark> días corridos desde la compra. Si el nuevo tiene otro precio, se abona o se reintegra la diferencia.</p>
-        <h4>Cómo hacerlo</h4>
-        <p>Escribinos al WhatsApp 2323 482708 o a <mark>[mail de contacto]</mark> con tu número de pedido. El cambio o la devolución se hace en el local, Mateo S. Casco 1197, Luján, o por envío, que coordinamos con vos.</p>
-        <h4>Reintegros</h4>
-        <p>Los hacemos por el mismo medio con el que pagaste, dentro de los <mark>[10]</mark> días hábiles desde que recibimos el producto. Si pagaste con Mercado Pago, los plazos de acreditación dependen de Mercado Pago y de tu banco.</p>
-      </div>
-    </details>
-  </section>
-
-  <section class="cierre fade">
-    <div class="eyebrow">Siguiente paso</div>
-    <h2>Respondeme por WhatsApp con lo que tengas</h2>
-    <p>No hace falta que venga todo junto: con lo que me pases, voy avanzando. Y si algo de este documento no quedó claro, decime cuál punto y lo vemos.</p>
-  </section>
-
+  <footer>Lautaro · lautaromendez.com.ar</footer>
 </div>
-
-<footer>
-  <div class="wrap">Preparado por Lautaro · 5 de diciembre de 2026</div>
-</footer>
-
-<script>
-  // Progress bar
-  window.addEventListener('scroll', () => {
-    const scrollTop = document.documentElement.scrollTop;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-    document.getElementById('progress').style.width = pct + '%';
-  });
-
-  // Fade in on scroll
-  const fades = document.querySelectorAll('.fade');
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.classList.add('visible');
-          observer.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.04 });
-    fades.forEach(el => observer.observe(el));
-  } else {
-    fades.forEach(el => el.classList.add('visible'));
-  }
-</script>
-
 <script src="/propuestas/_visto.js" data-p="ep-respuestas" data-n="Eugenia EP (respuestas)" defer></script>
-
 </body>
 </html>
