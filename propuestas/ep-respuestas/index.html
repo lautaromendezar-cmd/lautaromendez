@@ -90,6 +90,7 @@
     .link { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
     .pago { margin-top: 14px; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); font-size: 14.5px; }
     .pago b { font-weight: 600; }
+    .ayuda { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; margin-left: 4px; white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -109,16 +110,16 @@
   </div>
 
   <section class="destacado">
-    <div class="head"><h2>Lo que cambié esta semana por tu pedido<small>Ya está en la tienda y en el panel, sin costo.</small></h2></div>
+    <div class="head"><h2>Lo que cambié esta semana por tu pedido<small>Ya está en la tienda y en el panel, sin costo. Todo está explicado, con capturas, en la <a class="link" href="https://epesteticaintegral.ar/panel/ayuda" target="_blank" rel="noopener">Ayuda del panel</a>.</small></h2></div>
     <ul class="items">
-      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Marcas y categorías nuevas desde el panel<small>Con foto de portada y vademécums en PDF.</small></span></li>
-      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Descargar clientes y pedidos en Excel<small>Con el historial de compras de cada cliente.</small></span></li>
-      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Certificado al registrarse como profesional<small>Lo abrís desde la solicitud.</small></span></li>
-      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>«Retiro sin cargo» y «envío aparte» en el pedido<small>El envío se coordina y se paga por separado.</small></span></li>
+      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Marcas y categorías nuevas desde el panel<small>Con foto de portada y vademécums en PDF. <a class="ayuda" href="https://epesteticaintegral.ar/panel/ayuda#marcas" target="_blank" rel="noopener">Ver ayuda</a></small></span></li>
+      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Descargar clientes y pedidos en Excel<small>Con el historial de compras de cada cliente. <a class="ayuda" href="https://epesteticaintegral.ar/panel/ayuda#profesionales" target="_blank" rel="noopener">Ver ayuda</a></small></span></li>
+      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Certificado al registrarse como profesional<small>Lo abrís desde la solicitud. <a class="ayuda" href="https://epesteticaintegral.ar/panel/ayuda#profesionales" target="_blank" rel="noopener">Ver ayuda</a></small></span></li>
+      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>«Retiro sin cargo» y «envío aparte» en el pedido<small>El envío se coordina y se paga por separado. <a class="ayuda" href="https://epesteticaintegral.ar/panel/ayuda#pedidos" target="_blank" rel="noopener">Ver ayuda</a></small></span></li>
       <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Google Analytics instalado<small>Ya mide las visitas de la tienda.</small></span></li>
       <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Lista para aparecer en Google<small>Se activa cuando abramos la tienda al público.</small></span></li>
-      <li><span class="mk falta"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg></span><span>Páginas de políticas de privacidad y de devoluciones<small>Los textos los redacto yo. <span class="red">Falta: razón social, CUIT y mail.</span></small></span></li>
-      <li><span class="mk falta"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg></span><span>Usuario para tu secretaria<small><span class="red">Falta: su nombre y su mail.</span></small></span></li>
+      <li><span class="mk falta"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg></span><span>Páginas de políticas de privacidad y de devoluciones<small>Los textos los redacto yo. <span class="red">Falta: razón social, CUIT y mail.</span> <a class="ayuda" href="https://epesteticaintegral.ar/panel/ayuda#ajustes" target="_blank" rel="noopener">Ver ayuda</a></small></span></li>
+      <li><span class="mk falta"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg></span><span>Usuario para tu secretaria<small><span class="red">Falta: su nombre y su mail.</span> <a class="ayuda" href="https://epesteticaintegral.ar/panel/ayuda#ajustes" target="_blank" rel="noopener">Ver ayuda</a></small></span></li>
     </ul>
   </section>
 
@@ -127,12 +128,12 @@
     <ul class="items">
       <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Dominio propio: epesteticaintegral.ar</span></li>
       <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Precio público y profesional<small>Protegido en la base de datos, no solo oculto.</small></span></li>
-      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Actualizar precios por Excel<small>Panel → Importar lista.</small></span></li>
-      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Cargar y editar productos</span></li>
+      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Actualizar precios por Excel<small>Panel → Importar lista. <a class="ayuda" href="https://epesteticaintegral.ar/panel/ayuda#importar" target="_blank" rel="noopener">Ver ayuda</a></small></span></li>
+      <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Cargar y editar productos<small>Textos, fotos, precios y stock. <a class="ayuda" href="https://epesteticaintegral.ar/panel/ayuda#productos" target="_blank" rel="noopener">Ver ayuda</a></small></span></li>
       <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Copias de seguridad diarias</span></li>
       <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Retiro en el local</span></li>
       <li><span class="mk ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></span><span>Carga del catálogo completo, sin cargo<small>300 productos de tus listas, con fichas, precios y fotos.</small></span></li>
-      <li><span class="mk falta"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg></span><span>50 productos sin foto<small>Las marcas no las tienen sueltas. Las subís vos desde Productos → «Sin foto» (está en Ayuda).</small></span></li>
+      <li><span class="mk falta"><svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg></span><span>50 productos sin foto<small>Las marcas no las tienen sueltas. Las subís vos desde Productos → «Sin foto». <a class="ayuda" href="https://epesteticaintegral.ar/panel/ayuda#productos" target="_blank" rel="noopener">Ver ayuda</a></small></span></li>
     </ul>
     <p class="nota">Píxel de Meta: cuando quieras hacer campañas en Facebook o Instagram, armamos tu cuenta comercial y lo conectamos.</p>
   </section>
