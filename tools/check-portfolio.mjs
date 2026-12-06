@@ -272,7 +272,7 @@ console.log('\n[6] Sin GSAP');
   await page.click('.pf-f[data-cat="turismo"]');
   await sleep(500);
   const vis = await page.$$eval('.pf-card', (c) => c.filter((x) => !x.hidden).length);
-  is(vis === 5, 'los filtros siguen andando sin GSAP', `${vis}`);
+  is(vis === porCat('turismo'), 'los filtros siguen andando sin GSAP', `${vis}`);
   await page.close();
 }
 

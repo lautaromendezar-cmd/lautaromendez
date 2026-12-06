@@ -59,6 +59,7 @@ const PROYECTOS = [
   { img: 'port-claudio-benitez.webp',   n: 'Claudio Benítez Entertainment', r: 'Espectáculos · Producción y booking', cat: 'servicios', url: 'https://claudiobenitez.com.ar/' },
   { img: 'port-barba.webp',             n: 'Grupo Barba',                r: 'Distribución · One-page',           cat: 'otros',       url: 'https://grupobarba.com.ar/' },
   { img: 'port-learngroup.webp',        n: 'Learn Group App',            r: 'Educación · Escuela online de IA',  cat: 'educacion',   url: 'https://learngroupapp.com/' },
+  { img: 'port-vipexotic.webp',          n: 'VIP&EXOTIC Travel Group',    r: 'Turismo · Viajes a medida, 8 idiomas', cat: 'turismo', url: 'https://vipexotictravel.com/' },
   { img: 'port-fosque.webp',            n: 'Fosque',                     r: 'Servicios · Pilates Reformer',      cat: 'servicios',   url: 'https://fosque.com/' },
   { img: 'port-einar.webp',             n: 'Einar CNC',                  r: 'Industria · CNC',                   cat: 'industria',   url: 'https://einarcnc.com.ar/' },
   { img: 'port-manos-expertas.webp',   n: 'Manos Expertas',             r: 'Servicios · Electricista 24 hs',    cat: 'servicios',   url: 'https://manosexpertas.com.ar/' },
