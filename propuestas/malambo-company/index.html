@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="La web de Malambo Company: bilingüe, con galería, casting propio y panel para editar los contenidos. Con boceto navegable." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="Lautaro Méndez" />
+  <meta property="og:url" content="https://lautaromendez.com.ar/propuestas/malambo-company/" />
+  <meta property="og:title" content="Propuesta para Malambo Company" />
+  <meta property="og:description" content="Web bilingüe con casting y panel. Con boceto navegable." />
+  <meta property="og:image" content="https://lautaromendez.com.ar/propuestas/malambo-company/og.jpg" />
+  <meta property="og:image:secure_url" content="https://lautaromendez.com.ar/propuestas/malambo-company/og.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Propuesta para Malambo Company" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://lautaromendez.com.ar/propuestas/malambo-company/og.jpg" />
+  <title>Propuesta — Malambo Company</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" />
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #fcfaf7;
+      --bg-alt: #f3efe9;
+      --card: #ffffff;
+      --ink: #1b1512;
+      --text: #36404f;
+      --mid: #5f6878;
+      --dim: #8f96a3;
+      --line: #e2e4e9;
+      --accent: #b3231a;
+      --accent-dark: #8c1a13;
+      --accent-soft: #f8e9e6;
+      --sans: 'General Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    strong { color: var(--ink); font-weight: 560; }
+
+    #progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--accent); z-index: 999; transition: width .1s linear; }
+
+    .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+    .hero { padding: 80px 0 56px; }
+    .eyebrow { font-size: 13px; font-weight: 560; letter-spacing: .02em; color: var(--accent); margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(32px, 5vw, 46px); font-weight: 560; line-height: 1.1; letter-spacing: -0.025em; color: var(--ink); margin-bottom: 18px; max-width: 680px; }
+    .hero-sub { font-size: 17px; color: var(--mid); max-width: 620px; margin-bottom: 36px; }
+    .hero-meta { display: flex; gap: 20px 40px; flex-wrap: wrap; padding-top: 24px; border-top: 1px solid var(--line); }
+    .hero-meta-item label { display: block; font-size: 12px; font-weight: 500; color: var(--dim); margin-bottom: 2px; }
+    .hero-meta-item span { font-size: 15px; font-weight: 560; color: var(--ink); }
+
+    section { padding: 68px 0; }
+    section.alt { background: var(--bg-alt); }
+    h2 { font-size: 30px; font-weight: 560; letter-spacing: -0.02em; color: var(--ink); line-height: 1.2; margin-bottom: 12px; }
+    .section-intro { font-size: 16px; color: var(--mid); margin-bottom: 30px; max-width: 640px; }
+
+    /* ETAPAS */
+    .etapas { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+    .etapa { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .etapa.is-now { border: 2px solid var(--accent); }
+    .etapa-head { padding: 24px 24px 20px; border-bottom: 1px solid var(--line); }
+    .etapa-when { font-size: 13px; font-weight: 560; color: var(--accent); margin-bottom: 8px; }
+    .etapa-title { font-size: 21px; font-weight: 560; letter-spacing: -0.01em; color: var(--ink); line-height: 1.25; }
+    .etapa-price { padding: 18px 24px; border-bottom: 1px solid var(--line); background: #faf6f1; }
+    .etapa-price-value { font-size: 32px; font-weight: 560; letter-spacing: -0.02em; color: var(--ink); line-height: 1.1; }
+    .etapa-price-note { margin-top: 6px; font-size: 13.5px; color: var(--mid); }
+    .etapa-body { padding: 8px 24px 22px; flex: 1; }
+    .item { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 15px; color: var(--text); line-height: 1.45; }
+    .item:last-child { border-bottom: 0; }
+    .item b { display: block; color: var(--ink); font-weight: 560; }
+    .item span { font-size: 13.5px; color: var(--mid); }
+
+    /* BOCETO */
+    .boceto { display: grid; grid-template-columns: 1fr 230px; gap: 18px; align-items: end; margin-bottom: 26px; }
+    .boceto a { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; box-shadow: 0 10px 30px rgba(21,33,58,.08); transition: transform .2s; }
+    .boceto a:hover { transform: translateY(-2px); }
+    .boceto img { display: block; width: 100%; height: auto; }
+
+    /* SEGURIDAD */
+    .filas { border-top: 1px solid var(--line); max-width: 680px; }
+    .fila { display: grid; grid-template-columns: 220px 1fr; gap: 20px; padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+    .fila b { color: var(--ink); font-weight: 560; }
+    .fila span { color: var(--mid); }
+    .nota { margin-top: 22px; font-size: 15px; color: var(--mid); max-width: 640px; }
+
+    /* PAGO Y NECESITO */
+    .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .caja { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 22px 24px; }
+    .caja h3 { font-size: 17px; font-weight: 560; color: var(--ink); margin-bottom: 10px; }
+    .caja p { font-size: 15px; color: var(--mid); margin-bottom: 10px; }
+    .caja p:last-child { margin-bottom: 0; }
+
+    .cierre p { font-size: 17px; color: var(--text); margin-bottom: 24px; max-width: 600px; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--accent); border-radius: 6px; padding: 13px 20px; font-size: 14.5px; font-weight: 560; color: var(--accent); text-decoration: none; background: var(--card); transition: background .15s, color .15s; }
+    .btn:hover, .btn.is-fill { background: var(--accent); color: #fff; }
+    .btn.is-fill:hover { background: var(--accent-dark); }
+
+    footer { padding: 32px 0 40px; text-align: center; font-size: 13px; color: var(--dim); border-top: 1px solid var(--line); }
+
+    .js .fade { opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .5s ease; }
+    .js .fade.visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) { .js .fade { opacity: 1; transform: none; transition: none; } }
+
+    @media (max-width: 720px) {
+      .wrap { padding: 0 16px; }
+      .hero { padding: 48px 0 40px; }
+      section { padding: 50px 0; }
+      h2 { font-size: 25px; }
+      .etapas, .dos { grid-template-columns: 1fr; }
+      .boceto { grid-template-columns: 1fr; }
+      .boceto a:first-child { display: none; }
+      .boceto a:last-child { max-width: 300px; margin: 0 auto; }
+      .fila { grid-template-columns: 1fr; gap: 2px; }
+      .etapa-head, .etapa-price, .etapa-body { padding-left: 18px; padding-right: 18px; }
+    }
+    @media print {
+      body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      #progress { display: none; }
+      .js .fade { opacity: 1; transform: none; transition: none; }
+      .etapa, .caja { break-inside: avoid; }
+    }
+
+    .cierre .btn { margin: 0 8px 8px 0; }
+    .panel { display: grid; grid-template-columns: 190px 1fr; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; box-shadow: 0 14px 40px rgba(27,21,18,.09); max-width: 760px; font-size: 14px; }
+    .panel-lado { background: #1b1512; color: #cfc6bb; padding: 18px 14px; display: grid; gap: 4px; align-content: start; }
+    .panel-lado b { color: #fff; font-weight: 600; margin-bottom: 12px; }
+    .panel-lado span { padding: 8px 10px; border-radius: 6px; }
+    .panel-lado span.on { background: var(--accent); color: #fff; }
+    .panel-main { padding: 18px 20px; }
+    .panel-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .panel-top b { font-size: 17px; color: var(--ink); font-weight: 600; }
+    .panel-top i { font-style: normal; font-size: 13px; font-weight: 600; color: #fff; background: var(--ink); padding: 8px 12px; border-radius: 6px; }
+    .panel-fila { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+    .panel-fila b { display: block; color: var(--ink); font-weight: 560; }
+    .panel-fila span { font-size: 13px; color: var(--mid); }
+    .panel-fila em { font-style: normal; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 99px; background: var(--bg-alt); color: var(--mid); flex: none; }
+    .panel-fila em.on { background: var(--accent-soft); color: var(--accent); }
+    @media (max-width: 720px) { .panel { grid-template-columns: 1fr; } .panel-lado { display: flex; flex-wrap: wrap; gap: 4px; padding: 12px; } .panel-lado b { width: 100%; margin-bottom: 4px; } .panel-lado span { padding: 6px 9px; font-size: 13px; } .boceto a:first-child { display: none; } }
+  </style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<div class="wrap">
+  <header class="hero fade">
+    <div class="eyebrow">Propuesta para Malambo Company</div>
+    <h1>La web de la compañía, en español e inglés, con casting propio</h1>
+    <p class="hero-sub">Un sitio para mostrar los shows a parques, cruceros, circos y productores, y para recibir audiciones todo el año sin depender de Google Forms.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><label>Preparado para</label><span>Nicolás Morales · Malambo Company</span></div>
+      <div class="hero-meta-item"><label>Preparado por</label><span>Lautaro Méndez</span></div>
+      <div class="hero-meta-item"><label>Inversión</label><span>$650.000, con panel incluido</span></div>
+    </div>
+  </header>
+</div>
+
+<section class="alt fade" data-visto="boceto">
+  <div class="wrap">
+    <h2>Así quedaría</h2>
+    <p class="section-intro">Armé un boceto navegable con fotos y videos del Instagram de la compañía. Tiene la intro, los shows, la galería, el casting y el cambio de idioma. Los textos y las convocatorias son de ejemplo.</p>
+    <div class="boceto">
+      <a href="demo/" target="_blank" rel="noopener"><img src="vista-pc.jpg" alt="Boceto del sitio de Malambo Company en computadora" width="1440" height="900" /></a>
+      <a href="demo/" target="_blank" rel="noopener"><img src="vista-movil.jpg" alt="Boceto del sitio de Malambo Company en celular" width="780" height="1688" /></a>
+    </div>
+    <a class="btn is-fill" href="demo/" target="_blank" rel="noopener">Abrir el boceto</a>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="fade" data-visto="opciones">
+    <h2>Qué incluye</h2>
+    <p class="section-intro">Un solo precio, con todo lo que hablamos.</p>
+    <div class="etapa is-now">
+      <div class="etapa-head">
+        <div class="etapa-when">Sitio completo</div>
+        <div class="etapa-title">Web bilingüe con casting y panel</div>
+      </div>
+      <div class="etapa-price">
+        <div class="etapa-price-value">$650.000</div>
+        <div class="etapa-price-note">Pago único. Sin abono mensual.</div>
+      </div>
+      <div class="etapa-body">
+        <div class="item"><b>Español e inglés</b><span>Todo el sitio en los dos idiomas, con un botón para cambiar.</span></div>
+        <div class="item"><b>La compañía, shows y servicios</b><span>Cada show con su video, y dónde actúan: parques temáticos, cruceros, circos, eventos y formación.</span></div>
+        <div class="item"><b>Galería de fotos y videos</b><span>Para que el material de escenario se vea grande y cargue rápido.</span></div>
+        <div class="item"><b>Casting: audición abierta todo el año</b><span>Formulario propio con datos, 3 fotos, link al video o reel de audición y CV. Te llega por mail.</span></div>
+        <div class="item"><b>Convocatorias</b><span>Cuando surge un proyecto, la publicás y la gente aplica desde la web. La cerrás cuando quieras.</span></div>
+        <div class="item"><b>Panel para editar los contenidos</b><span>Textos, fotos, videos, shows y convocatorias, sin tocar el diseño.</span></div>
+        <div class="item"><b>Booking</b><span>Contacto directo por mail y WhatsApp para productores.</span></div>
+        <div class="item"><b>Pensado para celular y computadora</b><span>Con las animaciones del boceto y publicado en malambocompany.com.</span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="alt fade">
+  <div class="wrap">
+    <h2>El panel</h2>
+    <p class="section-intro">Entrás con tu usuario desde cualquier lado, también desde el celular, y cambiás los contenidos vos. Lo que guardás aparece en la web sin pasar por mí.</p>
+    <div class="panel" aria-hidden="true">
+      <div class="panel-lado">
+        <b>Malambo Company</b>
+        <span class="on">Convocatorias</span><span>Shows</span><span>Galería</span><span>Textos ES / EN</span><span>Contacto</span>
+      </div>
+      <div class="panel-main">
+        <div class="panel-top"><b>Convocatorias</b><i>Nueva convocatoria</i></div>
+        <div class="panel-fila"><div><b>Bailarines y bailarinas de malambo</b><span>Temporada en parque temático</span></div><em class="on">Abierta</em></div>
+        <div class="panel-fila"><div><b>Bombistas con experiencia escénica</b><span>Gira de circo</span></div><em class="on">Abierta</em></div>
+        <div class="panel-fila"><div><b>Artistas de circo para YoSaPa</b><span>Producción audiovisual</span></div><em>Cerrada</em></div>
+      </div>
+    </div>
+    <p class="nota">Imagen de referencia: el panel real se arma con las secciones de tu sitio.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="fade">
+    <h2>Mantenimiento</h2>
+    <div class="filas">
+      <div class="fila"><b>Abono mensual</b><span>No hay. Los contenidos los cambiás vos desde el panel.</span></div>
+      <div class="fila"><b>Dominio</b><span>malambocompany.com está libre. Se registra a tu nombre y se renueva una vez por año (unos USD 15).</span></div>
+      <div class="fila"><b>Cambios de diseño</b><span>Si más adelante querés una sección nueva o un rediseño, se cotiza aparte en ese momento.</span></div>
+    </div>
+  </section>
+</div>
+
+<section class="alt fade">
+  <div class="wrap">
+    <div class="dos">
+      <div class="caja">
+        <h3>Forma de pago</h3>
+        <p>50% para arrancar ($325.000) y 50% al publicar.</p>
+        <p>Por transferencia.</p>
+      </div>
+      <div class="caja">
+        <h3>Qué necesito de vos</h3>
+        <p>El logo y las fotos y videos originales (los de Instagram están comprimidos).</p>
+        <p>Los textos de la compañía y de cada show. El inglés lo reviso yo si me pasás el español.</p>
+        <p>El mail donde querés recibir las audiciones.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="fade cierre" data-visto="final">
+    <div class="eyebrow">Siguiente paso</div>
+    <h2>Cuando quieras, arrancamos</h2>
+    <p>Con la seña y el material, el sitio está online en 2 semanas.</p>
+    <a class="btn is-fill" href="https://wa.me/5491130011145?text=Hola%20Lautaro%2C%20vi%20la%20propuesta%20de%20Malambo%20Company" target="_blank" rel="noopener">Escribirme por WhatsApp</a>
+    <a class="btn" href="https://lautaromendez.com.ar/portfolio" target="_blank" rel="noopener">Ver trabajos anteriores</a>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">Propuesta preparada por Lautaro Méndez · 7 de diciembre de 2026 · Precio válido por 15 días</div>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    document.getElementById('progress').style.width = (h > 0 ? document.documentElement.scrollTop / h * 100 : 0) + '%';
+  });
+  const fades = document.querySelectorAll('.fade');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: 0.04 });
+    fades.forEach(el => io.observe(el));
+  } else {
+    fades.forEach(el => el.classList.add('visible'));
+  }
+</script>
+<script src="/propuestas/_visto.js" data-p="malambo-company" data-n="Malambo Company" defer></script>
+</body>
+</html>
