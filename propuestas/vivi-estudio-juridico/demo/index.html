@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es-AR" data-color="verde">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Boceto de la web de un estudio de abogados por accidentes de tránsito en Capital Federal." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="Lautaro Méndez" />
+  <meta property="og:url" content="https://lautaromendez.com.ar/propuestas/vivi-estudio-juridico/demo/" />
+  <meta property="og:title" content="Boceto · Web del estudio" />
+  <meta property="og:description" content="Una idea de la web del estudio, pensada para quien tuvo un accidente de tránsito." />
+  <meta property="og:image" content="https://lautaromendez.com.ar/propuestas/vivi-estudio-juridico/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>Boceto · Abogados por accidentes de tránsito en Capital Federal</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&f[]=zodiak@300,301,400,401&display=swap" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --marino: #0F2340;
+      --marino-2: #0A182D;
+      /* Acento por versión (sin dorado). Arena por defecto; ?color=verde cambia a verde agua */
+      --acento: #CDBFAE;          /* detalles sobre claro: marcos, líneas, puntos */
+      --acento-txt: #75685B;      /* texto sobre blanco/gris: 5:1 */
+      --acento-osc: #E8DDD0;      /* texto y detalles sobre marino: 11,7:1 */
+      --acento-osc-rgb: 232 221 208;
+      --fondo: #F4F4F5;
+      --tinta: #0F2340;
+      --texto: #3A4352;
+      --gris: #6E7581;
+      --tenue: #A3A8B1;
+      --linea: #E2E3E6;
+      --sans: 'Switzer', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --serif: 'Zodiak', Georgia, 'Times New Roman', serif;
+      --pad: clamp(20px, 4vw, 56px);
+    }
+    :root[data-color="verde"] {
+      --acento: #7FB5AC;
+      --acento-txt: #2F6B63;      /* 5,6:1 sobre gris */
+      --acento-osc: #9CC9C1;      /* 8,6:1 sobre marino */
+      --acento-osc-rgb: 156 201 193;
+    }
+    html { scroll-behavior: smooth; }
+    body { background: #fff; color: var(--texto); font-family: var(--sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    em { font-family: var(--serif); font-style: italic; font-weight: 300; letter-spacing: -0.01em; }
+    .ico { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    .wrap { max-width: 1360px; margin: 0 auto; padding: 0 var(--pad); }
+
+    .aviso { background: var(--marino); color: rgb(255 255 255 / .82); font-size: 12.5px; text-align: center; padding: 7px 16px; letter-spacing: .01em; }
+    .aviso b { color: var(--acento-osc); font-weight: 500; }
+
+    /* SELECTOR DE VERSIÓN (solo del boceto) */
+    .selector { background: #fff; border-bottom: 1px solid var(--linea); }
+    .selector .wrap { display: flex; align-items: center; justify-content: center; gap: 14px; padding-top: 10px; padding-bottom: 10px; }
+    .selector p { font-size: 13px; color: var(--gris); }
+    .seg { display: inline-flex; padding: 4px; gap: 4px; border: 1px solid var(--linea); border-radius: 999px; background: var(--fondo); }
+    .seg button { display: inline-flex; align-items: center; gap: 9px; font: inherit; font-size: 13.5px; color: var(--texto); background: transparent; border: 0; border-radius: 999px; padding: 8px 16px 8px 9px; cursor: pointer; transition: background .25s, color .25s, box-shadow .25s; min-height: 40px; }
+    .seg button[aria-pressed="true"] { background: #fff; color: var(--marino); font-weight: 500; box-shadow: 0 1px 3px rgb(15 35 64 / .12), 0 0 0 1px var(--linea); }
+    .seg button:focus-visible, .sel-flot button:focus-visible { outline: 2px solid var(--marino); outline-offset: 2px; }
+    .mues { display: inline-block; width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; box-shadow: inset 0 0 0 1px rgb(15 35 64 / .15); }
+    .mues.arena { background: linear-gradient(135deg, #0F2340 50%, #E8DDD0 50%); }
+    .mues.verde { background: linear-gradient(135deg, #0F2340 50%, #7FB5AC 50%); }
+    .sel-flot { position: fixed; left: 22px; bottom: 22px; z-index: 60; display: flex; gap: 6px; padding: 6px; background: rgb(255 255 255 / .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--linea); border-radius: 999px; box-shadow: 0 10px 28px -12px rgb(15 35 64 / .4); opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .3s, transform .3s; }
+    .sel-flot.ver { opacity: 1; transform: none; pointer-events: auto; }
+    .sel-flot button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: transparent; padding: 5px; cursor: pointer; }
+    .sel-flot button .mues { display: block; width: 30px; height: 30px; }
+    .sel-flot button[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--marino); }
+
+    /* HEADER */
+    header { position: sticky; top: 0; z-index: 50; background: rgb(255 255 255 / .9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--linea); }
+    .nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 74px; }
+    .logo { display: inline-flex; flex-direction: column; line-height: 1; }
+    .logo b { font-family: var(--serif); font-weight: 400; font-size: 20px; letter-spacing: .1em; color: var(--marino); }
+    .logo span { margin-top: 6px; font-size: 9px; font-weight: 500; letter-spacing: .48em; color: var(--acento-txt); }
+    .menu { display: flex; gap: 34px; list-style: none; }
+    .menu a { font-size: 14px; color: var(--texto); position: relative; padding: 4px 0; }
+    .menu a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 1px; background: var(--marino); transition: right .3s ease; }
+    .menu a:hover::after { right: 0; }
+    .nav-der { justify-self: end; display: flex; align-items: center; gap: 10px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 24px; border-radius: 999px; font-size: 14.5px; font-weight: 500; font-family: inherit; border: 1px solid var(--marino); color: var(--marino); background: transparent; cursor: pointer; transition: background .25s, color .25s, border-color .25s; white-space: nowrap; }
+    .btn .ico { width: 16px; height: 16px; transition: transform .25s; }
+    .btn:hover .ico { transform: translateX(3px); }
+    .btn.lleno { background: var(--marino); color: #fff; }
+    .btn.lleno:hover { background: var(--marino-2); }
+    .btn:not(.lleno):hover { background: var(--marino); color: #fff; }
+    .nav .btn { padding: 10px 18px; font-size: 13.5px; }
+    .burger { display: none; background: none; border: 0; color: var(--marino); cursor: pointer; padding: 6px; }
+    .burger .ico { width: 24px; height: 24px; }
+
+    /* HERO */
+    .hero { padding-top: 40px; }
+    .hero-top { display: flex; justify-content: space-between; gap: 24px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gris); padding-bottom: 18px; border-bottom: 1px solid var(--linea); }
+    .hero-top ul { display: flex; gap: 28px; list-style: none; }
+    .hero-top li { display: flex; gap: 10px; }
+    .hero-top li span { color: var(--acento-txt); }
+    .hero-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 0 24px; padding: 56px 0 72px; align-items: end; }
+    .hero h1 { grid-column: 1 / 9; font-weight: 300; font-size: clamp(52px, 8.6vw, 140px); line-height: .94; letter-spacing: -0.045em; color: var(--marino); }
+    .hero h1 em { color: var(--acento-txt); letter-spacing: -0.03em; }
+    .ln { display: block; overflow: hidden; padding-bottom: .06em; }
+    .ln > span { display: block; }
+    .hero-foto { grid-column: 9 / 13; grid-row: 1 / 3; position: relative; align-self: stretch; }
+    .marco { position: absolute; inset: 22px -22px -22px 22px; border: 1px solid var(--acento); pointer-events: none; }
+    .foto { position: relative; overflow: hidden; height: 100%; min-height: 520px; background: #d9d6d0; }
+    .foto img { position: absolute; inset: -8% 0; width: 100%; height: 116%; object-fit: cover; }
+    .foto figcaption { position: absolute; left: 16px; bottom: 14px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 8px rgb(0 0 0 / .4); }
+    .hero-pie { grid-column: 1 / 8; display: flex; gap: 40px; align-items: flex-end; justify-content: space-between; margin-top: 44px; flex-wrap: wrap; }
+    .hero-pie p { max-width: 380px; font-size: 18px; line-height: 1.5; color: var(--texto); }
+    .ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+    .nota-reunion { grid-column: 1 / 8; margin-top: 22px; font-size: 13.5px; color: var(--gris); display: flex; gap: 10px; align-items: center; }
+    .nota-reunion i { width: 7px; height: 7px; border-radius: 50%; background: var(--acento); }
+
+    .pilares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding-bottom: 96px; }
+    .pilar { border-top: 1px solid var(--marino); padding-top: 18px; }
+    .pilar small { display: block; font-size: 12px; color: var(--acento-txt); letter-spacing: .1em; margin-bottom: 26px; }
+    .pilar b { display: block; font-weight: 400; font-size: 24px; letter-spacing: -0.02em; color: var(--marino); margin-bottom: 6px; }
+    .pilar p { font-size: 15px; color: var(--gris); max-width: 330px; }
+
+    /* FRASE */
+    .frase { background: var(--fondo); padding: 140px 0; }
+    .frase p { max-width: 1120px; font-weight: 300; font-size: clamp(30px, 3.9vw, 58px); line-height: 1.16; letter-spacing: -0.03em; color: var(--marino); }
+    .frase em { color: var(--acento-txt); }
+    .frase .w { display: inline; }
+
+    /* COMUNES */
+    section { padding: 130px 0; }
+    .cab { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: end; margin-bottom: 64px; }
+    .cab > div:first-child { grid-column: 1 / 8; }
+    .cab > div:last-child { grid-column: 9 / 13; }
+    .kicker { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--acento-txt); margin-bottom: 22px; display: flex; gap: 12px; }
+    .kicker::before { content: attr(data-n); color: var(--tenue); }
+    h2 { font-weight: 300; font-size: clamp(38px, 5vw, 76px); line-height: 1; letter-spacing: -0.04em; color: var(--marino); }
+    h2 em { color: var(--acento-txt); }
+    .cab p { font-size: 16px; color: var(--gris); }
+    .ej { display: inline-block; margin-top: 14px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--gris); border: 1px solid var(--linea); padding: 4px 10px; border-radius: 999px; }
+
+    /* ÁREAS */
+    .areas { border-top: 1px solid var(--marino); }
+    .area { display: grid; grid-template-columns: 80px 1.1fr 1.4fr 48px; gap: 24px; padding: 44px 0 46px; border-bottom: 1px solid var(--linea); position: relative; }
+    .area::after { content: ""; position: absolute; left: 0; bottom: -1px; height: 1px; width: 0; background: var(--acento); transition: width .6s cubic-bezier(.2,.7,.2,1); }
+    .area:hover::after { width: 100%; }
+    .area-n { font-family: var(--serif); font-style: italic; font-weight: 300; font-size: 20px; color: var(--acento-txt); padding-top: 6px; }
+    .area h3 { font-weight: 300; font-size: clamp(30px, 3.2vw, 46px); line-height: 1.02; letter-spacing: -0.035em; color: var(--marino); }
+    .area h3 em { color: var(--acento-txt); }
+    .area-txt p { font-size: 16.5px; color: var(--texto); margin-bottom: 22px; max-width: 520px; }
+    .area-txt ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; }
+    .area-txt li { font-size: 14.5px; color: var(--gris); padding-left: 16px; position: relative; }
+    .area-txt li::before { content: "—"; position: absolute; left: 0; color: var(--tenue); }
+    .flecha { width: 48px; height: 48px; border: 1px solid var(--linea); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--marino); transition: background .3s, color .3s, border-color .3s, transform .3s; }
+    .area:hover .flecha { background: var(--marino); border-color: var(--marino); color: #fff; transform: rotate(-45deg); }
+
+    /* SITUACIONES */
+    .situ { background: var(--fondo); }
+    .situ-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: start; }
+    .situ-izq { position: sticky; top: 110px; }
+    .situ-izq h2 { margin-bottom: 26px; }
+    .situ-izq > p { font-size: 16px; color: var(--gris); max-width: 400px; margin-bottom: 36px; }
+    .situ-foto { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+    .situ-foto img { width: 100%; height: 100%; object-fit: cover; }
+    .lista { list-style: none; border-top: 1px solid var(--marino); }
+    .lista li { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; padding: 28px 0; border-bottom: 1px solid #DADBDF; transition: padding .35s ease; }
+    .lista li:hover { padding-left: 14px; }
+    .lista b { font-weight: 400; font-size: clamp(20px, 1.9vw, 27px); letter-spacing: -0.02em; line-height: 1.25; color: var(--marino); }
+    .lista span { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--acento-txt); white-space: nowrap; }
+
+    /* ESTUDIO */
+    .estudio { background: var(--marino); color: rgb(255 255 255 / .74); }
+    .estudio h2 { color: #fff; }
+    .estudio h2 em, .estudio .kicker { color: var(--acento-osc); }
+    .estudio .kicker::before { color: rgb(255 255 255 / .35); }
+    .est-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: start; margin-bottom: 110px; }
+    .est-foto { grid-column: 1 / 6; position: relative; }
+    .est-foto .marco { inset: -22px 22px 22px -22px; border-color: rgb(var(--acento-osc-rgb) / .55); }
+    .est-foto .foto { min-height: 0; aspect-ratio: 4 / 5; }
+    .est-txt { grid-column: 7 / 13; padding-top: 12px; }
+    .est-txt h2 { margin-bottom: 40px; }
+    .est-txt p { font-size: 17px; line-height: 1.65; margin-bottom: 18px; max-width: 560px; }
+    .est-txt p.lead { font-size: 23px; line-height: 1.4; color: #fff; font-weight: 300; letter-spacing: -0.01em; }
+    .tira { display: flex; flex-wrap: wrap; gap: 10px 36px; margin-top: 40px; padding-top: 22px; border-top: 1px solid rgb(255 255 255 / .16); font-size: 14px; }
+    .tira b { font-weight: 400; color: #fff; font-size: 22px; letter-spacing: -0.02em; margin-right: 8px; }
+    .equipo-cab { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 36px; padding-bottom: 18px; border-bottom: 1px solid rgb(255 255 255 / .16); }
+    .equipo-cab h3 { font-weight: 300; font-size: 34px; letter-spacing: -0.03em; color: #fff; }
+    .equipo-cab .ej { color: rgb(255 255 255 / .6); border-color: rgb(255 255 255 / .2); margin: 0; }
+    .equipo { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 900px; gap: 24px; }
+    .retrato { aspect-ratio: 4 / 5; background: #16294A; position: relative; overflow: hidden; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; }
+    .retrato::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 0%, rgb(255 255 255 / .07), transparent 60%); }
+    .retrato span { font-family: var(--serif); font-weight: 300; font-style: italic; font-size: 92px; color: rgb(var(--acento-osc-rgb) / .45); }
+    .retrato small { position: absolute; left: 14px; bottom: 12px; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: rgb(255 255 255 / .45); }
+    .persona b { display: block; font-weight: 400; font-size: 23px; letter-spacing: -0.02em; color: #fff; }
+    .persona .rol { font-size: 14.5px; margin-top: 2px; }
+    .persona .mat { font-size: 12.5px; letter-spacing: .04em; color: rgb(255 255 255 / .5); margin-top: 12px; padding-top: 12px; border-top: 1px solid rgb(255 255 255 / .12); }
+
+    /* NOTAS */
+    .notas { border-top: 1px solid var(--marino); }
+    .nota { display: grid; grid-template-columns: 160px 1fr 200px 48px; gap: 24px; align-items: center; padding: 34px 0; border-bottom: 1px solid var(--linea); }
+    .nota-cat { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--acento-txt); }
+    .nota h3 { font-weight: 300; font-size: clamp(22px, 2.3vw, 34px); letter-spacing: -0.03em; line-height: 1.12; color: var(--marino); transition: transform .4s ease; }
+    .nota:hover h3 { transform: translateX(10px); }
+    .nota-meta { font-size: 13.5px; color: var(--gris); }
+    .nota:hover .flecha { background: var(--marino); border-color: var(--marino); color: #fff; transform: rotate(-45deg); }
+
+    /* CONTACTO */
+    .contacto { background: var(--fondo); }
+    .con-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: start; }
+    .con-izq { grid-column: 1 / 6; }
+    .con-izq h2 { margin-bottom: 26px; }
+    .con-izq > p { font-size: 17px; color: var(--texto); max-width: 420px; margin-bottom: 44px; }
+    .datos { list-style: none; border-top: 1px solid var(--marino); }
+    .datos li { display: grid; grid-template-columns: 110px 1fr; gap: 16px; padding: 16px 0; border-bottom: 1px solid #DADBDF; font-size: 15.5px; color: var(--marino); }
+    .datos small { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--gris); padding-top: 3px; }
+    .form { grid-column: 7 / 13; background: #fff; padding: 52px 52px 46px; }
+    .form h3 { font-weight: 300; font-size: 32px; letter-spacing: -0.03em; color: var(--marino); margin-bottom: 4px; }
+    .form > p { font-size: 14.5px; color: var(--gris); margin-bottom: 34px; }
+    .campos { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 28px; }
+    .campo { display: flex; flex-direction: column; gap: 4px; }
+    .campo.full { grid-column: 1 / -1; }
+    .campo label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--gris); }
+    .campo input, .campo textarea { font: inherit; font-size: 17px; color: var(--marino); background: transparent; border: 0; border-bottom: 1px solid #CBCDD2; padding: 8px 0 10px; outline: none; border-radius: 0; transition: border-color .25s; }
+    .campo textarea { resize: vertical; min-height: 92px; }
+    .campo input:focus, .campo textarea:focus { border-color: var(--marino); }
+    .form-pie { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-top: 34px; flex-wrap: wrap; }
+    .form-pie small { font-size: 12.5px; color: var(--gris); max-width: 260px; line-height: 1.5; }
+    .enviado { display: none; margin-top: 20px; padding: 14px 16px; background: var(--fondo); border-left: 2px solid var(--acento); font-size: 14px; color: var(--marino); }
+
+    /* FOOTER */
+    footer { background: var(--marino-2); color: rgb(255 255 255 / .55); padding: 90px 0 36px; font-size: 13.5px; }
+    .pie-grande { display: flex; justify-content: space-between; align-items: end; gap: 32px; flex-wrap: wrap; padding-bottom: 44px; border-bottom: 1px solid rgb(255 255 255 / .1); margin-bottom: 26px; }
+    .pie-logo b { display: block; font-family: var(--serif); font-weight: 300; font-size: clamp(44px, 7.5vw, 116px); letter-spacing: .02em; line-height: .9; color: #fff; }
+    .pie-logo span { display: block; margin-top: 14px; font-size: 11px; letter-spacing: .5em; color: var(--acento-osc); }
+    .pie-grande ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+    .pie-grande a:hover { color: var(--acento-osc); }
+    .legal { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; font-size: 12px; color: rgb(255 255 255 / .38); }
+    .legal p { max-width: 720px; }
+
+    .wa { position: fixed; right: 22px; bottom: 22px; z-index: 60; width: 56px; height: 56px; border-radius: 50%; background: var(--marino); color: #fff; border: 1px solid rgb(var(--acento-osc-rgb) / .7); display: flex; align-items: center; justify-content: center; box-shadow: 0 12px 30px -10px rgb(15 35 64 / .55); transition: transform .25s; }
+    .wa:hover { transform: scale(1.06); }
+    .wa svg { width: 25px; height: 25px; fill: currentColor; }
+
+    @media (max-width: 1080px) {
+      .menu { gap: 22px; }
+      .area { grid-template-columns: 56px 1fr 48px; }
+      .area-txt { grid-column: 2 / 3; grid-row: 2; }
+      .area .flecha { grid-column: 3; grid-row: 1; }
+      .nota { grid-template-columns: 1fr 48px; gap: 10px 24px; }
+      .nota-cat { grid-column: 1; }
+      .nota h3 { grid-column: 1; }
+      .nota-meta { grid-column: 1; }
+      .nota .flecha { grid-column: 2; grid-row: 1 / 4; }
+    }
+    @media (max-width: 900px) {
+      .nav { grid-template-columns: 1fr auto; }
+      .menu, .nav-der .btn { display: none; }
+      .burger { display: block; }
+      .nav.abierto .menu { display: flex; flex-direction: column; gap: 0; position: absolute; top: 74px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--linea); padding: 6px var(--pad) 18px; }
+      .nav.abierto .menu a { display: block; padding: 13px 0; font-size: 17px; border-bottom: 1px solid var(--linea); }
+      .hero-top ul { display: none; }
+      .hero-grid { grid-template-columns: 1fr; padding: 36px 0 56px; }
+      .hero h1, .hero-pie, .nota-reunion { grid-column: 1; }
+      .hero-foto { grid-column: 1; grid-row: auto; order: 5; margin: 44px 22px 22px 0; }
+      .foto { min-height: 0; aspect-ratio: 4 / 5; max-height: 520px; }
+      .hero h1 { margin-bottom: 28px; }
+      .hero-pie { margin-top: 0; }
+      .pilares { grid-template-columns: 1fr; gap: 28px; padding-bottom: 72px; }
+      .pilar small { margin-bottom: 10px; }
+      .frase { padding: 96px 0; }
+      section { padding: 96px 0; }
+      .cab, .est-grid, .con-grid { grid-template-columns: 1fr; }
+      .cab > div:first-child, .cab > div:last-child, .est-foto, .est-txt, .con-izq, .form { grid-column: 1; }
+      .cab { margin-bottom: 44px; gap: 18px; }
+      .situ-grid { grid-template-columns: 1fr; gap: 48px; }
+      .situ-izq { position: static; }
+      .est-foto { margin: 0 0 40px 22px; }
+      .est-grid { margin-bottom: 80px; }
+      .equipo { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+      .form { padding: 36px 22px 30px; margin-top: 40px; }
+    }
+    @media (max-width: 600px) {
+      .selector p { display: none; }
+      .selector .wrap { padding-top: 8px; padding-bottom: 8px; }
+      .seg { width: 100%; }
+      .seg button { flex: 1; justify-content: center; padding: 8px 10px 8px 8px; font-size: 13px; }
+      .sel-flot { left: 16px; bottom: 16px; }
+      .wa { right: 16px; bottom: 16px; }
+      .hero-top { font-size: 11px; }
+      .ctas .btn { flex: 1 1 100%; }
+      .area { grid-template-columns: 1fr 44px; gap: 14px; padding: 32px 0; }
+      .area-n { grid-column: 1; }
+      .area h3 { grid-column: 1; }
+      .area-txt { grid-column: 1 / -1; grid-row: auto; }
+      .area .flecha { grid-column: 2; grid-row: 1 / 3; width: 44px; height: 44px; }
+      .area-txt ul { grid-template-columns: 1fr; }
+      .lista li { grid-template-columns: 1fr; gap: 6px; padding: 22px 0; }
+      .lista span { order: -1; }
+      .persona b { font-size: 19px; }
+      .retrato span { font-size: 60px; }
+      .datos li { grid-template-columns: 1fr; gap: 2px; }
+      .campos { grid-template-columns: 1fr; }
+      .form-pie .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-ne" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.490-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.490.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.94.95-3.48-.22-.36A9.44 9.44 0 0 1 2.6 12.05C2.6 6.84 6.84 2.6 12.06 2.6c2.52 0 4.9.99 6.68 2.77a9.38 9.38 0 0 1 2.76 6.68c0 5.21-4.24 9.45-9.45 9.45zM20.1 3.95A11.3 11.3 0 0 0 12.05.7C5.79.7.7 5.79.7 12.05c0 2 .52 3.950 1.52 5.67L.6 23.4l5.81-1.52a11.33 11.33 0 0 0 5.63 1.43h.01c6.26 0 11.35-5.09 11.35-11.35 0-3.03-1.18-5.88-3.32-8.02z"/></symbol>
+</svg>
+
+<div class="aviso">Boceto para charlar · <b>el nombre del estudio, los textos, las matrículas y los datos de contacto son de ejemplo</b></div>
+
+<header>
+  <div class="wrap nav" id="nav">
+    <a class="logo" href="#inicio" aria-label="Defensa Vial, abogados"><b>DEFENSA VIAL</b><span>ABOGADOS</span></a>
+    <ul class="menu">
+      <li><a href="#areas">Casos</a></li>
+      <li><a href="#situaciones">Cuándo consultar</a></li>
+      <li><a href="#estudio">El estudio</a></li>
+      <li><a href="#notas">Preguntas</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="nav-der">
+      <a class="btn lleno wa-link" href="#" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      <button class="burger" aria-label="Abrir menú" onclick="document.getElementById('nav').classList.toggle('abierto')"><svg class="ico"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="wrap hero">
+    <div class="hero-top a-in">
+      <span>Abogados por accidentes de tránsito · Capital Federal</span>
+      <ul>
+        <li><span>01</span>Autos</li>
+        <li><span>02</span>Motos</li>
+        <li><span>03</span>Peatones y pasajeros</li>
+      </ul>
+    </div>
+    <div class="hero-grid">
+      <h1 id="titulo"><span class="ln"><span>Reclamamos</span></span><span class="ln"><span>lo que <em>te corresponde.</em></span></span></h1>
+      <div class="hero-foto">
+        <div class="marco a-in"></div>
+        <figure class="foto" id="foto-hero"><img src="img/fachada.jpg" width="1280" height="1600" alt="Fachada de un edificio clásico de Buenos Aires" /><figcaption>Buenos Aires</figcaption></figure>
+      </div>
+      <div class="hero-pie a-in">
+        <p>Tuviste un accidente de tránsito. Contanos qué pasó y te decimos cómo sigue el reclamo.</p>
+        <div class="ctas">
+          <a class="btn lleno wa-link" href="#" target="_blank" rel="noopener">Consultar por WhatsApp<svg class="ico"><use href="#i-arrow"/></svg></a>
+          <a class="btn" href="#areas">Ver los casos</a>
+        </div>
+      </div>
+      <p class="nota-reunion a-in"><i></i>Primera consulta para evaluar tu caso, en el estudio o por WhatsApp.</p>
+    </div>
+    <div class="pilares">
+      <div class="pilar rv"><small>01</small><b>Rápida</b><p>Respondemos en el día. Después de un accidente, los plazos empiezan a correr.</p></div>
+      <div class="pilar rv"><small>02</small><b>Clara</b><p>Te explicamos qué se puede reclamar y qué papeles hacen falta, sin vueltas.</p></div>
+      <div class="pilar rv"><small>03</small><b>Cercana</b><p>Seguís tu caso con la misma persona, de la primera consulta al cierre.</p></div>
+    </div>
+  </div>
+
+  <div class="frase">
+    <div class="wrap">
+      <p id="frase">Después de un choque aparecen el seguro, los papeles y los plazos. Nos ocupamos del reclamo para que vos te ocupes de <em>recuperarte.</em></p>
+    </div>
+  </div>
+
+  <section id="areas">
+    <div class="wrap">
+      <div class="cab">
+        <div class="rv">
+          <div class="kicker" data-n="(01)">Casos que tomamos</div>
+          <h2>Tres casos, <em>un mismo</em> equipo</h2>
+        </div>
+        <div class="rv">
+          <p>Cada reclamo lo sigue un abogado del estudio, de la primera consulta al cierre.</p>
+          <span class="ej">Textos de ejemplo</span>
+        </div>
+      </div>
+      <div class="areas">
+        <a class="area rv" href="#contacto">
+          <div class="area-n">i.</div>
+          <h3>Choques <em>en</em><br>auto</h3>
+          <div class="area-txt">
+            <p>Ibas manejando o de acompañante y te chocaron.</p>
+            <ul><li>Reclamo al seguro del otro</li><li>Daños al vehículo</li><li>Lesiones</li><li>Días sin poder usar el auto</li></ul>
+          </div>
+          <span class="flecha"><svg class="ico"><use href="#i-ne"/></svg></span>
+        </a>
+        <a class="area rv" href="#contacto">
+          <div class="area-n">ii.</div>
+          <h3>Accidentes <em>en</em><br>moto</h3>
+          <div class="area-txt">
+            <p>En moto las lesiones suelen ser más serias y el reclamo, más largo.</p>
+            <ul><li>Lesiones</li><li>Gastos médicos</li><li>Daños a la moto</li><li>Días sin poder trabajar</li></ul>
+          </div>
+          <span class="flecha"><svg class="ico"><use href="#i-ne"/></svg></span>
+        </a>
+        <a class="area rv" href="#contacto">
+          <div class="area-n">iii.</div>
+          <h3>Peatones <em>y</em><br>pasajeros</h3>
+          <div class="area-txt">
+            <p>Te atropellaron, o viajabas en colectivo, taxi o auto de aplicación.</p>
+            <ul><li>Atropellos</li><li>Colectivos</li><li>Taxis y aplicaciones</li><li>Ciclistas</li></ul>
+          </div>
+          <span class="flecha"><svg class="ico"><use href="#i-ne"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="situ" id="situaciones">
+    <div class="wrap situ-grid">
+      <div class="situ-izq">
+        <div class="kicker rv" data-n="(02)">Cuándo consultar</div>
+        <h2 class="rv">Cuándo <em>conviene</em> escribirnos</h2>
+        <p class="rv">Algunas de las situaciones por las que nos consultan. Mejor antes que después.</p>
+        <figure class="situ-foto rv"><img src="img/sala.jpg" width="1600" height="900" alt="Sala de reuniones del estudio" loading="lazy" /></figure>
+      </div>
+      <ul class="lista">
+        <li class="rv"><b>El seguro del otro no te responde.</b><span>Seguro</span></li>
+        <li class="rv"><b>Te ofrecen un arreglo y no sabés si aceptar.</b><span>Seguro</span></li>
+        <li class="rv"><b>Te chocaron y el otro se fue sin dejar datos.</b><span>Auto</span></li>
+        <li class="rv"><b>Ibas en moto y te lesionaste.</b><span>Moto</span></li>
+        <li class="rv"><b>Te atropellaron cruzando la calle.</b><span>Peatón</span></li>
+        <li class="rv"><b>Viajabas en colectivo cuando chocó.</b><span>Pasajero</span></li>
+        <li class="rv"><b>No sabés qué papeles tenés que juntar.</b><span>Trámite</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="estudio" id="estudio">
+    <div class="wrap">
+      <div class="est-grid">
+        <div class="est-foto">
+          <div class="marco"></div>
+          <figure class="foto revela"><img src="img/contrato.jpg" width="1280" height="1600" alt="Documento firmado sobre un escritorio" loading="lazy" /></figure>
+        </div>
+        <div class="est-txt">
+          <div class="kicker rv" data-n="(03)">El estudio</div>
+          <h2 class="rv">Un estudio <em>dedicado</em> a accidentes</h2>
+          <p class="lead rv">Hace más de tres años que trabajamos en reclamos por accidentes de tránsito en la Ciudad de Buenos Aires.</p>
+          <p class="rv">Atendemos en el Centro y por WhatsApp. Te contamos en qué está tu reclamo sin que tengas que preguntar.</p>
+          <div class="tira rv"><span><b>+3</b>años de trayectoria</span><span><b>3</b>tipos de caso</span><span><b>CABA</b>en el estudio y por WhatsApp</span></div>
+        </div>
+      </div>
+      <div class="equipo-cab rv"><h3>Equipo</h3><span class="ej">Nombres y matrículas de ejemplo</span></div>
+      <div class="equipo">
+        <div class="persona rv">
+          <div class="retrato"><span>N.</span><small>Foto profesional</small></div>
+          <b>Nombre Apellido</b>
+          <div class="rol">Titular del estudio</div>
+          <div class="mat">Abogada · CPACF T° 000 F° 000</div>
+        </div>
+        <div class="persona rv">
+          <div class="retrato"><span>A.</span><small>Foto profesional</small></div>
+          <b>Nombre Apellido</b>
+          <div class="rol">Reclamos a aseguradoras</div>
+          <div class="mat">Abogado · CPACF T° 000 F° 000</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="notas">
+    <div class="wrap">
+      <div class="cab">
+        <div class="rv">
+          <div class="kicker" data-n="(04)">Preguntas frecuentes</div>
+          <h2>Lo que conviene saber <em>antes</em> de reclamar</h2>
+        </div>
+        <div class="rv">
+          <p>Respuestas cortas a lo que más nos preguntan después de un accidente.</p>
+          <span class="ej">Preguntas de ejemplo</span>
+        </div>
+      </div>
+      <div class="notas">
+        <a class="nota rv" href="#notas"><span class="nota-cat">Plazos</span><h3>¿Cuánto tiempo tengo para reclamar?</h3><span class="nota-meta">Respuesta en 1 minuto</span><span class="flecha"><svg class="ico"><use href="#i-ne"/></svg></span></a>
+        <a class="nota rv" href="#notas"><span class="nota-cat">Seguro</span><h3>¿Qué pasa si el otro no tenía seguro?</h3><span class="nota-meta">Respuesta en 1 minuto</span><span class="flecha"><svg class="ico"><use href="#i-ne"/></svg></span></a>
+        <a class="nota rv" href="#notas"><span class="nota-cat">Papeles</span><h3>¿Qué tengo que guardar después del choque?</h3><span class="nota-meta">Respuesta en 1 minuto</span><span class="flecha"><svg class="ico"><use href="#i-ne"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto">
+    <div class="wrap con-grid">
+      <div class="con-izq">
+        <div class="kicker rv" data-n="(05)">Contacto</div>
+        <h2 class="rv">Contanos <em>qué pasó</em></h2>
+        <p class="rv">Escribinos con lo que te acuerdes del accidente y te respondemos para evaluar tu caso.</p>
+        <ul class="datos rv">
+          <li><small>WhatsApp</small><a class="wa-link" href="#" target="_blank" rel="noopener">+54 9 11 0000-0000</a></li>
+          <li><small>Email</small><a href="#contacto">consultas@nombredelestudio.com.ar</a></li>
+          <li><small>Dirección</small><span>Av. Ejemplo 1234, piso 5 · Centro, CABA</span></li>
+          <li><small>Horario</small><span>Lunes a viernes, de 9 a 18 h</span></li>
+        </ul>
+      </div>
+      <form class="form rv" id="form">
+        <h3>Escribinos</h3>
+        <p>La consulta llega directo al estudio.</p>
+        <div class="campos">
+          <div class="campo"><label for="f-n">Nombre</label><input id="f-n" required autocomplete="name" /></div>
+          <div class="campo"><label for="f-t">Teléfono</label><input id="f-t" type="tel" required autocomplete="tel" /></div>
+          <div class="campo"><label for="f-e">¿Cuándo fue el accidente?</label><input id="f-e" /></div>
+          <div class="campo"><label for="f-m">Ibas en</label><input id="f-m" placeholder="Auto, moto, a pie…" /></div>
+          <div class="campo full"><label for="f-c">Qué pasó</label><textarea id="f-c" required></textarea></div>
+        </div>
+        <div class="form-pie">
+          <small>Lo que nos cuentes se trata con confidencialidad.</small>
+          <button class="btn lleno" type="submit">Enviar consulta<svg class="ico"><use href="#i-arrow"/></svg></button>
+        </div>
+        <div class="enviado" id="enviado">Esto es un boceto: en la web real, la consulta le llega al estudio y la persona recibe un aviso de que fue recibida.</div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="pie-grande">
+      <div class="pie-logo"><b>Defensa Vial</b><span>ABOGADOS</span></div>
+      <ul>
+        <li><a href="#areas">Casos</a></li>
+        <li><a href="#estudio">El estudio</a></li>
+        <li><a href="#notas">Preguntas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <p>Los profesionales del estudio están matriculados en el Colegio Público de la Abogacía de la Capital Federal. El contenido de este sitio es informativo y no constituye asesoramiento legal.</p>
+      <span>© 2026 Nombre de ejemplo · CABA</span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa wa-link" href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24"><use href="#i-wa"/></svg></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  // WhatsApp de ejemplo: en la web real va el número del estudio
+  const WA = '5491100000000';
+  const waTxt = encodeURIComponent('Hola, tuve un accidente de tránsito y quiero hacer una consulta.');
+  document.querySelectorAll('.wa-link').forEach(a => a.href = `https://wa.me/${WA}?text=${waTxt}`);
+  document.getElementById('form').addEventListener('submit', e => { e.preventDefault(); document.getElementById('enviado').style.display = 'block'; });
+  document.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () => document.getElementById('nav').classList.remove('abierto')));
+
+  // Animaciones: si GSAP no carga o el sistema pide menos movimiento, todo queda visible sin animar
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (window.gsap && window.ScrollTrigger && !quieto) {
+    gsap.registerPlugin(ScrollTrigger);
+    const ease = 'power3.out';
+
+    // Entrada del hero
+    const tl = gsap.timeline({ defaults: { ease } });
+    tl.from('#titulo .ln > span', { yPercent: 105, duration: 1.2, stagger: .12, ease: 'power4.out' })
+      .from('#foto-hero', { clipPath: 'inset(100% 0 0 0)', duration: 1.3, ease: 'power4.inOut', clearProps: 'clipPath' }, 0.1)
+      .from('#foto-hero img', { scale: 1.25, duration: 1.8, clearProps: 'scale' }, 0.1)
+      .from('.a-in', { y: 18, opacity: 0, duration: .9, stagger: .08, clearProps: 'transform,opacity' }, 0.55);
+
+    // Parallax suave de las fotos
+    gsap.utils.toArray('.foto img').forEach(img => {
+      gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+
+    // La frase se "pinta" al scrollear
+    const frase = document.getElementById('frase');
+    const partir = el => [...el.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(t => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) frag.append(t); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = t; frag.append(s); }
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1) partir(n);
+    });
+    partir(frase);
+    gsap.fromTo('#frase .w', { opacity: .16 }, { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: frase, start: 'top 78%', end: 'bottom 45%', scrub: true } });
+
+    // Revelado de la foto del estudio
+    gsap.from('.revela', { clipPath: 'inset(0 0 100% 0)', duration: 1.4, ease: 'power4.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: '.revela', start: 'top 80%' } });
+
+    // Entradas al scrollear (por tandas)
+    gsap.set('.rv', { y: 34, opacity: 0 });
+    ScrollTrigger.batch('.rv', {
+      start: 'top 90%',
+      onEnter: b => gsap.to(b, { y: 0, opacity: 1, duration: 1, stagger: .09, ease, clearProps: 'transform,opacity' })
+    });
+  }
+</script>
+<script src="/propuestas/_visto.js" data-p="vivi-estudio-juridico" data-n="Vivi (estudio jurídico)" data-e="boceto" defer></script>
+</body>
+</html>
