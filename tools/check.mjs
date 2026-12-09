@@ -133,6 +133,30 @@ console.log('\n[2b] Video del hero');
   await rm.close();
 }
 
+/* ── 2c. Capas del hero: tamaño, transparencia, peso y silueta ─────────── */
+console.log('\n[2c] Capas del hero');
+{
+  const dir = 'assets/hero/capas/';
+  const juegos = { '': [1920, 1080, 450e3], 'm-': [1280, 720, 250e3] };
+  for (const [pre, [w, h, tope]] of Object.entries(juegos)) {
+    let peso = 0;
+    for (const n of ['fondo', 'medio', 'escritor-rojo', 'escritor-gris']) {
+      const f = dir + pre + n + '.webp';
+      const m = await sharp(f).metadata().catch(() => null);
+      if (!m) { bad(`${pre}${n} existe`); continue; }
+      peso += (await fs.stat(f)).size;
+      is(m.width === w && m.height === h, `${pre}${n} mide ${w}×${h}`);
+      is(n === 'fondo' ? !m.hasAlpha : m.hasAlpha, `${pre}${n} ${n === 'fondo' ? 'es opaco' : 'tiene transparencia'}`);
+    }
+    is(peso > 0 && peso <= tope, `juego "${pre || 'compu'}" pesa ≤ ${tope / 1e3} KB`, Math.round(peso / 1e3) + ' KB');
+  }
+  const alfa = (f) => sharp(dir + f).ensureAlpha().extractChannel(3).raw().toBuffer().catch(() => null);
+  const a = await alfa('escritor-rojo.webp'), b = await alfa('escritor-gris.webp');
+  let dif = 0;
+  if (a && b) for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > 24) dif++;
+  is(a && b && dif / a.length < .002, 'gris y rojo comparten silueta');
+}
+
 /* ── 3. CTA de servicio → select + WhatsApp ───────────────────────────── */
 console.log('\n[3] CTA de servicios');
 {
