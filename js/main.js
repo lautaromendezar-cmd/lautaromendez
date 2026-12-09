@@ -66,94 +66,167 @@ function header() {
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   HERO — entrada
-   El H1 es el LCP: es texto plano y lo único que se le toca es el transform
-   de cada línea. Ni scramble ni reescritura de contenido.
+   HERO — entrada de siete segundos
+   El CSS deja el hero en su estado final: título, botón y escena completos.
+   Si la entrada corre, heroPrep() esconde SÓLO la escena (el texto y el botón
+   se leen desde el primer cuadro: el H1 es el LCP y no se le toca nada) y
+   heroIntro() la arma en siete segundos reales mientras corre el cronómetro.
+   Una vez por sesión; después, estado final directo.
    ══════════════════════════════════════════════════════════════════════════ */
+const HERO_SEG = 7;
+const HERO_KEY = 'hero-entrada';
+let heroCorre = false;
+
+function heroMedir() {
+  const box = $('#heroBox'), tag = $('#heroTag');
+  if (!box || !tag) return;
+  const r = box.getBoundingClientRect();
+  tag.textContent = `figura_01 · ${Math.round(r.width)} × ${Math.round(r.height)}`;
+}
+
+function heroReloj(t) {
+  const s = Math.min(Math.max(t, 0), HERO_SEG);
+  const cs = s >= HERO_SEG ? 0 : Math.floor((s % 1) * 100);
+  const dd = (n) => String(n).padStart(2, '0');
+  $('#heroClock').textContent = `00:${dd(Math.floor(s))}.${dd(cs)}`;
+}
+
+/* Estados iniciales. Corre en init(), antes de que salga el preloader: si se
+   pusieran recién al arrancar la entrada, se vería un destello del final. */
+function heroPrep() {
+  window.__heroTl = null;
+  if (!$('#scene')) return;
+
+  let yaVista = false;
+  try { yaVista = sessionStorage.getItem(HERO_KEY) === '1'; } catch (e) { /* sin storage: corre siempre */ }
+  heroCorre = !REDUCED && navigator.connection?.saveData !== true && !yaVista;
+  if (!heroCorre) return;
+
+  /* una capa que todavía no bajó no se muestra a medio pintar: aparece
+     entera cuando el navegador terminó de decodificarla */
+  $$('.hero__layer img').forEach((img) => {
+    if (img.complete && img.naturalWidth) return;
+    gsap.set(img, { opacity: 0 });
+    img.decode().then(() => gsap.to(img, { opacity: 1, duration: .5 }), () => {});
+  });
+
+  const movil = matchMedia('(max-width: 860px)').matches;
+  if (!movil) gsap.set('.hero__layer--fondo', { clipPath: 'inset(0 100% 0 0)' });
+  gsap.set(['.hero__layer--medio', '.hero__layer--escritor'], { opacity: 0 });
+  gsap.set('.hero__layer--escritor .is-rojo', { clipPath: 'inset(0 0 100% 0)' });
+  gsap.set(['.hero__box .t', '.hero__box .b'], { scaleX: 0 });
+  gsap.set(['.hero__box .l', '.hero__box .r'], { scaleY: 0 });
+  gsap.set('.hero__box b', { scale: 0 });
+  gsap.set('#heroTag', { opacity: 0 });
+  gsap.set('#heroCursor', { opacity: 0, xPercent: -900, yPercent: 500 });
+  gsap.set('#heroFill', { scaleX: 0 });
+  heroReloj(0);
+}
+
 function heroIntro() {
-  const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+  if (!heroCorre) { heroMedir(); return null; }
 
-  /* fromTo y no to: GSAP lee el translateY(112%) que dejó el CSS como `y` en
-     píxeles, así que tweenear sólo yPercent dejaría la línea abajo para
-     siempre. Declarando el arranque, GSAP toma las riendas del transform. */
-  tl.fromTo('.hero__h1 .ln > span',
-      { yPercent: 112, y: 0 },
-      { yPercent: 0, duration: 1.05, stagger: .085 })
-    .fromTo('.hero__brow', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: .7 }, .1)
-    .fromTo('.hero__sub',  { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .8 }, .52)
-    .fromTo('.hero__acts', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .8 }, .64)
-    .fromTo('.hero__meta', { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .8 }, .74);
-}
+  const movil = matchMedia('(max-width: 860px)').matches;
+  const reloj = { t: 0 };
+  const tl = gsap.timeline({
+    defaults: { ease: 'power3.out' },
+    onComplete: () => {
+      heroReloj(HERO_SEG);
+      heroMedir();
+      try { sessionStorage.setItem(HERO_KEY, '1'); } catch (e) { /* nada */ }
+    }
+  });
 
-/* ══════════════════════════════════════════════════════════════════════════
-   HERO — video de fondo
-   El <video> llega sin src a propósito: acá se decide si vale la pena bajarlo.
-   Cuando no, abajo queda la imagen fija y el hero se ve igual, sólo quieto.
-   ══════════════════════════════════════════════════════════════════════════ */
-function heroVideo() {
-  const v = $('#heroVideo');
-  if (!v) return;
+  /* reloj y barra: tiempo real, sin easing */
+  tl.to(reloj, { t: HERO_SEG, duration: HERO_SEG, ease: 'none', onUpdate: () => heroReloj(reloj.t) }, 0)
+    .to('#heroFill', { scaleX: 1, duration: HERO_SEG, ease: 'none' }, 0);
 
-  const ahorroDeDatos = navigator.connection?.saveData === true;
-  const pantallaChica = matchMedia('(max-width: 860px)').matches;
-
-  /* En el teléfono no se carga: el recorte vertical se come la composición
-     (queda una franja angosta del centro) y el megabyte pega justo donde peor
-     se conecta. Ahí la imagen fija rinde más que el video. */
-  if (REDUCED || ahorroDeDatos || pantallaChica) return;
-
-  for (const [src, type] of [
-    ['assets/hero/hero.webm', 'video/webm'],
-    ['assets/hero/hero.mp4',  'video/mp4']
-  ]) {
-    const s = document.createElement('source');
-    s.src = src;
-    s.type = type;
-    v.appendChild(s);
-  }
-
-  /* recién cuando hay imagen de verdad se funde encima de la fija */
-  v.addEventListener('playing', () => v.classList.add('is-on'), { once: true });
-
-  v.load();
-  /* Safari e iOS pueden rechazar el autoplay aunque esté muteado. No es un
-     error a resolver: si pasa, el hero se queda con la imagen fija. */
-  v.play().catch(() => {});
-}
-
-/* ══════════════════════════════════════════════════════════════════════════
-   HERO — parallax
-   Ya no hay capas que separar: la escena es una sola pieza, así que el
-   parallax pasó a ser una deriva de cámara sobre el conjunto.
-   Con mouse: quickTo sobre mousemove. Sin mouse: scrub de scroll, porque en
-   un teléfono no hay puntero al que seguir.
-   ══════════════════════════════════════════════════════════════════════════ */
-function heroParallax() {
-  const scene = $('#scene');
-  if (!scene) return;
-
-  const AMPLITUD = 22;   // píxeles a cada lado; el -6% de inset da el margen
-
-  if (FINE) {
-    const x = gsap.quickTo(scene, 'x', { duration: 1.1, ease: 'power3.out' });
-    const y = gsap.quickTo(scene, 'y', { duration: 1.1, ease: 'power3.out' });
-
-    window.addEventListener('mousemove', (e) => {
-      /* -0.5 .. 0.5 respecto del centro de la ventana */
-      const nx = e.clientX / window.innerWidth  - .5;
-      const ny = e.clientY / window.innerHeight - .5;
-      /* el eje Y se mueve la mitad que el X: si no, marea */
-      x(-nx * AMPLITUD * 2);
-      y(-ny * AMPLITUD);
-    }, { passive: true });
-
+  if (movil) {
+    /* en el teléfono no se espera: el fondo ya está y las figuras entran enseguida */
+    tl.to('.hero__layer--medio',    { opacity: 1, duration: 1 }, .3)
+      .to('.hero__layer--escritor', { opacity: 1, duration: 1 }, .8);
   } else {
-    gsap.to(scene, {
-      y: 64,
-      ease: 'none',
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
-    });
+    /* 0,6 → 3 s: las columnas se dibujan de izquierda a derecha */
+    tl.to('.hero__layer--fondo', { clipPath: 'inset(0 0% 0 0)', duration: 2.4, ease: 'power2.inOut' }, .6)
+    /* 3 → 5 s: el bloque con el hombre y después el que escribe, en gris */
+      .fromTo('.hero__layer--medio',    { y: 24 }, { opacity: 1, y: 0, duration: 1.3 }, 2.9)
+      .fromTo('.hero__layer--escritor', { y: 34 }, { opacity: 1, y: 0, duration: 1.3 }, 3.6);
   }
+
+  /* el cursor entra solo, hace clic y se arma la caja con las medidas */
+  const t5 = movil ? 2.6 : 4.9;
+  const clic = () => {
+    const c = $('#heroCursor');
+    c.classList.remove('is-clic'); void c.offsetWidth; c.classList.add('is-clic');
+  };
+  tl.to('#heroCursor', { opacity: 1, duration: .2 }, t5)
+    .to('#heroCursor', { xPercent: 0, yPercent: 0, duration: .9, ease: 'power2.inOut' }, t5)
+    .call(clic, null, t5 + .95)
+    .to(['.hero__box .t', '.hero__box .b'], { scaleX: 1, duration: .45, ease: 'power2.out' }, t5 + 1)
+    .to(['.hero__box .l', '.hero__box .r'], { scaleY: 1, duration: .45, ease: 'power2.out' }, t5 + 1)
+    .to('.hero__box b', { scale: 1, duration: .25, stagger: .04 }, t5 + 1.3)
+    .call(heroMedir, null, t5 + 1.3)
+    .to('#heroTag', { opacity: 1, duration: .25 }, t5 + 1.35);
+
+  /* 6,2 → 7 s: la túnica se pinta de rojo de arriba abajo y el reloj frena */
+  tl.to('.hero__layer--escritor .is-rojo',
+    { clipPath: 'inset(0 0 0% 0)', duration: .8, ease: 'power2.inOut' }, HERO_SEG - .8);
+
+  /* pestaña en segundo plano: el navegador frena los cuadros y al volver se
+     vería la entrada por la mitad. Se la da por vista. */
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && tl.progress() < 1) tl.progress(1);
+  });
+
+  window.__heroTl = tl;
+  return tl;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   HERO — profundidad al scrollear
+   El mouse no mueve nada. Lo que da profundidad es que cada capa crece a un
+   ritmo distinto con el scroll, y el título queda en el medio.
+   matchMedia arma una versión u otra y desarma la anterior al cruzar 860px.
+   ══════════════════════════════════════════════════════════════════════════ */
+function heroDepth() {
+  if (!$('#scene')) return;
+  const mm = gsap.matchMedia();
+
+  /* Compu: el hero queda fijo un tramo, la cámara "entra" a la escena y al
+     final funde a negro: la franja que sigue sale de ese negro. */
+  mm.add('(min-width: 861px)', () => {
+    gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: '.hero', start: 'top top', end: '+=100%',
+        pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true,
+        onUpdate: heroMedir, onRefresh: heroMedir
+      }
+    })
+      .to('.hero__layer--fondo', { scale: 1.10, transformOrigin: '62% 62%', duration: 1 }, 0)
+      .to('.hero__layer--medio', { scale: 1.30, transformOrigin: '62% 64%', duration: 1 }, 0)
+      .to(['.hero__layer--escritor', '.hero__layer--ui'], { scale: 1.62, transformOrigin: '60% 60%', duration: 1 }, 0)
+      .to('.hero__h1', { x: () => innerWidth * .07, duration: 1 }, 0)
+      .to(['.hero__top', '.hero__under'], { opacity: 0, duration: .25 }, 0)
+      .to('#heroVeil', { opacity: 1, duration: .28 }, .72);
+  });
+
+  /* Teléfono: nada fijo. Fondo y título bajan más lento que la página, las
+     figuras crecen un poco y el título termina pasando por detrás. */
+  mm.add('(max-width: 860px)', () => {
+    const st = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true };
+    gsap.to('.hero__layer--fondo', { yPercent: 14, ease: 'none', scrollTrigger: st });
+    gsap.to('.hero__h1', { y: () => innerHeight * .42, ease: 'none', scrollTrigger: st });
+    gsap.to('.hero__layer--medio', { scale: 1.08, transformOrigin: '63% 100%', ease: 'none', scrollTrigger: st });
+    gsap.to(['.hero__layer--escritor', '.hero__layer--ui'], {
+      scale: 1.2, transformOrigin: '60% 100%', ease: 'none',
+      scrollTrigger: { ...st, onUpdate: heroMedir, onRefresh: heroMedir }
+    });
+    gsap.to('#heroVeil', {
+      opacity: .85, ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: '55% top', end: 'bottom top', scrub: true }
+    });
+  });
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -870,18 +943,18 @@ function init() {
   gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin, ExpoScaleEase);
 
   header();
-  heroVideo();               // decide solo si corresponde bajarlo
   footerArt();               // con reduced-motion se dibuja quieto, no se apaga
+  heroPrep();                // decide si corre la entrada y esconde la escena
+  addEventListener('resize', heroMedir, { passive: true });
 
   if (REDUCED) {
     $('#pre')?.remove();     // con reduced-motion el preloader directamente no existe
+    heroIntro();             // no anima: sólo deja las medidas reales en la etiqueta
     return;                  // el resto ya quedó visible por CSS
   }
 
-  preloader().then(() => {
-    heroIntro();
-    heroParallax();
-  });
+  preloader().then(heroIntro);
+  heroDepth();               // antes que los otros pin: el orden define los offsets
 
   startScramble();
   servicesSlider();

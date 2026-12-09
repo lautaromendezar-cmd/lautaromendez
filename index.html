@@ -26,9 +26,10 @@
 <meta name="twitter:image" content="https://lautaromendez.com.ar/assets/og.jpg">
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<!-- la imagen fija del hero es el elemento más grande de la primera pantalla:
-     precargarla evita que aparezca después del titular -->
-<link rel="preload" as="image" href="assets/hero/hero-poster.jpg" fetchpriority="high">
+<!-- la capa de piedra es la imagen más grande de la primera pantalla:
+     precargarla evita que la escena aparezca a medio armar -->
+<link rel="preload" as="image" href="assets/hero/capas/medio.webp" media="(min-width: 861px)">
+<link rel="preload" as="image" href="assets/hero/capas/m-medio.webp" media="(max-width: 860px)">
 
 <!-- ═══ Fuentes ═══════════════════════════════════════════════════════════ -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -200,40 +201,75 @@
      ═══════════════════════════════════════════════════════════════════════ -->
 <section class="hero" id="top">
 
+  <!-- La escena es una caja 16:9 con cuatro imágenes del mismo lienzo, así
+       calzan al píxel. NO lleva transform ni z-index propios: crearía un
+       contexto de apilado y el título dejaría de poder pasar entre capas. -->
   <div class="hero__scene" id="scene" aria-hidden="true">
-    <img class="hero__still" src="assets/hero/hero-poster.jpg" alt=""
-         width="1600" height="892" decoding="async" fetchpriority="high">
-    <video class="hero__video" id="heroVideo" muted loop playsinline
-           preload="none" tabindex="-1"></video>
-
-    <div class="hero__veil"></div>
-    <div class="hero__grain"></div>
+    <div class="hero__layer hero__layer--fondo">
+      <picture>
+        <source media="(max-width: 860px)" srcset="assets/hero/capas/m-fondo.webp" width="1280" height="720">
+        <img src="assets/hero/capas/fondo.webp" fetchpriority="high" alt="" width="1920" height="1080" decoding="async">
+      </picture>
+    </div>
+    <div class="hero__layer hero__layer--medio">
+      <picture>
+        <source media="(max-width: 860px)" srcset="assets/hero/capas/m-medio.webp" width="1280" height="720">
+        <img src="assets/hero/capas/medio.webp" alt="" width="1920" height="1080" decoding="async">
+      </picture>
+    </div>
+    <div class="hero__layer hero__layer--escritor">
+      <picture>
+        <source media="(max-width: 860px)" srcset="assets/hero/capas/m-escritor-gris.webp" width="1280" height="720">
+        <img class="is-gris" src="assets/hero/capas/escritor-gris.webp" alt="" width="1920" height="1080" decoding="async">
+      </picture>
+      <picture>
+        <source media="(max-width: 860px)" srcset="assets/hero/capas/m-escritor-rojo.webp" width="1280" height="720">
+        <img class="is-rojo" src="assets/hero/capas/escritor-rojo.webp" alt="" width="1920" height="1080" decoding="async">
+      </picture>
+    </div>
+    <div class="hero__layer hero__layer--ui">
+      <div class="hero__box" id="heroBox">
+        <i class="t"></i><i class="r"></i><i class="b"></i><i class="l"></i>
+        <b></b><b></b><b></b><b></b>
+        <span class="hero__tag" id="heroTag">figura_01</span>
+      </div>
+      <div class="hero__cursor" id="heroCursor">
+        <svg viewBox="0 0 22 22"><path d="M2 1.5 L2 17.5 L6.6 13.4 L9.6 20.2 L12.6 18.9 L9.7 12.3 L15.8 12.3 Z" fill="#EDEBE8" stroke="#0A0B0D" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+    <div class="hero__floor"></div>
   </div>
+  <div class="hero__veil" id="heroVeil" aria-hidden="true"></div>
 
   <div class="hero__body">
-    <p class="eyebrow hero__brow"><i class="dot"></i>Diseño + desarrollo web · Buenos Aires</p>
-
-    <h1 class="hero__h1">
-      <span class="ln"><span>Tu sitio tiene</span></span>
-      <span class="ln"><span>siete segundos</span></span>
-      <span class="ln"><span>para convencer.</span></span>
-    </h1>
-
-    <p class="hero__sub">
-      Diseño y programo sitios a mano, uno por uno. Rápidos, con una idea atrás
-      y pensados para que el que entra te escriba.
-    </p>
-
-    <div class="hero__acts">
-      <a class="btn btn--solid" data-wa href="https://wa.me/5491130011145?text=Hola%20Lautaro%2C%20te%20escribo%20desde%20la%20web." target="_blank" rel="noopener">Escribime por WhatsApp</a>
-      <a class="btn btn--ghost" href="#servicios">Ver qué hago</a>
+    <div class="hero__top">
+      <p class="eyebrow hero__brow"><i class="dot"></i>Diseño y desarrollo web · Buenos Aires</p>
+      <p class="hero__timer" aria-hidden="true"><span id="heroClock">00:07.00</span><span class="hero__bar"><i id="heroFill"></i></span></p>
     </div>
 
-    <ul class="hero__meta">
+    <h1 class="hero__h1">
+      <span class="ln"><span>Diseño sitios web</span></span>
+      <span class="ln"><span>que convencen</span></span>
+      <span class="ln"><span>en <em>siete segundos.</em></span></span>
+    </h1>
+
+    <div class="hero__under">
+      <p class="hero__sub">
+        Diseño y programo sitios a mano, uno por uno. Rápidos, con una idea atrás
+        y pensados para que el que entra te escriba.
+      </p>
+
+      <div class="hero__acts">
+        <a class="btn btn--solid" data-wa href="https://wa.me/5491130011145?text=Hola%20Lautaro%2C%20te%20escribo%20desde%20la%20web." target="_blank" rel="noopener">Escribime por WhatsApp</a>
+        <a class="btn btn--ghost" href="#servicios">Ver qué hago</a>
+      </div>
+
+      <ul class="hero__meta">
       <li>49 proyectos publicados</li>
       <li>Buenos Aires · trabajo remoto</li>
       <li>Respondo el mismo día</li>
     </ul>
+    </div>
   </div>
 </section>
 

@@ -64,73 +64,63 @@ console.log('\n[1] Preloader');
   await page.close();
 }
 
-/* ── 2. prefers-reduced-motion ────────────────────────────────────────── */
-console.log('\n[2] prefers-reduced-motion');
+/* ── 2. prefers-reduced-motion + hero estático ────────────────────────── */
+console.log('\n[2] Hero estático y prefers-reduced-motion');
 {
   const page = await open(1440, 900, { rm: true });
   await sleep(700);
   is(!(await page.$('#pre')), 'el preloader no existe');
 
   const r = await page.evaluate(() => {
-    const vis = (sel) => {
-      const el = document.querySelector(sel);
-      if (!el) return null;
-      const cs = getComputedStyle(el);
-      return { op: +cs.opacity, disp: cs.display, tr: cs.transform };
-    };
+    const q = (s) => document.querySelector(s);
+    const z = (s) => +getComputedStyle(q(s)).zIndex;
+    const imgs = [...document.querySelectorAll('.hero__layer img')];
+    const wa = q('.hero__acts [data-wa]');
     return {
-      video: vis('#heroVideo'),
-      brow: vis('.hero__brow'), sub: vis('.hero__sub'),
-      acts: vis('.hero__acts'), meta: vis('.hero__meta'),
-      linea: vis('.hero__h1 .ln > span'),
-      h1txt: document.querySelector('.hero__h1').innerText.trim().length,
+      h1: q('.hero__h1').innerText.trim(),
+      brow: q('.hero__brow').innerText.trim().toLowerCase(),
+      viejo: !!q('#heroVideo') || !!q('.hero__still'),
+      capas: imgs.length,
+      capasOk: imgs.every(i => i.complete && i.naturalWidth > 0),
+      z: { titulo: z('.hero__h1'), medio: z('.hero__layer--medio'), escritor: z('.hero__layer--escritor') },
+      sceneTransform: getComputedStyle(q('#scene')).transform,
+      bodyZ: getComputedStyle(q('.hero__body')).zIndex,
+      wa: { visible: +getComputedStyle(wa).opacity === 1 && wa.getBoundingClientRect().width > 0, href: wa.href },
+      ops: ['.hero__top', '.hero__sub', '.hero__acts', '.hero__meta'].map(s => +getComputedStyle(q(s)).opacity),
     };
   });
-  is(r.video.disp === 'none', 'el video del hero no se dibuja');
-  is([r.brow, r.sub, r.acts, r.meta].every(x => x.op === 1), 'hero completo y visible (opacity 1)');
-  is(r.linea.tr === 'none', 'las líneas del H1 sin transform');
-  is(r.h1txt > 20, 'el H1 tiene su texto', r.h1txt + ' caracteres');
+  is(r.h1 === 'Diseño sitios web\nque convencen\nen siete segundos.', 'h1 con el texto nuevo en tres líneas', JSON.stringify(r.h1));
+  is(r.brow === 'diseño y desarrollo web · buenos aires', 'línea chica', r.brow);
+  is(!r.viejo, 'no queda video ni imagen fija');
+  is(r.capas === 4 && r.capasOk, 'las cuatro capas cargaron (naturalWidth > 0)');
+  is(r.z.titulo > r.z.medio && r.z.titulo < r.z.escritor, 'el título queda entre el bloque y el que escribe');
+  is(r.sceneTransform === 'none' && r.bodyZ === 'auto', 'ni la escena ni el cuerpo crean contexto de apilado');
+  is(r.wa.visible && r.wa.href.startsWith('https://wa.me/5491130011145'), 'botón de WhatsApp visible con su link');
+  is(r.ops.every(o => o === 1), 'hero completo y visible (opacity 1)');
   await page.close();
-}
 
-/* ── 2b. Video del hero: se carga sólo donde corresponde ──────────────── */
-console.log('\n[2b] Video del hero');
-{
-  const estado = async (page) => {
-    await sleep(3200);
-    return page.evaluate(() => {
-      const v = document.querySelector('#heroVideo');
-      const img = document.querySelector('.hero__still');
+  for (const [w, h] of [[1366, 600], [1440, 900], [1920, 1080], [2560, 1080], [390, 844]]) {
+    const p = await open(w, h, { rm: true });
+    const m = await p.evaluate(() => {
+      const rc = (s) => document.querySelector(s).getBoundingClientRect();
+      const t = rc('.hero__h1'), l1 = rc('.hero__h1 .ln'), box = rc('#heroBox'), hero = rc('.hero'), hd = rc('.hd');
+      const cruzaV = l1.bottom > box.top && l1.top < box.bottom;
+      const viejo = rc('.hero__layer--medio');
       return {
-        fuentes: v.querySelectorAll('source').length,
-        andando: !v.paused && v.currentTime > 0,
-        visible: v.classList.contains('is-on'),
-        fija: img && img.complete && img.naturalWidth > 0,
-        display: getComputedStyle(v).display,
+        titulo: { top: t.top, bottom: t.bottom }, header: hd.bottom, hero: hero.bottom,
+        tapado: cruzaV ? Math.max(0, l1.right - box.left) / l1.width : 0,
+        cabeza: viejo.top,
+        sinScrollX: document.documentElement.scrollWidth <= innerWidth,
+        botones: [...document.querySelectorAll('.hero__acts .btn')].filter(b => getComputedStyle(b).display !== 'none').length,
       };
     });
-  };
-
-  const esc = await open(1440, 900);
-  const d = await estado(esc);
-  is(d.fuentes === 2, 'en escritorio inyecta webm + mp4', `${d.fuentes} fuentes`);
-  is(d.andando, 'el video está reproduciéndose');
-  is(d.visible, 'se fundió encima de la imagen fija (clase is-on)');
-  is(d.fija, 'la imagen fija cargó igual', 'es el LCP y el respaldo');
-  await esc.close();
-
-  const mob = await open(390, 844);
-  const m = await estado(mob);
-  is(m.fuentes === 0, 'en mobile NO se baja el video', `${m.fuentes} fuentes`);
-  is(m.fija, 'en mobile queda la imagen fija');
-  await mob.close();
-
-  const rm = await open(1440, 900, { rm: true });
-  const r = await estado(rm);
-  is(r.fuentes === 0, 'con reduced-motion NO se baja el video', `${r.fuentes} fuentes`);
-  is(r.display === 'none', 'y el elemento queda oculto por CSS', r.display);
-  is(r.fija, 'con reduced-motion queda la imagen fija');
-  await rm.close();
+    is(m.titulo.top >= m.header && m.titulo.bottom <= m.hero, `${w}×${h}: el título no pisa el menú ni se sale`);
+    is(m.tapado <= .22, `${w}×${h}: la figura tapa como mucho el final de la primera línea`, (m.tapado * 100).toFixed(0) + ' %');
+    is(m.cabeza >= -1, `${w}×${h}: la escena entra entera, sin cabezas cortadas`, Math.round(m.cabeza) + ' px');
+    is(m.sinScrollX, `${w}×${h}: sin scroll horizontal`);
+    if (w === 390) is(m.botones === 1, 'en celular queda solo el botón de WhatsApp', m.botones + ' botones');
+    await p.close();
+  }
 }
 
 /* ── 2c. Capas del hero: tamaño, transparencia, peso y silueta ─────────── */
@@ -155,6 +145,229 @@ console.log('\n[2c] Capas del hero');
   let dif = 0;
   if (a && b) for (let i = 0; i < a.length; i++) if (Math.abs(a[i] - b[i]) > 24) dif++;
   is(a && b && dif / a.length < .002, 'gris y rojo comparten silueta');
+}
+
+/* ── 2d. Entrada del hero: siete segundos, una vez por sesión ─────────── */
+console.log('\n[2d] Entrada del hero');
+{
+  const leer = (page) => page.evaluate(() => {
+    const q = (s) => document.querySelector(s);
+    const cp = getComputedStyle(q('.hero__layer--escritor .is-rojo')).clipPath;
+    const m = /inset\(([^)]+)\)/.exec(cp);
+    const partes = m ? m[1].trim().split(/\s+/) : null;
+    const abajo = partes ? (partes[2] ?? partes[0]) : '0';
+    const box = q('#heroBox').getBoundingClientRect();
+    const tag = q('#heroTag').textContent;
+    const wa = q('.hero__acts [data-wa]');
+    const fill = new DOMMatrix(getComputedStyle(q('#heroFill')).transform).a;
+    return {
+      tl: window.__heroTl === null ? null : typeof window.__heroTl,
+      clock: q('#heroClock').textContent,
+      rojoRecorte: abajo.endsWith('%') ? parseFloat(abajo) / 100 : 0,
+      fill,
+      tag,
+      tagCoincide: tag === `figura_01 · ${Math.round(box.width)} × ${Math.round(box.height)}`,
+      h1Visible: +getComputedStyle(q('.hero__h1')).opacity === 1 && getComputedStyle(q('.hero__h1 .ln > span')).transform === 'none',
+      waVisible: +getComputedStyle(wa).opacity === 1 && +getComputedStyle(q('.hero__acts')).opacity === 1,
+      capaOp: Math.min(...[...document.querySelectorAll('.hero__layer img')].map(i => +getComputedStyle(i).opacity)),
+      pre: !!q('#pre'),
+    };
+  });
+  const sinPre = (page) => page.waitForFunction(() => !document.querySelector('#pre') || document.querySelector('#pre').getBoundingClientRect().bottom <= 0, { timeout: 8000 });
+
+  const page = await open(1440, 900);
+  await sinPre(page);
+  await page.evaluate(() => { window.__heroTl?.pause(); });
+  const r0 = await leer(page);
+  is(r0.tl === 'object', 'primera carga: la entrada corre');
+  is(r0.h1Visible && r0.waVisible, 'a los 0 s se leen el título y el botón');
+  await page.evaluate(() => { window.__heroTl.time(3.5); });
+  const r1 = await leer(page);
+  is(/^00:03\.\d\d$/.test(r1.clock) && r1.rojoRecorte > .9, 'a los 3,5 s el reloj marca 00:03 y la túnica sigue gris', `${r1.clock} · recorte ${r1.rojoRecorte}`);
+  const dur = await page.evaluate(() => window.__heroTl.duration());
+  is(Math.abs(dur - 7) < .01, 'la entrada dura siete segundos', dur + ' s');
+  await page.evaluate(() => { window.__heroTl.progress(1); });
+  await sleep(80);
+  const r2 = await leer(page);
+  is(r2.clock === '00:07.00' && r2.rojoRecorte === 0 && Math.abs(r2.fill - 1) < .001, 'termina en 00:07.00 con la túnica roja y la barra llena', `${r2.clock} · ${r2.rojoRecorte} · ${r2.fill}`);
+  is(/^figura_01 · \d+ × \d+$/.test(r2.tag) && r2.tagCoincide, 'la etiqueta muestra las medidas reales de la caja', r2.tag);
+  await page.reload({ waitUntil: 'networkidle0' });
+  await sleep(300);
+  const r3 = await leer(page);
+  is(r3.tl === null && r3.clock === '00:07.00' && r3.rojoRecorte === 0, 'segunda carga: estado final directo, sin entrada');
+  is(r3.tagCoincide, 'segunda carga: la etiqueta igual trae las medidas', r3.tag);
+  await page.close();
+
+  const rm = await open(1440, 900, { rm: true });
+  const r4 = await leer(rm);
+  is(r4.tl === null && r4.rojoRecorte === 0 && r4.clock === '00:07.00', 'reduced-motion: estado final');
+  await rm.close();
+
+  /* f) sin GSAP */
+  const sg = await browser.newPage();
+  await sg.setViewport({ width: 1440, height: 900 });
+  await sg.setRequestInterception(true);
+  sg.on('request', (q) => /cdn\.jsdelivr\.net/.test(q.url()) ? q.abort() : q.continue());
+  await sg.goto(URL, { waitUntil: 'load' });
+  await sleep(500);
+  const r5 = await leer(sg);
+  is(r5.h1Visible && r5.waVisible && r5.rojoRecorte === 0 && r5.clock === '00:07.00' && r5.capaOp === 1, 'sin GSAP: hero completo en estado final');
+  await sg.close();
+
+  /* g) capas demoradas */
+  const lenta = await browser.newPage();
+  await lenta.setViewport({ width: 1440, height: 900 });
+  await lenta.setRequestInterception(true);
+  lenta.on('request', (q) => /assets\/hero\/capas\//.test(q.url()) ? setTimeout(() => q.continue().catch(() => {}), 3500) : q.continue());
+  await lenta.goto(URL, { waitUntil: 'domcontentloaded' });
+  await sinPre(lenta);
+  await sleep(300);
+  const r6 = await leer(lenta);
+  is(r6.h1Visible && r6.waVisible, 'con las imágenes demoradas igual se lee el título y anda el botón');
+  is(r6.capaOp === 0, 'una capa que no bajó no se muestra a medias', 'opacidad ' + r6.capaOp);
+  await sleep(4500);
+  const r6b = await leer(lenta);
+  is(r6b.capaOp === 1, 'cuando la capa baja, aparece', 'opacidad ' + r6b.capaOp);
+  await lenta.close();
+
+  /* h) pestaña oculta durante la entrada */
+  const oc = await open(1440, 900);
+  await sinPre(oc);
+  await sleep(600);
+  await oc.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { get: () => true, configurable: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+  });
+  await sleep(120);
+  const r7 = await leer(oc);
+  is(r7.clock === '00:07.00' && r7.rojoRecorte === 0, 'si la pestaña se oculta durante la entrada, queda en estado final', r7.clock);
+  await oc.close();
+
+  /* celular: también siete segundos */
+  const mob = await open(390, 844);
+  await sinPre(mob);
+  const dm = await mob.evaluate(() => window.__heroTl ? window.__heroTl.duration() : -1);
+  is(Math.abs(dm - 7) < .01, 'en celular la entrada también dura siete segundos', dm + ' s');
+  await mob.close();
+}
+
+/* ── 2e. Scroll del hero: profundidad por capas y empalme ─────────────── */
+console.log('\n[2e] Scroll del hero');
+{
+  const estado = (page) => page.evaluate(() => {
+    const g = (s) => +gsap.getProperty(s, 'scale');
+    return {
+      pins: ScrollTrigger.getAll().filter(t => t.pin && t.pin.matches('.hero')).length,
+      fondo: g('.hero__layer--fondo'), medio: g('.hero__layer--medio'), escritor: g('.hero__layer--escritor'), ui: g('.hero__layer--ui'),
+      velo: +getComputedStyle(document.querySelector('#heroVeil')).opacity,
+      tf: ['#scene', '.hero__layer--fondo', '.hero__layer--medio', '.hero__layer--escritor', '.hero__layer--ui', '.hero__h1']
+        .map(s => getComputedStyle(document.querySelector(s)).transform).join('|'),
+    };
+  });
+  const ir = async (page, y) => { await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), y); await sleep(350); };
+  /* contraste del título contra lo que tiene detrás: se esconde el texto, se
+     saca la captura y se compara --bone con el percentil 90 de luminancia del
+     fondo bajo cada línea (sólo la parte que la figura no tapa) */
+  const contraste = async (page) => {
+    const zonas = await page.evaluate(() => {
+      const box = document.querySelector('#heroBox').getBoundingClientRect();
+      document.querySelector('.hero__h1').style.visibility = 'hidden';
+      return [...document.querySelectorAll('.hero__h1 .ln > span')].map(l => {
+        const r = l.getBoundingClientRect();
+        const x2 = Math.min(r.right, box.left, innerWidth);
+        return { x: Math.round(r.left), y: Math.round(r.top + r.height * .2), width: Math.round(x2 - r.left), height: Math.round(r.height * .6) };
+      }).filter(z => z.width > 4 && z.y >= 0 && z.y + z.height <= innerHeight);
+    });
+    const lum = (v) => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; };
+    const L = (r, g, b) => .2126 * lum(r) + .7152 * lum(g) + .0722 * lum(b);
+    const hueso = L(0xED, 0xEB, 0xE8);
+    let peor = 99;
+    for (const z of zonas) {
+      const buf = await page.screenshot({ clip: z });
+      const { data, info } = await sharp(buf).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+      const ls = [];
+      for (let i = 0; i < data.length; i += info.channels) ls.push(L(data[i], data[i + 1], data[i + 2]));
+      ls.sort((a, b) => a - b);
+      peor = Math.min(peor, (hueso + .05) / (ls[Math.floor(ls.length * .9)] + .05));
+    }
+    await page.evaluate(() => { document.querySelector('.hero__h1').style.visibility = ''; });
+    return +peor.toFixed(2);
+  };
+
+  const page = await open(1440, 900);
+  /* la entrada arranca cuando sale el preloader: hay que esperarla antes de
+     darla por terminada, o las capas siguen entrando mientras se mide */
+  await page.waitForFunction(() => window.__heroTl, { timeout: 8000 });
+  await page.evaluate(() => { window.__heroTl?.progress(1); });
+  await sleep(200);
+  const a = await estado(page);
+  is(a.pins === 1, 'compu: el hero se fija un tramo', a.pins + ' pin');
+  const cReposo = await contraste(page);
+
+  await page.mouse.move(100, 100);
+  for (let i = 0; i < 20; i++) await page.mouse.move(80 + i * 65, 120 + (i % 5) * 150);
+  await sleep(500);
+  const b = await estado(page);
+  is(a.tf === b.tf, 'el mouse no mueve la escena', a.tf === b.tf ? '' : a.tf + '  →  ' + b.tf);
+
+  await ir(page, 450);
+  const c = await estado(page);
+  is(c.escritor > c.medio && c.medio > c.fondo && c.fondo > 1, 'a mitad del tramo cada capa creció distinto', `${c.fondo.toFixed(2)} · ${c.medio.toFixed(2)} · ${c.escritor.toFixed(2)}`);
+  is(Math.abs(c.ui - c.escritor) < .001, 'la caja de selección crece pegada al que escribe');
+  const fijo = await page.evaluate(() => Math.round(document.querySelector('.hero').getBoundingClientRect().top));
+  is(fijo === 0, 'a mitad del tramo el hero sigue en su lugar', fijo + ' px');
+  const cMitad = await contraste(page);
+  is(cReposo >= 4.5 && cMitad >= 3, 'contraste del título sobre el cuadro compuesto', `${cReposo} / ${cMitad}`);
+
+  await ir(page, 900);
+  const d = await estado(page);
+  await ir(page, 1500);
+  const franja = await page.evaluate(() => { const r = document.querySelector('.strip').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; });
+  is(d.velo >= .99 && franja, 'al final funde a negro y aparece la franja', 'velo ' + d.velo);
+
+  await ir(page, 0);
+  const e = await estado(page);
+  is(e.velo === 0 && e.escritor === 1 && e.fondo === 1, 'al volver arriba el hero queda como al principio');
+  is((page.__errs || []).length === 0, 'sin errores de consola', (page.__errs || []).join(' | '));
+
+  /* redimensionar a angosto: matchMedia desarma el pin y las escalas */
+  await page.setViewport({ width: 600, height: 900 });
+  await sleep(900);
+  const rz = await estado(page);
+  is(rz.pins === 0 && [rz.fondo, rz.medio, rz.escritor, rz.ui].every(v => v === 1), 'al pasar a angosto no queda pin ni capas escaladas', JSON.stringify([rz.pins, rz.fondo, rz.medio, rz.escritor]));
+  await page.setViewport({ width: 1440, height: 900 });
+  await sleep(900);
+  const rz2 = await estado(page);
+  is(rz2.pins === 1, 'y al volver a ancho se fija otra vez');
+  await page.close();
+
+  /* ancla */
+  const anc = await browser.newPage();
+  await anc.setViewport({ width: 1440, height: 900 });
+  await anc.goto(URL + '#contacto', { waitUntil: 'networkidle0' });
+  await sleep(2500);
+  const top = await anc.evaluate(() => Math.round(document.querySelector('#contacto').getBoundingClientRect().top));
+  is(Math.abs(top) < 120, 'entrar con #contacto cae en Contacto', top + ' px');
+  await anc.close();
+
+  /* celular */
+  const mob = await open(390, 844);
+  await mob.waitForFunction(() => window.__heroTl, { timeout: 8000 });
+  await mob.evaluate(() => { window.__heroTl?.progress(1); });
+  const m0 = await estado(mob);
+  is(m0.pins === 0, 'celular: nada fijo');
+  await ir(mob, 420);
+  const m1 = await mob.evaluate(() => {
+    const rc = (s) => document.querySelector(s).getBoundingClientRect();
+    const t = rc('.hero__h1'), box = rc('#heroBox');
+    const z = (s) => +getComputedStyle(document.querySelector(s)).zIndex;
+    return { cruza: t.bottom > box.top + 10, detras: z('.hero__h1') < z('.hero__layer--medio') && z('.hero__h1') < z('.hero__layer--escritor'), sx: document.documentElement.scrollWidth <= innerWidth };
+  });
+  is(m1.cruza && m1.detras, 'celular: a mitad del scroll el título queda parcialmente detrás de las figuras');
+  is(m1.sx, 'celular: sin scroll horizontal a mitad del scroll');
+  const m2 = await estado(mob);
+  is(m2.escritor > m2.medio && m2.medio > 1, 'celular: las figuras crecen un poco', `${m2.medio.toFixed(2)} · ${m2.escritor.toFixed(2)}`);
+  await mob.close();
 }
 
 /* ── 3. CTA de servicio → select + WhatsApp ───────────────────────────── */
