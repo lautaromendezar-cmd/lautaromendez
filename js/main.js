@@ -756,11 +756,15 @@ function contactForm() {
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   PIE — el Hombre de Vitruvio como trama de puntos
+   PIE — las dos figuras del hero como trama de puntos
 
-   La obra llega ya muestreada desde assets/arte.js (la genera
-   tools/gen-arte.mjs). Acá sólo se dibuja: un rectángulo por celda con tinta,
-   del tamaño y la opacidad que le toca.
+   La página cierra con la escena con la que abre: el detalle de La escuela de
+   Atenas, ahora hecho puntos. Llega ya muestreada desde assets/arte.js (la
+   generan tools/pie-fuente.mjs y tools/gen-arte.mjs). Acá sólo se dibuja: un
+   rectángulo por celda con tinta, del tamaño y la opacidad que le toca.
+
+   Las celdas del que escribe (arte.rojo) van siempre en el acento, igual que
+   su túnica en el hero. El resto queda en hueso.
 
    Cerca del puntero las celdas se agrandan, se corren y pasan al acento, con
    un temblor propio por celda para que parezca ruido y no una mancha lisa.
@@ -773,7 +777,7 @@ function footerArt() {
   if (!lienzo || !arte) return;
 
   const ctx = lienzo.getContext('2d', { alpha: true });
-  const { cols, rows, celdas } = arte;
+  const { cols, rows, celdas, rojo } = arte;
 
   /* Sólo las celdas con tinta. El pliego es casi todo papel: guardar las
      10.800 y saltearlas por cuadro sería recorrer cinco veces de más. */
@@ -785,6 +789,7 @@ function footerArt() {
       cx: i % cols,
       cy: (i / cols) | 0,
       v: q / 15,
+      rojo: !!rojo && rojo[i] === '1',
       fase: Math.random() * Math.PI * 2,
       /* el orden de aparición sale de una mezcla de posición y azar: sólo
          azar se ve desprolijo, sólo posición se ve como una persiana */
@@ -854,9 +859,11 @@ function footerArt() {
       const oe = (1 - e) * paso * 6;
 
       const lado = paso * (.3 + p.v * .52 + cerca * .62);
-      const a = (.035 + p.v * .3) * e + cerca * .85;
+      /* el que escribe va más opaco: con la opacidad del resto, el acento
+         quedaba como un rosa apagado y no se leía la figura */
+      const a = (p.rojo ? .16 + p.v * .62 : .035 + p.v * .3) * e + cerca * .85;
 
-      const m = cerca;
+      const m = p.rojo ? 1 : cerca;
       ctx.fillStyle = `rgba(${Math.round(br + (sr - br) * m)},${Math.round(bg + (sg - bg) * m)},${Math.round(bb + (sb - bb) * m)},${Math.min(1, a)})`;
       ctx.fillRect(x - lado / 2 + ox, y - lado / 2 + oy + oe, lado, lado);
     }

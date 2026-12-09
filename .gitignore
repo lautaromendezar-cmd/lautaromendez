@@ -11,3 +11,6 @@ package.json
 package-lock.json
 .vercel
 .env*
+
+# Intermedios de tools/pie-fuente.mjs y gen-arte.mjs --ver: se regeneran
+tools/_*

@@ -30,6 +30,13 @@ const CROP = process.env.CROP
       (process.env.CROP.split(',').map(Number))
   : null;
 
+/* Máscara OPCIONAL: una imagen con el MISMO encuadre que el recorte, blanca
+   donde está la figura que el pie dibuja siempre en el acento (el que escribe).
+   Sale como `rojo`, un carácter por celda: '1' si más de la mitad de la celda
+   es blanca. Sin MASCARA no se escribe y el pie se dibuja todo en hueso.
+     MASCARA=tools/mascara-escritor.png */
+const MASCARA = process.env.MASCARA || null;
+
 const ALFABETO = '0123456789abcdef';
 
 /* Umbral y gamma afinables por CLI: dependen del escaneo y se ajustan
@@ -100,19 +107,30 @@ for (let i = 0; i < crudo.length; i++) {
   celdas += ALFABETO[q];
 }
 
+let rojo = '';
+if (MASCARA) {
+  /* promediar al tamaño de la grilla da, por celda, la fracción de blanco */
+  const m = await sharp(MASCARA).greyscale()
+    .resize(w, h, { fit: 'fill', kernel: 'cubic' }).raw().toBuffer();
+  for (let i = 0; i < m.length; i++) rojo += m[i] > 127 ? '1' : '0';
+}
+
 writeFileSync('assets/arte.js',
 `/* Generado por tools/gen-arte.mjs — no editar a mano.
-   Hombre de Vitruvio, Leonardo da Vinci, c.1490. Dominio público.
-   Un carácter por celda, 16 niveles de tinta (0 = papel, f = trazo pleno). */
+   ${process.env.OBRA || 'La escuela de Atenas (detalle), Rafael, 1509-1511. Dominio público.'}
+   Un carácter por celda, 16 niveles de tinta (0 = papel, f = trazo pleno).${rojo ? `
+   rojo: un carácter por celda, '1' donde está la figura que va en el acento.` : ''} */
 window.ARTE = {
   cols: ${w},
   rows: ${h},
-  celdas: '${celdas}'
+  celdas: '${celdas}'${rojo ? `,
+  rojo: '${rojo}'` : ''}
 };
 `, 'utf8');
 
 console.log(`grilla ${w}×${h} = ${w * h} celdas`);
 console.log(`con tinta: ${conTinta} (${(conTinta / (w * h) * 100).toFixed(1)}%)`);
+if (rojo) console.log(`en el acento: ${rojo.split('1').length - 1} celdas (${((rojo.split('1').length - 1) / (w * h) * 100).toFixed(1)}%)`);
 console.log(`assets/arte.js — ${(celdas.length / 1024).toFixed(1)} KB de datos`);
 
 /* ── Verificación: se vuelve a dibujar la grilla como imagen ──────────────
@@ -130,7 +148,8 @@ if (process.argv.includes('--ver')) {
       for (let dy = 0; dy < r; dy++) {
         for (let dx = 0; dx < r; dx++) {
           const px = ((y * ESC + off + dy) * w * ESC + (x * ESC + off + dx)) * 3;
-          lienzo[px] = lienzo[px + 1] = lienzo[px + 2] = v;
+          lienzo[px] = v;
+          lienzo[px + 1] = lienzo[px + 2] = rojo[y * w + x] === '1' ? Math.round(v * .25) : v;
         }
       }
     }

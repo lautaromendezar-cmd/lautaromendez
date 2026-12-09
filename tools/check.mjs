@@ -688,7 +688,7 @@ console.log('\n[5] Zoom del bento');
   await tab.close();
 }
 
-/* ── 5b. Vitruvio del pie ──────────────────────────────────────────────── */
+/* ── 5b. Trama del pie ─────────────────────────────────────────────────── */
 console.log('\n[5b] Trama del pie');
 {
   const alPie = async (page) => {
@@ -709,25 +709,52 @@ console.log('\n[5b] Trama del pie');
 
   const page = await open(1440, 900);
   await sleep(2200);
-  const datos = await page.evaluate(() => window.ARTE
-    ? { cols: window.ARTE.cols, rows: window.ARTE.rows, largo: window.ARTE.celdas.length } : null);
+  const datos = await page.evaluate(() => {
+    const A = window.ARTE;
+    if (!A) return null;
+    const unos = A.rojo ? A.rojo.split('1').length - 1 : 0;
+    return { cols: A.cols, rows: A.rows, largo: A.celdas.length, rojoLargo: A.rojo ? A.rojo.length : -1, fraccionRoja: unos / A.celdas.length };
+  });
   is(!!datos, 'los datos de la obra cargan', datos ? `${datos.cols}×${datos.rows}` : 'sin window.ARTE');
   is(datos && datos.largo === datos.cols * datos.rows, 'la grilla está completa', `${datos?.largo} celdas`);
+
+  is(datos && datos.rojoLargo === datos.largo, 'la máscara roja tiene una celda por celda', `${datos?.rojoLargo}`);
+  is(datos && datos.fraccionRoja > .01 && datos.fraccionRoja < .08, 'el que escribe ocupa entre 1 % y 8 % del pie', (datos?.fraccionRoja * 100).toFixed(1) + ' %');
 
   await alPie(page);
   const quieto = await pintados(page, false);
   is(quieto > 5000, 'la trama se dibuja al llegar al pie', `${quieto} píxeles con tinta`);
 
+  /* con el puntero lejos: 30 celdas del que escribe y 30 del resto, todas con
+     bastante tinta, leídas del canvas en el centro de cada celda */
+  const color = await page.evaluate(() => {
+    const A = window.ARTE, c = document.querySelector('#ftArt');
+    const ctx = c.getContext('2d'), paso = c.width / A.cols;
+    const elegir = (bit) => {
+      const idx = [];
+      for (let i = 0; i < A.celdas.length; i++) if (A.rojo[i] === bit && parseInt(A.celdas[i], 16) >= 8) idx.push(i);
+      const cada = Math.max(1, Math.floor(idx.length / 30));
+      return idx.filter((_, k) => k % cada === 0).slice(0, 30);
+    };
+    const leer = (i) => ctx.getImageData(Math.floor((i % A.cols + .5) * paso), Math.floor((Math.floor(i / A.cols) + .5) * paso), 1, 1).data;
+    const esSignal = (d) => d[3] > 8 && d[0] > 200 && d[1] < 90 && d[2] < 120;
+    const esBone = (d) => d[3] > 8 && Math.abs(d[0] - d[1]) < 12 && Math.abs(d[1] - d[2]) < 12 && d[0] > 200;
+    return { rojas: elegir('1').map(leer).filter(esSignal).length, resto: elegir('0').map(leer).filter(esBone).length };
+  });
+  is(color.rojas >= 27, 'las celdas del que escribe se dibujan en el acento sin acercar el mouse', `${color.rojas}/30`);
+  is(color.resto >= 27, 'el resto del pie sigue en hueso', `${color.resto}/30`);
+
   const rojoAntes = await pintados(page, true);
   const c = await page.evaluate(() => {
     const r = document.querySelector('#ftArt').getBoundingClientRect();
-    return { x: Math.round(r.left + r.width * .5), y: Math.round(r.top + r.height * .45) };
+    /* lejos del que escribe (que está en el centro y ya es rojo) */
+    return { x: Math.round(r.left + r.width * .62), y: Math.round(r.top + r.height * .45) };
   });
   await page.mouse.move(c.x, c.y);
   await sleep(700);
   const rojoDespues = await pintados(page, true);
-  is(rojoAntes < 50, 'sin puntero no hay rojo', `${rojoAntes} px`);
-  is(rojoDespues > 400, 'con el puntero encima se enciende el acento', `${rojoAntes} → ${rojoDespues} px`);
+  is(rojoAntes > 400, 'sin puntero el único rojo es el que escribe', `${rojoAntes} px`);
+  is(rojoDespues > rojoAntes + 400, 'con el puntero encima se enciende el acento', `${rojoAntes} → ${rojoDespues} px`);
 
   /* el bucle no puede quedar corriendo cuando el pie no está a la vista */
   const fps = await page.evaluate(() => new Promise((ok) => {
