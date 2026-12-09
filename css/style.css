@@ -364,7 +364,7 @@ button { background: none; border: 0; cursor: pointer; }
 .hero::before {
   content: ''; position: absolute; inset: 0 0 auto 0; height: 24%;
   z-index: 5; pointer-events: none;
-  background: linear-gradient(180deg, rgb(10 11 13 / .82) 0%, rgb(10 11 13 / .45) 45%, var(--void-00) 100%);
+  background: linear-gradient(180deg, rgb(10 11 13 / .94) 0%, rgb(10 11 13 / .78) 30%, rgb(10 11 13 / .3) 66%, var(--void-00) 100%);
 }
 .hero__scene {
   position: absolute;
@@ -496,12 +496,9 @@ button { background: none; border: 0; cursor: pointer; }
   color: var(--fog);
 }
 .hero__meta li { display: flex; align-items: center; gap: 12px; }
-.hero__meta li + li::before {
-  content: '';
-  width: 3px; height: 3px;
-  border-radius: 50%;
-  background: var(--steel);
-}
+/* sin separador entre datos: la columna del hero es angosta, la lista corta
+   en dos renglones y el punto quedaba huérfano al principio del segundo */
+.hero__meta li + li::before { content: none; }
 
 /* ══════════════════════════════════════════════════════════════════════════
    FRANJA SCRAMBLE
@@ -1268,6 +1265,8 @@ button { background: none; border: 0; cursor: pointer; }
   .hero__under { margin-top: auto; }
   .hero__top, .hero__under { max-width: 100%; }
   .hero__top { margin-bottom: 22px; flex-wrap: wrap; gap: 12px 20px; }
+  /* en 360-390px la línea chica en un renglón se salía por la derecha */
+  .hero__brow { font-size: clamp(9px, 2.55vw, 11.5px); letter-spacing: .14em; }
   .hero::before { height: 14%; }
   .hero__h1 { font-size: clamp(34px, 11.4vw, 64px); }
   .hero__sub, .hero__meta, .hero__acts .btn--ghost { display: none; }
