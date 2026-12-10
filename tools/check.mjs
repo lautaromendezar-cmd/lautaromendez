@@ -78,7 +78,7 @@ console.log('\n[2] Hero estático y prefers-reduced-motion');
     const wa = q('.hero__acts [data-wa]');
     return {
       h1: q('.hero__h1').innerText.trim(),
-      brow: q('.hero__brow').innerText.trim().toLowerCase(),
+      sobra: ['.hero__brow', '.hero__sub', '.hero__meta'].filter(s => q(s)).join(' '),
       viejo: !!q('#heroVideo') || !!q('.hero__still'),
       capas: imgs.length,
       capasOk: imgs.every(i => i.complete && i.naturalWidth > 0),
@@ -86,11 +86,11 @@ console.log('\n[2] Hero estático y prefers-reduced-motion');
       sceneTransform: getComputedStyle(q('#scene')).transform,
       bodyZ: getComputedStyle(q('.hero__body')).zIndex,
       wa: { visible: +getComputedStyle(wa).opacity === 1 && wa.getBoundingClientRect().width > 0, href: wa.href },
-      ops: ['.hero__top', '.hero__sub', '.hero__acts', '.hero__meta'].map(s => +getComputedStyle(q(s)).opacity),
+      ops: ['.hero__h1', '.hero__acts', '.hero__timer'].map(s => +getComputedStyle(q(s)).opacity),
     };
   });
   is(r.h1 === 'Diseño sitios web\nque convencen\nen siete segundos.', 'h1 con el texto nuevo en tres líneas', JSON.stringify(r.h1));
-  is(r.brow === 'diseño y desarrollo web · buenos aires', 'línea chica', r.brow);
+  is(r.sobra === '', 'el hero queda en título y botones: sin línea chica, bajada ni datos', r.sobra);
   is(!r.viejo, 'no queda video ni imagen fija');
   is(r.capas === 4 && r.capasOk, 'las cuatro capas cargaron (naturalWidth > 0)');
   is(r.z.titulo > r.z.medio && r.z.titulo < r.z.escritor, 'el título queda entre el bloque y el que escribe');
@@ -319,11 +319,25 @@ console.log('\n[2e] Scroll del hero');
   const cMitad = await contraste(page);
   is(cReposo >= 4.5 && cMitad >= 3, 'contraste del título sobre el cuadro compuesto', `${cReposo} / ${cMitad}`);
 
+  /* Nunca una pantalla vacía entre el hero y lo que sigue: en cada punto del
+     recorrido, o se ve la escena o ya subió contenido que la tapa. `lleno`
+     es la parte de la ventana con algo: lo que tapó la franja más lo que
+     queda del hero sin velar. */
+  let peor = 9, donde = 0;
+  for (let y = 0; y <= 1350; y += 90) {
+    await ir(page, y);
+    const v = await page.evaluate(() => {
+      const top = Math.max(0, Math.min(innerHeight, document.querySelector('.strip').getBoundingClientRect().top));
+      const tapado = 1 - top / innerHeight;
+      const velo = +getComputedStyle(document.querySelector('#heroVeil')).opacity;
+      return tapado + (1 - tapado) * (1 - velo);
+    });
+    if (v < peor) { peor = v; donde = y; }
+  }
+  is(peor >= .6, 'entre el hero y la franja nunca queda la pantalla en negro', `mínimo ${peor.toFixed(2)} a los ${donde}px`);
   await ir(page, 900);
-  const d = await estado(page);
-  await ir(page, 1500);
-  const franja = await page.evaluate(() => { const r = document.querySelector('.strip').getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0; });
-  is(d.velo >= .99 && franja, 'al final funde a negro y aparece la franja', 'velo ' + d.velo);
+  const franjaTop = await page.evaluate(() => Math.round(document.querySelector('.strip').getBoundingClientRect().top));
+  is(franjaTop <= 10, 'cuando el hero se suelta, la franja ya lo tapó entero', franjaTop + ' px');
 
   await ir(page, 0);
   const e = await estado(page);

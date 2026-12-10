@@ -192,14 +192,16 @@ function heroDepth() {
   if (!$('#scene')) return;
   const mm = gsap.matchMedia();
 
-  /* Compu: el hero queda fijo un tramo, la cámara "entra" a la escena y al
-     final funde a negro: la franja que sigue sale de ese negro. */
+  /* Compu: el hero queda fijo un tramo y la cámara "entra" a la escena
+     mientras la franja y Servicios suben y lo van tapando. */
   mm.add('(min-width: 861px)', () => {
     gsap.timeline({
       defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: '.hero', start: 'top top', end: '+=100%',
-        pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true,
+        /* pinSpacing false: no se reserva un tramo vacío después del hero. Lo
+           que sigue sube y lo tapa mientras la escena hace zoom */
+        pin: true, pinSpacing: false, scrub: true, invalidateOnRefresh: true,
         onUpdate: heroMedir, onRefresh: heroMedir
       }
     })
@@ -207,8 +209,9 @@ function heroDepth() {
       .to('.hero__layer--medio', { scale: 1.30, transformOrigin: '62% 64%', duration: 1 }, 0)
       .to(['.hero__layer--escritor', '.hero__layer--ui'], { scale: 1.62, transformOrigin: '60% 60%', duration: 1 }, 0)
       .to('.hero__h1', { x: () => innerWidth * .07, duration: 1 }, 0)
-      .to(['.hero__top', '.hero__under'], { opacity: 0, duration: .25 }, 0)
-      .to('#heroVeil', { opacity: 1, duration: .28 }, .72);
+      .to(['.hero__under', '.hero__timer'], { opacity: 0, duration: .25 }, 0)
+      /* se oscurece de a poco mientras lo tapan; nunca llega a negro pleno */
+      .to('#heroVeil', { opacity: .7, duration: .65 }, .35);
   });
 
   /* Teléfono: nada fijo. Fondo y título bajan más lento que la página, las

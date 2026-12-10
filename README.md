@@ -39,8 +39,8 @@ están propuestos, no dictados:
 | `/institucional` | 3 a 4 semanas |
 | `/a-medida` | Según alcance |
 
-**2. El contador de proyectos está escrito a mano en tres lugares** de este
-`index.html`: `.hero__meta`, el `.card__n` de la celda 5 del bento y el
+**2. El contador de proyectos está escrito a mano en dos lugares** de este
+`index.html`: el `.card__n` de la celda 5 del bento y el
 `.work__cap-t`, que lo dice con letras ("Cuarenta y un proyectos"). La
 verdad la tiene el array `PROYECTOS` de `portfolio/portfolio.js`, y
 `tools/check.mjs` compara los dos y falla si no coinciden — que es como se
@@ -110,8 +110,15 @@ título y el botón de WhatsApp se leen desde el primer cuadro. Con
 `prefers-reduced-motion`, ahorro de datos o sin GSAP queda el estado final.
 
 **Al scrollear, cada capa crece a su ritmo** (`heroDepth()`): en compu el hero
-queda fijo un tramo, fondo 1,10 · bloque 1,30 · el que escribe 1,62, y funde a
-negro; abajo de 861px no hay nada fijo. **El mouse no mueve la escena**, a
+queda fijo un tramo, fondo 1,10 · bloque 1,30 · el que escribe 1,62, mientras la
+franja y Servicios suben y lo tapan (`pinSpacing: false`: fundirlo a negro
+dejaba una pantalla vacía antes de la sección siguiente); abajo de 861px no hay
+nada fijo.
+
+**El hero lleva sólo el título y los botones**, de borde a borde. Tuvo línea
+chica arriba, bajada y una fila de datos abajo: se sacaron porque era mucho
+texto. El cronómetro quedó como una línea roja en el borde de abajo y el reloj
+en la esquina. **El mouse no mueve la escena**, a
 propósito.
 
 ### Rehacer las capas
@@ -357,7 +364,7 @@ cómo caiga el redondeo.
 
 ```bash
 npm i puppeteer-core sharp    # SÓLO para las herramientas, el sitio no usa nada
-node tools/check.mjs             # la home — 181 aserciones
+node tools/check.mjs             # la home — 182 aserciones
 node tools/check-portfolio.mjs   # /portfolio — 49 aserciones
 node tools/check-pixel.mjs       # el píxel de Meta — 21 aserciones
 ```
