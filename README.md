@@ -364,7 +364,7 @@ cómo caiga el redondeo.
 
 ```bash
 npm i puppeteer-core sharp    # SÓLO para las herramientas, el sitio no usa nada
-node tools/check.mjs             # la home — 182 aserciones
+node tools/check.mjs             # la home — 184 aserciones
 node tools/check-portfolio.mjs   # /portfolio — 49 aserciones
 node tools/check-pixel.mjs       # el píxel de Meta — 21 aserciones
 ```

@@ -86,11 +86,15 @@ console.log('\n[2] Hero estático y prefers-reduced-motion');
       sceneTransform: getComputedStyle(q('#scene')).transform,
       bodyZ: getComputedStyle(q('.hero__body')).zIndex,
       wa: { visible: +getComputedStyle(wa).opacity === 1 && wa.getBoundingClientRect().width > 0, href: wa.href },
-      ops: ['.hero__h1', '.hero__acts', '.hero__timer'].map(s => +getComputedStyle(q(s)).opacity),
+      ops: ['.hero__h1', '.hero__h2', '.hero__acts', '.hero__timer'].map(s => +getComputedStyle(q(s)).opacity),
+      h2: [...document.querySelectorAll('.hero h2')].map(e => e.innerText.trim()),
+      fs: [parseFloat(getComputedStyle(q('.hero__h1')).fontSize), parseFloat(getComputedStyle(q('.hero__h2')).fontSize)],
     };
   });
   is(r.h1 === 'Diseño sitios web\nque convencen\nen siete segundos.', 'h1 con el texto nuevo en tres líneas', JSON.stringify(r.h1));
-  is(r.sobra === '', 'el hero queda en título y botones: sin línea chica, bajada ni datos', r.sobra);
+  is(r.sobra === '', 'el hero queda en título, bajada y botones: sin línea chica ni datos', r.sobra);
+  is(r.h2.length === 1 && /Buenos Aires/.test(r.h2[0]), 'un h2 en el hero, que nombra Buenos Aires', r.h2.join(' | '));
+  is(r.fs[0] <= 150 && r.fs[0] >= r.fs[1] * 3, 'el título no pasa de 150px y sigue mandando sobre la bajada', r.fs.join(' / '));
   is(!r.viejo, 'no queda video ni imagen fija');
   is(r.capas === 4 && r.capasOk, 'las cuatro capas cargaron (naturalWidth > 0)');
   is(r.z.titulo > r.z.medio && r.z.titulo < r.z.escritor, 'el título queda entre el bloque y el que escribe');

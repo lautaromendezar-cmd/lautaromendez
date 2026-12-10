@@ -219,7 +219,7 @@ function heroDepth() {
   mm.add('(max-width: 860px)', () => {
     const st = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true, invalidateOnRefresh: true };
     gsap.to('.hero__layer--fondo', { yPercent: 14, ease: 'none', scrollTrigger: st });
-    gsap.to('.hero__h1', { y: () => innerHeight * .42, ease: 'none', scrollTrigger: st });
+    gsap.to(['.hero__h1', '.hero__h2'], { y: () => innerHeight * .6, ease: 'none', scrollTrigger: st });
     gsap.to('.hero__layer--medio', { scale: 1.08, transformOrigin: '63% 100%', ease: 'none', scrollTrigger: st });
     gsap.to(['.hero__layer--escritor', '.hero__layer--ui'], {
       scale: 1.2, transformOrigin: '60% 100%', ease: 'none',
