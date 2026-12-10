@@ -292,7 +292,25 @@ details.metodo p{font-size:14.5px;color:var(--tinta2)}
   details>*{display:block}
   .indice{display:none}
 }
+/* Menú entre hojas (también lo usa el informe) */
+.menu{position:sticky;top:0;z-index:10;background:rgba(244,244,245,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.menu-in{max-width:940px;margin:0 auto;padding:10px 20px;display:flex;gap:6px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.menu-in::-webkit-scrollbar{display:none}
+.menu-in .marca{font-weight:700;font-size:14px;margin-right:8px;white-space:nowrap;color:var(--naranja-osc)}
+.menu-in a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:7px 13px;border-radius:999px;color:var(--tinta2);white-space:nowrap}
+.menu-in a:hover{background:var(--papel);color:var(--tinta)}
+.menu-in a[aria-current="page"]{background:var(--tinta);color:#fff}
+
+@media print{.menu{display:none}}
 </style></head><body>
+<nav class="menu" aria-label="Hojas del informe"><div class="menu-in"><span class="marca">Centenaria</span>
+<a href="/informes/centenaria-competencia/" aria-current="page">Competencia</a>
+<a href="/informes/centenaria-competencia/otras-redes/">Otras redes</a>
+<a href="/informes/centenaria-competencia/creadores/">Creadores</a>
+<a href="/informes/centenaria-competencia/kit-revendedores/">Kit revendedores</a>
+<a href="/informes/centenaria-competencia/navidad/">Navidad</a>
+</div></nav>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="i-ojo" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
 <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m16 10 6-3v10l-6-3"/></symbol>
@@ -573,7 +591,7 @@ details.metodo p{font-size:14.5px;color:var(--tinta2)}
 </div>
 </section>
 
-<section data-visto="final">
+<section>
 <div class="tit"><span class="n nar"><svg class="ic"><use href="#i-ok"/></svg></span><h2>Lo que hay que decidir para arrancar</h2></div>
 <ul class="decidir">
 <li><svg class="ic"><use href="#i-plata"/></svg><div><b>Cuánta plata por mes para creadores</b><span>Muchas cuentas chicas trabajan por canje de yerba; un humorista con público cobra.</span></div></li>
@@ -591,5 +609,5 @@ details.metodo p{font-size:14.5px;color:var(--tinta2)}
 </div></details>
 
 </main>
-<script src="/propuestas/_visto.js" data-p="centenaria-competencia" data-n="Centenaria: informe de competencia" defer></script>
+
 </body></html>
