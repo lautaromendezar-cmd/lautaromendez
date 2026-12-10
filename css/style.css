@@ -675,7 +675,7 @@ main > :where(section:not(.hero)) { position: relative; z-index: 3; }
 .sv__col img { width: 100%; border-radius: 4px; }
 
 /* a medida: escritorio, una pantalla de adentro y el teléfono */
-.sv__vent--med { background: #20170F; }
+.sv__vent--med { background: #2A2823; }
 .sv__ma, .sv__mb, .sv__mm { position: absolute; box-shadow: 0 18px 50px rgba(0, 0, 0, .42); will-change: transform; }
 .sv__ma { left: 7%; top: 9%; width: 78%; border-radius: 5px; }
 .sv__mb { right: -5%; bottom: 9%; width: 50%; border-radius: 5px; }

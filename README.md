@@ -176,7 +176,7 @@ funciona igual abriendo el `index.html` desde el disco.
   el texto salta de ancho mientras se arma y parece roto.
 - **Los servicios son una lista a la izquierda y capturas reales a la
   derecha.** Cada servicio muestra un sitio de ese tipo: la landing entera de
-  Adequate, seis páginas de PhysioMove y el catálogo de Al Detalle Motos. El
+  Adequate, seis páginas de PhysioMove y la tienda de EP Distribuidora (la de Eugenia). El
   crédito de abajo (`.sv__cred`) nombra lo que se ve; si se cambia una captura
   se cambia el crédito.
   1. **Apilado es el estado de reposo.** El CSS deja los tres bloques uno
