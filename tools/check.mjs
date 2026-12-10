@@ -471,15 +471,15 @@ console.log('\n[3c] Formulario');
   await page.close();
 }
 
-/* ── 3b. Slider de servicios ──────────────────────────────────────────── */
-console.log('\n[3b] Slider de servicios');
+/* ── 3b. Servicios ────────────────────────────────────────────────────── */
+console.log('\n[3b] Servicios');
 {
   const page = await open(1440, 900);
   await sleep(2200);
 
   const enc = await page.evaluate(() =>
-    document.querySelector('#svcStage').classList.contains('is-slider'));
-  is(enc, 'en escritorio se enciende el modo pantalla completa');
+    document.querySelector('#svcStage').classList.contains('is-pin'));
+  is(enc, 'en escritorio el escenario queda fijo');
 
   const st = await page.evaluate(() => {
     const t = ScrollTrigger.getAll().find(x => x.pin && x.trigger.id === 'svcStage');
@@ -487,109 +487,69 @@ console.log('\n[3b] Slider de servicios');
   });
   is(!!st, 'quedó pinneado', st ? `${st.start}→${st.end}px` : 'sin trigger');
 
-  /* rueda de a poco, como una persona: el snap usa la velocidad */
-  const rueda = async (destino) => {
-    let y = await page.evaluate(() => window.scrollY);
-    let vueltas = 0;
-    while (Math.abs(destino - y) > 6 && vueltas++ < 400) {
-      await page.mouse.wheel({ deltaY: Math.sign(destino - y) * Math.min(90, Math.abs(destino - y)) });
-      await sleep(24);
-      y = await page.evaluate(() => window.scrollY);
-    }
-    await sleep(1200);
-  };
-  await page.mouse.move(700, 450);
-
   const leer = () => page.evaluate(() => {
-    const t = ScrollTrigger.getAll().find(x => x.pin && x.trigger.id === 'svcStage');
+    const items = [...document.querySelectorAll('.sv')];
+    const caja = (e) => { const r = e.getBoundingClientRect(); return { t: r.top, b: r.bottom, h: r.height }; };
     return {
-      prog: +t.progress.toFixed(2),
-      yp: [...document.querySelectorAll('.panel__outer')].map(e => Math.round(gsap.getProperty(e, 'yPercent'))),
-      activo: [...document.querySelectorAll('#svcNav button')]
-        .findIndex(b => b.getAttribute('aria-current') === 'true'),
+      activo: items.findIndex(a => a.classList.contains('is-on')),
+      cuantos: items.filter(a => a.classList.contains('is-on')).length,
+      abiertos: items.map(a => Math.round(a.querySelector('.sv__in').getBoundingClientRect().height)),
+      clip: items.map(a => getComputedStyle(a.querySelector('.sv__media')).clipPath),
+      y: Math.round(gsap.getProperty('.sv__larga', 'y')),
+      lista: caja(items[items.length - 1].querySelector('.sv__txt')),
+      vh: innerHeight,
+      p: items.map(a => +a.style.getPropertyValue('--p'))
     };
   });
-
-  const esperado = [[0, 100, 100], [-100, 0, 100], [-100, -100, 0]];
-  const lum = [];
+  /* total = 2 + .8 unidades; el servicio i arranca en i / total */
+  const TOTAL_U = 2.8;
+  const ir = async (u) => {
+    await page.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), st.start + (st.end - st.start) * (u / TOTAL_U));
+    await sleep(1500);
+  };
+  const y0 = [];
   for (let i = 0; i < 3; i++) {
-    await rueda(st.start + (st.end - st.start) * (i / 2));
+    await ir(i + .1);
     const r = await leer();
-    is(JSON.stringify(r.yp) === JSON.stringify(esperado[i]),
-       `panel ${i + 1} llega entero`, `yPercent=[${r.yp}]`);
-    is(r.activo === i, `el índice marca el panel ${i + 1}`, `activo=${r.activo}`);
-
-    /* Luminancia media del panel. Es la forma honesta de comprobar que el
-       fondo "cambia": mirarlo no alcanza, dos negros distintos se parecen. */
-    const shot = await page.screenshot();
-    const { data, info } = await sharp(shot).removeAlpha().resize(220).raw()
-      .toBuffer({ resolveWithObject: true });
-    let s = 0;
-    for (let k = 0; k < data.length; k += 3) s += .2126 * data[k] + .7152 * data[k + 1] + .0722 * data[k + 2];
-    lum.push(s / (info.width * info.height));
+    y0.push(r.y);
+    is(r.activo === i && r.cuantos === 1, `queda activo sólo el servicio ${i + 1}`, `activo=${r.activo} · ${r.cuantos} abiertos`);
+    is(r.abiertos[i] > 120 && r.abiertos.every((h, k) => k === i || h < 2),
+       `se abre el texto del ${i + 1} y los otros quedan cerrados`, `altos ${r.abiertos}`);
+    is(r.lista.b <= r.vh + 1, `la lista entra entera en la pantalla (servicio ${i + 1})`, `termina en ${Math.round(r.lista.b)} de ${r.vh}`);
+    if (i > 0) is(/inset\(0(%|px)/.test(r.clip[i]), `las capturas del ${i + 1} quedan destapadas`, r.clip[i]);
   }
-  const saltos = lum.slice(1).map((l, i) => Math.abs(l - lum[i]));
-  is(Math.min(...saltos) >= 8, 'el cambio de fondo entre paneles se percibe',
-     `luminancias ${lum.map(l => l.toFixed(1)).join(' → ')} · saltos ${saltos.map(s => s.toFixed(1)).join(', ')}`);
+  is(y0[0] > y0[1] && y0[1] < -800, 'la landing se recorre con el scroll', `y ${y0[0]} → ${y0[1]}`);
+  await ir(.5);
+  const medio = await leer();
+  is(medio.p[0] > .5 && medio.p[0] < .9 && medio.p[1] === 0, 'la línea del servicio activo se va llenando', `--p ${medio.p}`);
+  is(/inset\(100%/.test(medio.clip[1]), 'y las capturas del siguiente todavía están tapadas', medio.clip[1]);
 
-  /* ── Títulos partidos y animados ─────────────────────────────────────── */
-  const t = await page.evaluate(() => {
-    const h = document.querySelector('.panel--a .panel__t');
-    return { chars: h.querySelectorAll('.c').length, aria: h.getAttribute('aria-label'),
-             oculto: h.querySelector('.w').getAttribute('aria-hidden') };
-  });
-  is(t.chars === 11, 'el título se parte en letras', `${t.chars} letras`);
-  is(t.aria === 'Landing Page', 'el <h3> conserva el texto para lectores de pantalla', t.aria);
-  is(t.oculto === 'true', 'las esquirlas van con aria-hidden (si no se deletrea)');
-
+  /* el nombre de un servicio lleva a ese servicio */
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; document.querySelectorAll('.sv__btn')[2].click(); });
+  await sleep(1600);
+  is((await leer()).activo === 2, 'tocar un nombre de la lista lleva a ese servicio');
+  const img = await page.evaluate(() => [...document.querySelectorAll('.sv__vent img')].map(i => i.complete && i.naturalWidth > 0));
+  is(img.length === 10 && img.every(Boolean), 'cargan las 10 capturas de Servicios', `${img.filter(Boolean).length} de ${img.length}`);
+  is(page.__errs.length === 0, 'sin errores de consola', page.__errs.slice(0, 2).join(' | '));
   await page.close();
-
-  /* La entrada se mide en una pestaña LIMPIA, bajando por primera vez.
-     `activar()` no repite si el índice no cambió —a propósito, para no
-     reanimar cada vez que alguien pasa por encima— así que salir y volver no
-     sirve para observarla: hay que verla la primera vez.
-     Y se muestrea sin pausa de cortesía: la entrada dura ~1s y esperar a que
-     asiente mediría siempre el estado final, que es el que no prueba nada. */
-  const fresca = await open(1440, 900);
-  await sleep(2200);
-  await fresca.mouse.move(700, 450);
-
-  const paso = [];
-  for (let k = 0; k < 80; k++) {
-    await fresca.mouse.wheel({ deltaY: 70 });
-    paso.push(await fresca.evaluate(() => {
-      const cs = document.querySelectorAll('.panel--a .panel__t .c');
-      const u = cs[cs.length - 1];
-      return { y: Math.round(gsap.getProperty(u, 'yPercent')), color: getComputedStyle(cs[0]).color };
-    }));
-    await sleep(26);
-  }
-  const yMax = Math.max(...paso.map((x) => x.y));
-  is(yMax > 20, 'las letras entran desde abajo', `desplazamiento máx ${yMax}%`);
-
-  const acento = paso.filter((x) => {
-    const [r, g] = x.color.match(/\d+/g).map(Number);
-    return r > 200 && g < 200;          // tirando a rojo, no a hueso
-  });
-  is(acento.length > 0, 'y pasan por el acento antes de asentarse',
-     acento.length ? `${acento.length} muestras, ej ${acento[0].color}` : paso.slice(-1)[0].color);
-  await fresca.close();
 
   const mob = await open(390, 844);
   await sleep(2000);
   const m = await mob.evaluate(() => {
     const st = document.querySelector('#svcStage');
-    const p = [...document.querySelectorAll('.panel')];
+    const p = [...document.querySelectorAll('.sv')];
     const tops = p.map(e => Math.round(e.getBoundingClientRect().top));
     return {
-      slider: st.classList.contains('is-slider'),
+      pin: st.classList.contains('is-pin'),
       apilados: tops[0] < tops[1] && tops[1] < tops[2],
       pinned: ScrollTrigger.getAll().some(x => x.pin && x.trigger.id === 'svcStage'),
+      abiertos: p.every(a => a.querySelector('.sv__in').getBoundingClientRect().height > 120),
+      ancho: document.documentElement.scrollWidth
     };
   });
-  is(!m.slider, 'en mobile NO se enciende el slider');
-  is(!m.pinned, 'en mobile no queda nada pinneado');
-  is(m.apilados, 'en mobile los tres paneles quedan apilados y legibles');
+  is(!m.pin && !m.pinned, 'en mobile no queda nada pinneado');
+  is(m.apilados && m.abiertos, 'en mobile los tres servicios quedan apilados y abiertos');
+  is(m.ancho <= 390, 'sin scroll horizontal en mobile', m.ancho + 'px');
   await mob.close();
 }
 
@@ -732,9 +692,9 @@ console.log('\n[5c] Ambiente y figura');
   is(oscuro(c1) && oscuro(c2) && c1.bg.join() !== c2.bg.join(), 'cada fila de Trabajos tiene su tinte', `${c1.bg} · ${c2.bg}`);
   is(claro(faq), 'Preguntas va sobre papel claro', `fondo ${faq.bg}`);
   is(oscuro(ct), 'Contacto cierra en oscuro', `fondo ${ct.bg}`);
-  is(idea.puntos > 300 && c1.puntos > 300 && faq.puntos > 150, 'la figura de puntos está dibujada en cada tramo',
-     `${idea.puntos} / ${c1.puntos} / ${faq.puntos}`);
-  is(svc.puntos === 0, 'y no se dibuja mientras los paneles de Servicios la tapan');
+  is(c1.puntos > 300 && faq.puntos > 150, 'la figura de puntos está dibujada en Trabajos y en Preguntas',
+     `${c1.puntos} / ${faq.puntos}`);
+  is(idea.puntos === 0 && svc.puntos === 0, 'y no aparece en «La idea» ni en Servicios, que traen sus propias imágenes', `${idea.puntos} / ${svc.puntos}`);
 
   /* el modo de falla que no se ve mirando una captura: a mitad de un cambio de
      color, que el texto quede del mismo tono que el fondo */
@@ -792,11 +752,13 @@ console.log('\n[5c] Ambiente y figura');
   const q = await rm.evaluate(() => ({
     faq: getComputedStyle(document.querySelector('.faq__t')).color,
     bg: getComputedStyle(document.querySelector('.amb')).backgroundColor,
-    trazo: getComputedStyle(document.querySelector('.geo path')).strokeDashoffset,
+    arco: (() => { const i = document.querySelector('.mani__arco img'); return i.getBoundingClientRect().height > 200; })(),
+    pin: document.querySelector('#svcStage').classList.contains('is-pin'),
+    svc: [...document.querySelectorAll('.sv__in')].every(e => e.getBoundingClientRect().height > 120),
     op: [...document.querySelectorAll('.mani__t, .caso__info > *, .cap')].filter(e => +getComputedStyle(e).opacity < .95).length
   }));
   is(/237, 235, 232/.test(q.faq) && /10, 11, 13/.test(q.bg), 'con reduced-motion queda todo en oscuro y legible', `${q.faq} sobre ${q.bg}`);
-  is(parseFloat(q.trazo) === 0, 'y los dibujos de líneas ya están trazados');
+  is(q.arco && !q.pin && q.svc, 'el arco de «La idea» se ve y los tres servicios quedan apilados y abiertos');
   is(q.op === 0, 'y nada queda escondido');
   await rm.close();
 }
@@ -989,8 +951,8 @@ console.log('\n[9] Recursos y links');
 }
 
 /* ── 10. Animaciones de mobile ─────────────────────────────────────────
-   Abajo de 861px no hay slider ni zoom: en su lugar cada panel entra cuando
-   lo alcanzás y las filas de Trabajos entran al llegar. Lo que se chequea acá
+   Abajo de 861px no hay nada fijo ni zoom: las capturas de Servicios se mueven
+   al pasar y las filas de Trabajos entran al llegar. Lo que se chequea acá
    NO es que se vea lindo —eso se mira— sino el modo de falla que NO se ve al
    mirar: que algo quede escondido en opacity 0 esperando un disparo que nunca
    llegó, o que cruzar los 861px deje restos de la otra versión.
@@ -1000,29 +962,23 @@ console.log('\n[10] Animaciones de mobile');
   const mob = await open(390, 844);
   await sleep(2200);
 
-  /* el título del primer panel arranca escondido y termina visible.
+  /* las capturas de Servicios se mueven mientras cruzan la pantalla.
 
      OJO con el scroll: la hoja trae `scroll-behavior: smooth`, así que un
      scrollTo normal PLANEA hasta el destino y el chequeo se pone a medir
      mientras todavía está viajando. Todo lo de acá abajo va con
      `behavior: 'instant'`: lo que se está probando es la animación de la
      página, no la del scroll. */
-  await mob.evaluate(() => {
-    const p = document.querySelector('.panel--a');
-    window.scrollTo({ top: window.scrollY + p.getBoundingClientRect().top - window.innerHeight * .6, behavior: 'instant' });
-  });
-  const paso = [];
-  for (let i = 0; i < 12; i++) {
-    paso.push(await mob.evaluate(() => {
-      const c = document.querySelectorAll('.panel--a .panel__t .c');
-      const cs = getComputedStyle(c[Math.min(3, c.length - 1)]);
-      return { op: +cs.opacity, color: cs.color };
-    }));
-    await sleep(90);
+  const yLarga = [];
+  for (const f of [.95, .1]) {
+    await mob.evaluate((f) => {
+      const p = document.querySelector('.sv__vent--land');
+      window.scrollTo({ top: window.scrollY + p.getBoundingClientRect().top - window.innerHeight * f, behavior: 'instant' });
+    }, f);
+    await sleep(500);
+    yLarga.push(await mob.evaluate(() => Math.round(gsap.getProperty('.sv__larga', 'y'))));
   }
-  is(paso.some(m => m.op < .9), 'el título del panel entra animado');
-  is(paso.some(m => { const [r, g] = m.color.match(/\d+/g).map(Number); return r > 200 && g < 200; }),
-     'y pasa por el acento antes de asentarse');
+  is(yLarga[1] < yLarga[0] - 100, 'la landing se va recorriendo mientras pasa', `y ${yLarga[0]} → ${yLarga[1]}`);
 
   /* El contador del portfolio se cuenta solo cuando aparece. Se para justo
      antes de su disparador y recién ahí se cruza, de un paso corto. Antes hay
@@ -1059,7 +1015,7 @@ console.log('\n[10] Animaciones de mobile');
   }
   await sleep(1500);
   const invisibles = await mob.evaluate(() => [...document.querySelectorAll(
-    '.panel__t .c, .panel__path, .panel__d, .panel__cols, .caso__info > *, .cap, .work__intro, .svc__intro')]
+    '.sv__t, .sv__in > *, .sv__media, .mani__arco, .caso__info > *, .cap, .work__intro, .svc__intro')]
     .filter(el => +getComputedStyle(el).opacity < .95 || getComputedStyle(el).visibility === 'hidden')
     .map(el => el.className));
   is(invisibles.length === 0, 'nada queda invisible después de recorrer la página',
@@ -1077,7 +1033,7 @@ console.log('\n[10] Animaciones de mobile');
   await cruce.setViewport({ width: 1440, height: 900 });
   await sleep(1700);
   const aEscritorio = await cruce.evaluate(() => ({
-    slider: document.querySelector('#svcStage').classList.contains('is-slider'),
+    slider: document.querySelector('#svcStage').classList.contains('is-pin'),
     cols: getComputedStyle(document.querySelector('.caso')).gridTemplateColumns.split(' ').length
   }));
   is(aEscritorio.slider && aEscritorio.cols === 2, 'al pasar a 1440 se enciende el slider y las filas pasan a dos columnas');
@@ -1085,10 +1041,10 @@ console.log('\n[10] Animaciones de mobile');
   await cruce.setViewport({ width: 390, height: 844 });
   await sleep(1700);
   const deVuelta = await cruce.evaluate(() => ({
-    slider: document.querySelector('#svcStage').classList.contains('is-slider'),
+    slider: document.querySelector('#svcStage').classList.contains('is-pin'),
     cols: getComputedStyle(document.querySelector('.caso')).gridTemplateColumns.split(' ').length,
     n: document.querySelector('#finN').textContent,
-    escondidos: [...document.querySelectorAll('.panel__t .c, .caso__info > *, .cap')]
+    escondidos: [...document.querySelectorAll('.sv__t, .sv__in > *, .caso__info > *, .cap')]
       .filter(el => +getComputedStyle(el).opacity < .95).length
   }));
   is(!deVuelta.slider && deVuelta.cols === 1,

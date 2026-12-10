@@ -141,20 +141,23 @@ function heroIntro() {
   tl.to(reloj, { t: HERO_SEG, duration: HERO_SEG, ease: 'none', onUpdate: () => heroReloj(reloj.t) }, 0)
     .to('#heroFill', { scaleX: 1, duration: HERO_SEG, ease: 'none' }, 0);
 
+  /* Todo encadenado: cada paso arranca antes de que termine el anterior, así
+     en los siete segundos siempre hay algo armándose. Nada espera quieto. */
   if (movil) {
-    /* en el teléfono no se espera: el fondo ya está y las figuras entran enseguida */
-    tl.to('.hero__layer--medio',    { opacity: 1, duration: 1 }, .3)
-      .to('.hero__layer--escritor', { opacity: 1, duration: 1 }, .8);
+    /* en el teléfono el fondo ya está y las figuras entran enseguida */
+    tl.fromTo('.hero__layer--medio',    { y: 18 }, { opacity: 1, y: 0, duration: .9 }, 0)
+      .fromTo('.hero__layer--escritor', { y: 26 }, { opacity: 1, y: 0, duration: .9 }, .45);
   } else {
-    /* 0,6 → 3 s: las columnas se dibujan de izquierda a derecha */
-    tl.to('.hero__layer--fondo', { clipPath: 'inset(0 0% 0 0)', duration: 2.4, ease: 'power2.inOut' }, .6)
-    /* 3 → 5 s: el bloque con el hombre y después el que escribe, en gris */
-      .fromTo('.hero__layer--medio',    { y: 24 }, { opacity: 1, y: 0, duration: 1.3 }, 2.9)
-      .fromTo('.hero__layer--escritor', { y: 34 }, { opacity: 1, y: 0, duration: 1.3 }, 3.6);
+    /* Las columnas del fondo son muy tenues: si entraran solas, el primer
+       segundo parecería vacío. Por eso el bloque con el hombre arranca con
+       ellas, desde el primer cuadro, y el que escribe viene pisándole. */
+    tl.to('.hero__layer--fondo', { clipPath: 'inset(0 0% 0 0)', duration: 1.3, ease: 'power2.out' }, 0)
+      .fromTo('.hero__layer--medio',    { y: 24 }, { opacity: 1, y: 0, duration: 1 }, .1)
+      .fromTo('.hero__layer--escritor', { y: 34 }, { opacity: 1, y: 0, duration: 1 }, .75);
   }
 
   /* el cursor entra solo, hace clic y se arma la caja con las medidas */
-  const t5 = movil ? 2.6 : 4.9;
+  const t5 = movil ? 1.2 : 1.7;
   const clic = () => {
     const c = $('#heroCursor');
     c.classList.remove('is-clic'); void c.offsetWidth; c.classList.add('is-clic');
@@ -168,9 +171,11 @@ function heroIntro() {
     .call(heroMedir, null, t5 + 1.3)
     .to('#heroTag', { opacity: 1, duration: .25 }, t5 + 1.35);
 
-  /* 6,2 → 7 s: la túnica se pinta de rojo de arriba abajo y el reloj frena */
+  /* apenas queda armada la caja, la túnica se va pintando de rojo de arriba
+     abajo y termina justo con el reloj */
+  const t6 = t5 + 1.55;
   tl.to('.hero__layer--escritor .is-rojo',
-    { clipPath: 'inset(0 0 0% 0)', duration: .8, ease: 'power2.inOut' }, HERO_SEG - .8);
+    { clipPath: 'inset(0 0 0% 0)', duration: HERO_SEG - t6, ease: 'power1.inOut' }, t6);
 
   /* pestaña en segundo plano: el navegador frena los cuadros y al volver se
      vería la entrada por la mitad. Se la da por vista. */
@@ -308,235 +313,139 @@ function services() {
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   SERVICIOS — slider a pantalla completa
+   SERVICIOS — la lista a la izquierda, las capturas a la derecha
 
-   Cada panel ocupa 100svh. Al avanzar, el panel actual sube y sale mientras
-   el siguiente sube desde abajo. Los dos usan el truco de la cortina: la
-   ventana (.panel__outer) y el contenido (.panel__inner) se mueven en sentido
-   contrario, así el texto parece quedarse quieto mientras lo descubren en vez
-   de viajar con el panel.
+   Cada servicio trae capturas de un sitio real de ese tipo, y cada juego de
+   capturas se mueve a su manera con el scroll (mover): la landing se recorre
+   entera, las páginas del institucional se cruzan en dos columnas y las del
+   desarrollo a medida se acomodan una contra la otra.
 
-   Es ScrollTrigger pinneado, no el plugin Observer del demo original. Observer
-   se queda con la rueda del mouse, y en un one-page eso significa que el
-   visitante no puede pasar de largo la sección ni usar la barra ni el teclado.
-   Con pin + snap el gesto es el mismo y el scroll sigue siendo suyo.
+   En compu el escenario queda fijo: a la izquierda se abre el servicio activo
+   y a la derecha una cortina destapa las capturas del siguiente. No hay snap:
+   el scroll es del visitante y nada se mueve solo. Es ScrollTrigger pinneado,
+   no Observer, que se queda con la rueda y no deja pasar de largo la sección.
+
+   En el teléfono no hay nada fijo: los tres bloques van apilados y cada juego
+   de capturas se mueve mientras cruza la pantalla.
    ══════════════════════════════════════════════════════════════════════════ */
-/* Parte un texto en letras envueltas por palabra. Se hace a mano en vez de
-   sumar SplitText: son tres títulos cortos y así no entra un plugin más al
-   CDN. El <h3> queda con aria-label y las esquirlas con aria-hidden, si no un
-   lector de pantalla deletrea "L-a-n-d-i-n-g". */
-function partirEnLetras(el) {
-  const texto = el.textContent.trim();
-  el.setAttribute('aria-label', texto);
-  el.textContent = '';
-
-  texto.split(' ').forEach((palabra, i, todas) => {
-    const w = document.createElement('span');
-    w.className = 'w';
-    w.setAttribute('aria-hidden', 'true');
-    for (const ch of palabra) {
-      const c = document.createElement('span');
-      c.className = 'c';
-      c.textContent = ch;
-      w.appendChild(c);
-    }
-    el.appendChild(w);
-    if (i < todas.length - 1) el.appendChild(document.createTextNode(' '));
-  });
-
-  return [...el.querySelectorAll('.c')];
-}
-
 function servicesSlider() {
-  const stage  = $('#svcStage');
-  const paneles = $$('.panel', stage || document);
-  if (!stage || paneles.length < 2) return;
+  const stage = $('#svcStage');
+  const items = $$('.sv', stage || document);
+  if (!stage || items.length < 2) return;
 
-  const n     = paneles.length;
-  const nav   = $$('#svcNav button');
-  const outer = paneles.map((p) => $('.panel__outer', p));
-  const inner = paneles.map((p) => $('.panel__inner', p));
+  const n      = items.length;
+  const medias = items.map((a) => $('.sv__media', a));
+  const btns   = items.map((a) => $('.sv__btn', a));
 
-  const marcar = (i) => nav.forEach((b, k) =>
-    b.setAttribute('aria-current', k === i ? 'true' : 'false'));
+  /* El movimiento propio de cada juego de capturas, puesto sobre una
+     timeline que alguien atará al scroll. k achica el recorrido. */
+  const mover = (tl, i, pos, dur, k) => {
+    const m = medias[i];
+    const larga = $('.sv__larga', m);
+    if (larga) {
+      tl.fromTo(larga, { y: 0 },
+        { y: () => -Math.max(0, larga.offsetHeight - larga.parentNode.clientHeight) * k, duration: dur }, pos);
+    }
+    const cols = $$('.sv__col', m);
+    if (cols.length === 2) {
+      tl.fromTo(cols[0], { yPercent: 5 * k },  { yPercent: -10 * k, duration: dur }, pos)
+        .fromTo(cols[1], { yPercent: -10 * k }, { yPercent: 5 * k,  duration: dur }, pos);
+    }
+    const ma = $('.sv__ma', m);
+    if (ma) {
+      tl.fromTo(ma,              { yPercent: 7 * k },  { yPercent: -7 * k,  duration: dur }, pos)
+        .fromTo($('.sv__mb', m), { yPercent: 42 * k }, { yPercent: -16 * k, duration: dur }, pos)
+        .fromTo($('.sv__mm', m), { yPercent: 26 * k }, { yPercent: -34 * k, duration: dur }, pos);
+    }
+  };
 
-  /* El corte en letras se hace UNA vez y acá afuera: si viviera adentro de
-     matchMedia, cada cruce de los 861px volvería a partir un texto ya partido. */
-  const letras = paneles.map((p) => partirEnLetras($('.panel__t', p)));
-  const restos = paneles.map((p) => [$('.panel__d', p), $('.panel__cols', p)].filter(Boolean));
-
-  /* matchMedia crea y destruye todo al cruzar los 861px, y revierte los
-     estilos inline que dejó GSAP: abajo de eso los paneles se apilan. */
+  /* matchMedia crea y destruye todo al cruzar los 861px y revierte los
+     estilos inline que dejó GSAP */
   const mm = gsap.matchMedia();
 
   mm.add('(min-width: 861px)', () => {
-    /* recién acá el CSS pasa de apilado a pantalla completa */
-    stage.classList.add('is-slider');
+    /* recién acá el CSS pasa de apilado a escenario fijo */
+    stage.classList.add('is-pin');
 
-    /* ── Entrada del contenido de cada panel ────────────────────────────
-       Las letras suben en cascada y pasan del acento al hueso. El color va
-       como destello y no como estado: un titular grande en rojo fijo se
-       comería solo todo el presupuesto de acento de la página.
+    /* Cada servicio dura una unidad de la timeline; el último, un poco menos.
+       La cortina que destapa al siguiente ocupa el final de cada unidad. */
+    const CORT  = .3;
+    const FINAL = .8;
+    const total = n - 1 + FINAL;
+    const tl = gsap.timeline({ defaults: { ease: 'none' } });
 
-       Se construyen ACÁ ADENTRO y no afuera: un fromTo aplica su estado
-       inicial apenas se crea, así que fuera de matchMedia dejaría los títulos
-       invisibles en mobile, donde nadie los va a animar nunca.
-
-       Una timeline por panel, en pausa. Con restart() no se acumulan tweens
-       si el visitante sube y baja sobre la misma costura. */
-    const entradas = paneles.map((p, i) =>
-      gsap.timeline({ paused: true })
-        .fromTo(letras[i],
-          { yPercent: 116, opacity: 0 },
-          { yPercent: 0, opacity: 1, duration: .72, ease: 'expo.out', stagger: .022 })
-        .fromTo(letras[i],
-          { color: token('--signal') },
-          { color: token('--bone'), duration: .5, ease: 'power2.out', stagger: .022 }, .1)
-        .fromTo(restos[i],
-          { y: 20, opacity: 0 },
-          { y: 0, opacity: 1, duration: .6, ease: 'expo.out', stagger: .09 }, .18)
-    );
+    items.forEach((_, i) => {
+      const dur = i < n - 1 ? 1 : FINAL;
+      /* las capturas ya se van moviendo mientras la cortina las destapa */
+      if (i === 0) mover(tl, i, 0, dur, 1);
+      else         mover(tl, i, i - CORT, dur + CORT, 1);
+      gsap.set(medias[i], { zIndex: i + 1 });
+      if (i > 0) {
+        tl.fromTo(medias[i],
+          { clipPath: 'inset(100% 0% 0% 0%)' },
+          { clipPath: 'inset(0% 0% 0% 0%)', duration: CORT }, i - CORT);
+      }
+    });
 
     let activo = -1;
-    const activar = (i) => {
-      if (i === activo) return;
-      activo = i;
-      marcar(i);
-      paneles.forEach((p, k) => p.classList.toggle('is-on', k === i));
-      entradas[i].restart();
+    const poner = (prog) => {
+      const t = prog * total;
+      const i = Math.max(0, Math.min(n - 1, Math.floor(t + CORT / 2)));
+      if (i !== activo) {
+        activo = i;
+        items.forEach((a, k) => {
+          a.classList.toggle('is-on', k === i);
+          btns[k].setAttribute('aria-expanded', k === i ? 'true' : 'false');
+        });
+      }
+      /* la línea de cada servicio se llena mientras dura su tramo */
+      items.forEach((a, k) => {
+        const fin = k < n - 1 ? k + 1 - CORT : total;
+        a.style.setProperty('--p', entre01((t - k) / (fin - k)).toFixed(3));
+      });
     };
-
-    /* el que está arriba tapa al de abajo */
-    paneles.forEach((p, i) => gsap.set(p, { zIndex: i + 1 }));
-    gsap.set(outer.slice(1), { yPercent: 100 });
-    gsap.set(inner.slice(1), { yPercent: -100 });
-
-    const tl = gsap.timeline({ defaults: { ease: 'none' } });
-    for (let i = 0; i < n - 1; i++) {
-      tl.to(outer[i],     { yPercent: -100 }, i)   // el actual sube y se va
-        .to(inner[i],     { yPercent: 100  }, i)
-        .to(outer[i + 1], { yPercent: 0 },    i)   // el siguiente sube y entra
-        .to(inner[i + 1], { yPercent: 0 },    i);
-    }
 
     const st = ScrollTrigger.create({
       trigger: stage,
       start: 'top top',
-      end: () => '+=' + window.innerHeight * (n - 1),
+      end: () => '+=' + Math.round(innerHeight * total * .8),
       pin: true,
       anticipatePin: 1,
-      scrub: .55,
-      /* `inertia:false` y `directional:false` a propósito: por defecto el snap
-         proyecta hacia dónde ibas usando la velocidad, y ante un salto grande
-         —el índice de abajo, AvPág, un ancla— esa proyección se pasa de largo
-         y termina en el último panel. Así siempre cae en el más cercano. */
-      snap: {
-        snapTo: 1 / (n - 1),
-        duration: { min: .2, max: .5 },
-        delay: .06,
-        ease: 'power2.inOut',
-        inertia: false,
-        directional: false
-      },
+      scrub: .4,
       animation: tl,
       invalidateOnRefresh: true,
-      onUpdate: (self) => activar(Math.round(self.progress * (n - 1))),
-      /* onEnter además de onUpdate: al entrar a la sección el progreso es 0 y
-         no cambia, así que sin esto el primer título se quedaría escondido en
-         su estado inicial esperando un movimiento que no llega. */
-      onEnter: () => activar(0),
-      onEnterBack: () => activar(n - 1)
+      onUpdate: (self) => poner(self.progress),
+      onRefresh: (self) => poner(self.progress)
     });
+    poner(st.progress);
 
-    /* Las rutas de abajo funcionan como índice: llevan al panel que nombran.
-       El scroll va nativo y no con ScrollToPlugin: es un plugin más para
-       bajar del CDN por un salto que el navegador ya sabe hacer. */
+    /* Los nombres funcionan como índice: llevan al servicio que nombran. El
+       scroll va nativo y no con ScrollToPlugin: es un plugin más por un salto
+       que el navegador ya sabe hacer. */
     const irA = (i) => window.scrollTo({
-      top: st.start + (st.end - st.start) * (i / (n - 1)),
+      top: st.start + (st.end - st.start) * (i / total) + 2,
       behavior: 'smooth'
     });
-    nav.forEach((b, i) => b.addEventListener('click', () => irA(i)));
-
-    /* Al cruzar a mobile se apaga todo y el contenido vuelve a su estado
-       normal. El clearProps es imprescindible: sin él los paneles quedarían
-       apilados pero con las letras en opacity 0, o sea invisibles. */
-    /* los dibujos de líneas se corren apenas con el mouse */
-    const alMover = (ev) => {
-      stage.style.setProperty('--mx', (ev.clientX / innerWidth - .5).toFixed(3));
-      stage.style.setProperty('--my', (ev.clientY / innerHeight - .5).toFixed(3));
-    };
-    if (FINE) stage.addEventListener('mousemove', alMover, { passive: true });
+    const clics = btns.map((b, i) => () => irA(i));
+    btns.forEach((b, i) => b.addEventListener('click', clics[i]));
 
     return () => {
-      stage.classList.remove('is-slider');
-      stage.removeEventListener('mousemove', alMover);
-      paneles.forEach((p) => p.classList.remove('is-on'));
-      entradas.forEach((e) => e.kill());
-      gsap.set([...letras.flat(), ...restos.flat()], { clearProps: 'all' });
-      marcar(0);
+      stage.classList.remove('is-pin');
+      btns.forEach((b, i) => { b.removeEventListener('click', clics[i]); b.removeAttribute('aria-expanded'); });
+      items.forEach((a) => { a.classList.remove('is-on'); a.style.removeProperty('--p'); });
+      gsap.set(medias, { clearProps: 'clipPath,zIndex' });
     };
   });
 
-  /* ── Mobile: la misma coreografía, sin cortina ───────────────────────────
-     Abajo de 861px los paneles se leen apilados y hasta acá se quedaban
-     quietos: el slider era TODO el movimiento de la sección y en el teléfono
-     no existe. Esto no es el slider achicado —tres paneles de 100svh no
-     entran en 390px— sino la entrada de cada panel cuando lo alcanzás.
-
-     `once`: el recorrido vertical es largo y volver a animar al subir
-     convierte la lectura en un parpadeo. */
+  /* Teléfono: cada juego de capturas se mueve mientras cruza la pantalla */
   mm.add('(max-width: 860px)', () => {
-    /* con reduced-motion no hay nada que encender: apilado y quieto ya es
-       exactamente lo que pidió el visitante */
-    if (REDUCED) return;
-
-    const vivas = [];
-
-    const disparos = paneles.map((p, i) => {
-      const extras = [$('.panel__path', p), ...restos[i]].filter(Boolean);
-
-      return ScrollTrigger.create({
-        trigger: p,
-        start: 'top 76%',
-        once: true,
-        /* La timeline se arma ACÁ ADENTRO y no antes. Un fromTo aplica su
-           estado inicial apenas se crea: armadas de entrada, las tres
-           quedarían en opacity 0 esperando un disparo que, si algo falla, no
-           llega nunca. Construida en el onEnter, lo peor que puede pasar es
-           que no se anime — el texto ya está en pantalla. */
-        onEnter: () => {
-          p.classList.add('is-on');
-          const tl = gsap.timeline({
-            /* el clearProps devuelve el color al del CSS y saca los transform
-               inline, que si no le ganan a cualquier cosa que venga después */
-            onComplete: () => gsap.set([...letras[i], ...extras],
-              { clearProps: 'transform,opacity,color' })
-          });
-
-          tl.fromTo(letras[i],
-              { yPercent: 116, opacity: 0 },
-              { yPercent: 0, opacity: 1, duration: .62, ease: 'expo.out', stagger: .018 })
-            /* mismo destello del acento al hueso que en escritorio: el rojo
-               pasa por el título, no se queda a vivir ahí */
-            .fromTo(letras[i],
-              { color: token('--signal') },
-              { color: token('--bone'), duration: .45, ease: 'power2.out', stagger: .018 }, .08)
-            .fromTo(extras,
-              { y: 18, opacity: 0 },
-              { y: 0, opacity: 1, duration: .55, ease: 'expo.out', stagger: .07 }, .14);
-
-          vivas.push(tl);
-        }
+    medias.forEach((m, i) => {
+      const tl = gsap.timeline({
+        defaults: { ease: 'none' },
+        scrollTrigger: { trigger: m, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true }
       });
+      mover(tl, i, 0, 1, .5);
     });
-
-    return () => {
-      paneles.forEach((p) => p.classList.remove('is-on'));
-      disparos.forEach((t) => t.kill());
-      vivas.forEach((t) => t.kill());
-      gsap.set([...letras.flat(), ...restos.flat(), ...$$('.panel__path', stage)],
-        { clearProps: 'all' });
-    };
   });
 }
 
@@ -642,7 +551,6 @@ function viaje() {
   const ctx = cv.getContext('2d');
   const est = $$('[data-fig]').filter((el) => F[el.dataset.fig]);
   if (!est.length) return;
-  const tapa = $('#svcStage');
   const ROJO = [255, 45, 70];
 
   /* azar con semilla: la figura se arma igual en cada visita */
@@ -708,12 +616,6 @@ function viaje() {
     sucio = false;
     ctx.clearRect(0, 0, W, H);
     const vh = innerHeight;
-    /* los paneles de Servicios son opacos y tapan toda la pantalla */
-    if (tapa && tapa.classList.contains('is-slider')) {
-      const t = tapa.getBoundingClientRect();
-      if (t.top <= 1 && t.bottom >= vh - 1) return;
-    }
-
     /* cuál figura está, hacia cuál va y cuánto falta */
     let b = -1, t = 0;
     const rects = est.map((el) => el.getBoundingClientRect());
@@ -839,6 +741,24 @@ function textos() {
       scrollTrigger: { trigger: el, start: 'top 92%' }
     });
   });
+
+  /* el arco de «La idea» se destapa de abajo arriba y la imagen se corre
+     apenas adentro mientras pasa la sección */
+  const arco = $('.mani__arco');
+  if (arco) {
+    const img = $('img', arco);
+    gsap.set(img, { scale: 1.14 });
+    gsap.fromTo(img, { yPercent: -5 }, {
+      yPercent: 5, ease: 'none',
+      scrollTrigger: { trigger: '.mani', start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+    ScrollTrigger.create({
+      trigger: arco, start: 'top 88%', once: true,
+      onEnter: () => gsap.fromTo(arco,
+        { clipPath: 'inset(100% 0% 0% 0% round 999px 999px 0px 0px)' },
+        { clipPath: 'inset(0% 0% 0% 0% round 999px 999px 0px 0px)', duration: 1.3, ease: 'expo.out', clearProps: 'clipPath' })
+    });
+  }
 
   /* las tres frases cortas de «La idea» entran una por una */
   const tres = $$('.mani__tres li');

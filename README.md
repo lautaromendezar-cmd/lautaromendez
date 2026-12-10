@@ -174,46 +174,39 @@ funciona igual abriendo el `index.html` desde el disco.
   contenido. Lo único que se le anima es el transform de cada línea.
 - **La franja que se scramblea va en monoespaciada.** Con fuente proporcional
   el texto salta de ancho mientras se arma y parece roto.
-- **Los servicios son un slider a pantalla completa,** un panel por servicio.
-  Tres cosas que parecen detalles y no lo son:
-  1. **Apilado es el estado de reposo.** El CSS deja los paneles uno abajo del
-     otro y `servicesSlider()` le pone `is-slider` al escenario recién cuando
-     pudo montar el pin. Al revés —pantalla completa por defecto— los paneles
-     quedarían encimados e ilegibles sin JS, con reduced-motion y en mobile.
-  2. **Es ScrollTrigger pinneado, no el plugin Observer** del demo original.
-     Observer se queda con la rueda del mouse; en un one-page eso te deja
-     trabado en la sección hasta ver los tres paneles, sin barra ni teclado.
-  3. **El snap va con `inertia:false` y `directional:false`.** Por defecto
-     proyecta con la velocidad, y ante un salto grande —el índice de abajo,
-     AvPág, un ancla— se pasa de largo hasta el último panel.
-  4. **Los títulos se parten en letras a mano,** sin SplitText: son tres
-     títulos cortos y no justifica un plugin más en el CDN. El `<h3>` queda
-     con `aria-label` y las esquirlas con `aria-hidden`, si no un lector de
-     pantalla deletrea "L-a-n-d-i-n-g". Las letras entran en cascada y pasan
-     del acento al hueso: el rojo va como destello, no como estado — un
-     titular grande en rojo fijo se comería solo todo el presupuesto de
-     acento de la página.
-  5. **Las timelines de entrada se construyen adentro de `matchMedia`.** Un
-     `fromTo` aplica su estado inicial apenas se crea, así que fuera de ahí
-     dejaría los títulos invisibles del otro lado del breakpoint.
-  6. **En mobile el panel entra igual, pero sin cortina.** El slider era TODO
-     el movimiento de la sección y abajo de 861px no existe: los paneles se
-     quedaban quietos. No se achica el slider —tres paneles de 100svh no
-     entran en 390px— sino que cada panel apilado hace su entrada cuando lo
-     alcanzás, con la misma cascada de letras y el mismo destello del acento.
-     La timeline se arma adentro del `onEnter`, no antes: así lo peor que
-     puede pasar es que no se anime, en vez de dejar el texto escondido
-     esperando un disparo que si algo falla no llega nunca.
-  7. **El panel B es el único con la base levantada** (#131A24 contra ~#09090C
-     de los otros dos). Ese salto de luminancia —medido: 15 → 34 → 16 sobre
-     255— es lo que hace que el cambio de panel se lea de golpe. Con tres
-     negros distintos no se notaba nada.
+- **Los servicios son una lista a la izquierda y capturas reales a la
+  derecha.** Cada servicio muestra un sitio de ese tipo: la landing entera de
+  Adequate, seis páginas de PhysioMove y el catálogo de Al Detalle Motos. El
+  crédito de abajo (`.sv__cred`) nombra lo que se ve; si se cambia una captura
+  se cambia el crédito.
+  1. **Apilado es el estado de reposo.** El CSS deja los tres bloques uno
+     abajo del otro, abiertos, y `servicesSlider()` le pone `is-pin` al
+     escenario recién cuando pudo montar el pin. Así se lee sin JS, con
+     reduced-motion y en mobile.
+  2. **Es ScrollTrigger pinneado, no el plugin Observer.** Observer se queda
+     con la rueda del mouse; en un one-page eso te deja trabado en la sección.
+  3. **Sin snap.** El scroll es del visitante: la landing se recorre, las
+     columnas se cruzan y la cortina destapa al siguiente al ritmo de la
+     rueda. Nada se mueve solo.
+  4. **El texto se abre con `grid-template-rows: 0fr → 1fr`,** por CSS, con
+     la clase `is-on`. No hay alturas medidas por JS.
+  5. **El movimiento de cada juego de capturas está en `mover()`** y lo usan
+     las dos versiones: en compu sobre la timeline del pin, en mobile sobre
+     un ScrollTrigger por bloque, con la mitad del recorrido.
+  6. **`landing.webp` mide 960×4492.** Es la página entera pegada de a
+     pantallas (sin el encabezado fijo repetido). Lleva `loading="lazy"`.
 
-  Sin numeración 01/02/03: son opciones paralelas, no una secuencia. Las rutas
-  (`/landing`) sí codifican algo real y hacen de índice.
-  ⚠ Esto también **contradice al brief a propósito**, que pedía filas tipo
-  spec sheet y prohibía tarjetas. El contenido mantiene el ADN de spec sheet
-  —ruta, título, qué incluye, plazo— pero adentro de un panel de 100svh.
+  Sin numeración 01/02/03: son opciones paralelas, no una secuencia.
+  ⚠ Esto **contradice al brief a propósito**, que pedía filas tipo spec sheet.
+  El contenido mantiene el ADN de spec sheet —título, qué incluye, plazo—.
+- **«La idea» lleva el centro del fresco tal cual es,** en gris y dentro de
+  un arco (`assets/idea/atenas-centro.webp`). Antes iba una figura de puntos
+  y no se entendía qué era: la trama de puntos queda para Trabajos, Preguntas
+  y Contacto, donde va de fondo.
+- **En la entrada del hero nada espera quieto.** Las columnas del fondo son
+  muy tenues: si entran solas, el primer segundo parece vacío. Por eso el
+  bloque con el hombre arranca con ellas y cada paso pisa al anterior; la
+  túnica se pinta hasta que el reloj llega a siete.
 - **Sin precios.** Filtran mal y la gente pregunta igual.
 - **En mobile no hay menú hamburguesa.** El header deja sólo el logo y el CTA
   de WhatsApp: la página es corta y el pie tiene la navegación completa.

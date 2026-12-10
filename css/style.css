@@ -555,186 +555,64 @@ main > :where(section:not(.hero)) { position: relative; z-index: 3; }
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   SERVICIOS — slider a pantalla completa
+   SERVICIOS — tres servicios con capturas reales
 
-   El estado de REPOSO es apilado: los tres paneles uno abajo del otro, se
-   leen scrolleando normal. Eso es lo que se ve sin JS, si el CDN de GSAP no
-   llega, con prefers-reduced-motion y en el teléfono.
+   El estado de REPOSO es apilado: cada servicio es un bloque con su texto y
+   sus capturas. Eso es lo que se ve sin JS, si el CDN de GSAP no llega, con
+   prefers-reduced-motion y en el teléfono.
 
-   La versión a pantalla completa se enciende sola: servicesSlider() le pone
-   la clase `is-slider` al escenario recién cuando pudo montar el pin. Al
-   revés —full-screen por defecto y apilado como excepción— los paneles
-   quedarían uno encima del otro e ilegibles en todos esos casos, y haría
-   falta desarmarlo desde tres media queries distintas.
+   En compu servicesSlider() le pone `is-pin` al escenario recién cuando pudo
+   montar el pin: ahí la lista queda a la izquierda, se abre sólo el servicio
+   activo y las capturas ocupan la mitad derecha, una encima de la otra.
    ══════════════════════════════════════════════════════════════════════════ */
 .svc { position: relative; }
 /* el intro NO lleva la clase .shead: esa trae margin-bottom propio y se
    sumaría al padding de acá, que es justo la pelea que hay que evitar */
 .svc__intro { padding-block: var(--pad-y) clamp(38px, 5vw, 60px); color: var(--ink); }
-.svc__intro .eyebrow { color: var(--ink-2); }
-.svc__intro .eyebrow { margin-bottom: 22px; }
+.svc__intro .eyebrow { color: var(--ink-2); margin-bottom: 22px; }
 .svc__stage { position: relative; }
 
-/* ── Reposo: apilados ──────────────────────────────────────────────────── */
-.panel__inner { position: relative; background: var(--void); border-top: 1px solid var(--steel); }
-.panel__body { padding-block: clamp(52px, 8vw, 88px); }
-.panel__mark, .svc__nav { display: none; }
-
-/* ── Encendido: pantalla completa ──────────────────────────────────────── */
-.svc__stage.is-slider { height: 100svh; overflow: hidden; }
-.svc__stage.is-slider .panels { position: absolute; inset: 0; }
-.svc__stage.is-slider .panel { position: absolute; inset: 0; }
-/* El truco de la cortina: .panel__outer es la ventana que se desplaza y
-   .panel__inner mueve el contenido en sentido contrario adentro. Los dos
-   recortan, si no el contenido se ve fuera de la ventana. */
-.svc__stage.is-slider .panel__outer,
-.svc__stage.is-slider .panel__inner {
-  position: relative;
+/* ── Reposo: un bloque por servicio ────────────────────────────────────── */
+.sv {
   width: 100%;
-  height: 100%;
-  overflow: hidden;
-  will-change: transform;
-}
-.svc__stage.is-slider .panel__inner { border-top: 0; }
-
-/* El filo de la cortina. Sin esto, a mitad de transición se ve el titular de
-   un panel con la lista del otro justo abajo y parece contenido roto, no dos
-   placas pasando: los dos paneles comparten layout, así que la costura hay
-   que dibujarla.
-
-   Va en __outer y NO en __inner: __inner es justamente lo que se queda quieto
-   —ése es el truco de la cortina—, así que una línea ahí no marca nada. La
-   que se mueve es la ventana. En reposo queda arriba de todo, tapada por el
-   header. */
-.svc__stage.is-slider .panel__outer::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  z-index: 5;
-  background: linear-gradient(90deg,
-    var(--signal) 0%, rgb(255 45 70 / .35) 26%, var(--steel) 55%, transparent 100%);
-}
-.svc__stage.is-slider .panel__body {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding-block: calc(var(--hd-h) + 40px) 132px;
-}
-.svc__stage.is-slider .panel__mark { display: block; }
-.svc__stage.is-slider .svc__nav { display: flex; }
-
-/* Cada panel trae su propio resplandor, en otra posición y otro tinte: eso es
-   lo que hace que el fondo "cambie" al pasar de uno a otro. Son difusos y de
-   alfa baja, no bloques de color: el acento sigue siendo un detalle. */
-/* A · noche cerrada. Base la más oscura de las tres y el rojo entrando bajo,
-   desde la izquierda. */
-.panel--a .panel__inner {
-  background:
-    radial-gradient(92% 100% at 2% 100%, rgb(255 45 70 / .30), transparent 58%),
-    radial-gradient(58% 72% at 96% 2%, rgb(125 132 145 / .10), transparent 56%),
-    #08090C;
-}
-/* B · el escalón frío. Es el único con la base levantada: ese salto de
-   luminancia es lo que hace que el cambio de panel se lea de golpe. */
-.panel--b .panel__inner {
-  background:
-    radial-gradient(96% 100% at 100% 62%, rgb(139 158 184 / .30), transparent 60%),
-    radial-gradient(64% 72% at 0% 0%, rgb(10 11 13 / .55), transparent 58%),
-    #131A24;
-}
-/* C · vuelve a lo oscuro pero cálido, con el ámbar subiendo desde abajo. */
-.panel--c .panel__inner {
-  background:
-    radial-gradient(120% 88% at 50% 116%, rgb(255 122 61 / .34), transparent 56%),
-    radial-gradient(60% 70% at 6% 0%, rgb(255 45 70 / .13), transparent 54%),
-    #0A080A;
-}
-
-/* la ruta repetida enorme y casi apagada: marca de agua tipográfica, no adorno */
-.panel__mark {
-  position: absolute;
-  right: -.08em;
-  bottom: 9%;
-  font-family: var(--mono);
-  /* Tiene que entrar en el ancho: /institucional son 14 caracteres, y a 240px
-     de cuerpo se derramaba por la izquierda y se leía como un error de
-     maquetación en vez de una marca de agua. */
-  font-size: clamp(52px, 8.4vw, 118px);
-  font-weight: 200;
-  letter-spacing: -.04em;
-  line-height: 1;
-  color: var(--bone);
-  opacity: .035;
-  pointer-events: none;
-  user-select: none;
-  white-space: nowrap;
-}
-
-.panel__path {
-  font-family: var(--mono);
-  font-size: 13px;
-  letter-spacing: .04em;
-  color: var(--signal);
-  margin-bottom: 20px;
-}
-/* Las palabras recortan para que las letras entren desde abajo sin asomar
-   antes de tiempo. El padding/margin compensados devuelven el espacio que el
-   overflow le comería a las colas de la g y la p. */
-.panel__t .w {
-  display: inline-block;
-  overflow: hidden;
-  padding-bottom: .14em;
-  margin-bottom: -.14em;
-}
-.panel__t .c { display: inline-block; will-change: transform; }
-
-.panel__t {
-  font-size: clamp(32px, 5.6vw, 84px);
-  font-variation-settings: var(--fv-display);
-  line-height: 1.02;
-  letter-spacing: -.018em;
-}
-.panel__d {
-  margin-top: 22px;
-  max-width: 44ch;
-  color: var(--fog);
-  font-size: clamp(16px, 1.5vw, 18.5px);
-}
-
-.panel__cols {
-  margin-top: clamp(32px, 4.4vw, 58px);
-  padding-top: clamp(24px, 3vw, 36px);
-  border-top: 1px solid var(--steel);
+  max-width: calc(var(--max) + var(--gut) * 2);
+  margin-inline: auto;
+  padding: clamp(34px, 5vw, 60px) var(--gut);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 250px;
-  gap: clamp(28px, 4vw, 60px);
-  align-items: start;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(28px, 6vw, 90px);
+  align-items: center;
 }
-.panel__list { display: grid; gap: 10px; }
-.panel__list li {
-  position: relative;
-  padding-left: 22px;
-  font-size: 15.5px;
-  color: var(--fog);
+.sv__t {
+  font-size: clamp(32px, 4.2vw, 62px);
+  font-variation-settings: var(--fv-display);
+  line-height: 1;
+  letter-spacing: -.025em;
+  color: var(--bone);
 }
-.panel__list li::before {
-  content: '';
-  position: absolute;
-  left: 0; top: .7em;
-  width: 9px; height: 1px;
-  background: var(--fog);
-  opacity: .6;
+.sv__btn {
+  display: block;
+  width: 100%;
+  font: inherit;
+  font-variation-settings: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: default;
 }
-
-.panel__end { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
-.panel__time { font-family: var(--mono); font-size: 14px; color: var(--bone); }
-.panel__time span {
+.sv__rule { display: block; position: relative; height: 1px; margin-top: 18px; background: var(--steel); }
+.sv__rule i { position: absolute; inset: 0; background: var(--signal); transform: scaleX(var(--p, 0)); transform-origin: 0 50%; }
+.sv__in { padding-top: 22px; }
+.sv__d { max-width: 44ch; color: var(--fog); font-size: clamp(16px, 1.25vw, 18px); }
+.sv__list { margin-top: 20px; display: grid; gap: 7px; font-size: 15px; color: var(--bone); }
+.sv__list li { position: relative; padding-left: 24px; }
+.sv__list li::before { content: '—'; position: absolute; left: 0; color: var(--fog); }
+.sv__end { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 44px; }
+.sv__time { font-family: var(--mono); font-size: 14px; color: var(--bone); }
+.sv__time span {
   display: block;
   font-size: 10.5px;
-  letter-spacing: .26em;
+  letter-spacing: .22em;
   text-transform: uppercase;
   color: var(--fog);
   margin-bottom: 8px;
@@ -756,41 +634,98 @@ main > :where(section:not(.hero)) { position: relative; z-index: 3; }
 .svc-cta::after { content: '→'; color: var(--signal); }
 .svc-cta:hover { gap: 15px; border-bottom-color: var(--signal); }
 
-/* ── Índice fijo del escenario: no viaja con los paneles ───────────────── */
-.svc__nav {
-  position: absolute;
-  left: var(--gut);
-  right: var(--gut);
-  bottom: clamp(28px, 4vw, 48px);
-  z-index: 10;
-  gap: clamp(18px, 3vw, 40px);
-  max-width: var(--max);
-  margin-inline: auto;
-  border-top: 1px solid var(--steel);
-  padding-top: 18px;
-}
-.svc__nav button {
+/* ── Las capturas de cada servicio ─────────────────────────────────────── */
+.sv__media { position: relative; }
+/* la ventana recorta las capturas; el crédito va afuera, abajo */
+.sv__vent {
   position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  background: var(--steel);
+}
+.sv__vent img { display: block; height: auto; }
+.sv__cred {
+  margin-top: 12px;
   font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: .06em;
+  font-size: 11px;
+  letter-spacing: .05em;
   color: var(--fog);
-  padding: 4px 0;
-  transition: color .34s var(--ease);
 }
-.svc__nav button::after {
-  content: '';
+.sv__cred span { color: var(--bone); margin-right: .9em; }
+
+/* la landing: la página entera, que se recorre de arriba abajo */
+.sv__vent--land { background: #F1F1F4; }
+.sv__pag { position: absolute; inset: 0; }
+.sv__larga { width: 100%; will-change: transform; }
+
+/* el institucional: seis páginas en dos columnas que se cruzan */
+.sv__vent--inst { background: #0E1A2B; }
+.sv__cols {
   position: absolute;
-  left: 0; top: -19px;
-  height: 1px; width: 100%;
-  background: var(--signal);
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform .5s var(--ease);
+  left: -8%;
+  right: -8%;
+  top: -14%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  transform: rotate(-5deg);
 }
-.svc__nav button:hover,
-.svc__nav button[aria-current="true"] { color: var(--bone); }
-.svc__nav button[aria-current="true"]::after { transform: scaleX(1); }
+.sv__col { display: grid; gap: 14px; align-content: start; will-change: transform; }
+.sv__col img { width: 100%; border-radius: 4px; }
+
+/* a medida: escritorio, una pantalla de adentro y el teléfono */
+.sv__vent--med { background: #20170F; }
+.sv__ma, .sv__mb, .sv__mm { position: absolute; box-shadow: 0 18px 50px rgba(0, 0, 0, .42); will-change: transform; }
+.sv__ma { left: 7%; top: 9%; width: 78%; border-radius: 5px; }
+.sv__mb { right: -5%; bottom: 9%; width: 50%; border-radius: 5px; }
+.sv__mm { left: 12%; bottom: -16%; width: 21%; border-radius: 14px; }
+
+/* ── Compu, con el escenario fijo ──────────────────────────────────────── */
+.svc__stage.is-pin {
+  height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: var(--hd-h);
+}
+.svc__stage.is-pin .sv { display: block; padding-block: 0; }
+.svc__stage.is-pin .sv__txt { width: 41%; padding-block: 12px; }
+.svc__stage.is-pin .sv__t { font-size: clamp(28px, 3.1vw, 48px); opacity: .3; transition: opacity .5s var(--ease); }
+.svc__stage.is-pin .sv__btn { cursor: pointer; }
+.svc__stage.is-pin .sv__btn:hover { opacity: .75; }
+.svc__stage.is-pin .sv.is-on .sv__t { opacity: 1; }
+.svc__stage.is-pin .sv.is-on .sv__btn:hover { opacity: 1; }
+.svc__stage.is-pin .sv__rule { margin-top: 14px; }
+/* el cuerpo se abre y se cierra: la fila pasa de 0fr a 1fr */
+.svc__stage.is-pin .sv__body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .7s var(--ease-io); }
+.svc__stage.is-pin .sv.is-on .sv__body { grid-template-rows: 1fr; }
+.svc__stage.is-pin .sv__in { min-height: 0; overflow: hidden; padding-top: 0; }
+.svc__stage.is-pin .sv__in > :first-child { margin-top: 20px; }
+.svc__stage.is-pin .sv__in > :last-child { margin-bottom: 14px; }
+.svc__stage.is-pin .sv__in > * { opacity: 0; transform: translateY(14px); transition: opacity .35s var(--ease), transform .6s var(--ease); }
+.svc__stage.is-pin .sv.is-on .sv__in > * { opacity: 1; transform: none; transition-delay: .22s; }
+.svc__stage.is-pin .sv.is-on .sv__in > :nth-child(2) { transition-delay: .3s; }
+.svc__stage.is-pin .sv.is-on .sv__in > :nth-child(3) { transition-delay: .38s; }
+.svc__stage.is-pin .sv__media {
+  position: absolute;
+  top: calc(var(--hd-h) + 14px);
+  bottom: 18px;
+  left: 49%;
+  right: clamp(16px, 2vw, 32px);
+  display: flex;
+  flex-direction: column;
+  /* tapa a la de abajo mientras la cortina la destapa */
+  background: var(--bg);
+}
+.svc__stage.is-pin .sv__vent { flex: 1; min-height: 0; aspect-ratio: auto; }
+@media (min-width: 861px) and (max-height: 730px) {
+  .svc__stage.is-pin .sv__t { font-size: clamp(26px, 2.7vw, 40px); }
+  .svc__stage.is-pin .sv__d { font-size: 15.5px; }
+  .svc__stage.is-pin .sv__list { margin-top: 14px; gap: 4px; font-size: 14.5px; }
+  .svc__stage.is-pin .sv__end { margin-top: 18px; }
+}
 
 .svc__foot {
   margin-top: clamp(48px, 6vw, 80px);
@@ -813,16 +748,41 @@ main > :where(section:not(.hero)) { position: relative; z-index: 3; }
 .es-sube .pal { overflow: hidden; vertical-align: top; padding-bottom: .16em; margin-bottom: -.16em; }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   LA IDEA — tramo claro, con la figura a la izquierda y la frase a la derecha
+   LA IDEA — tramo claro: el centro del fresco a la izquierda, la frase a la derecha
    ══════════════════════════════════════════════════════════════════════════ */
 .mani {
-  min-height: 112svh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   padding-block: var(--pad-y);
   color: var(--ink);
 }
-.mani__in { padding-left: calc(var(--gut) + 36%); }
+.mani__in {
+  display: grid;
+  grid-template-columns: minmax(0, 33fr) minmax(0, 67fr);
+  gap: clamp(30px, 6vw, 96px);
+  align-items: center;
+}
+.mani__fig { margin: 0; }
+/* una ventana con forma de arco, como los del fresco */
+.mani__arco {
+  width: min(100%, 58svh);
+  aspect-ratio: 3 / 4;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 999px 999px 0 0;
+  background: var(--rule);
+}
+.mani__arco img { width: 100%; height: 100%; object-fit: cover; }
+.mani__fig figcaption {
+  width: min(100%, 58svh);
+  margin: 14px auto 0;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
 .mani .eyebrow { color: var(--ink-2); margin-bottom: 30px; }
 .mani__t {
   font-size: clamp(34px, 4vw, 72px);
@@ -854,42 +814,6 @@ main > :where(section:not(.hero)) { position: relative; z-index: 3; }
   font-style: italic;
   font-size: clamp(22px, 2.2vw, 32px);
   line-height: 1.1;
-}
-
-/* ══════════════════════════════════════════════════════════════════════════
-   SERVICIOS — el dibujo de líneas de cada panel
-   Tres construcciones clásicas: los arcos en perspectiva del fresco, el
-   rectángulo áureo con su espiral, y el círculo con el cuadrado. Se trazan
-   cuando el panel queda activo y se corren apenas con el mouse.
-   ══════════════════════════════════════════════════════════════════════════ */
-.geo {
-  position: absolute;
-  right: 16px;
-  top: 18px;
-  width: 132px;
-  height: auto;
-  fill: none;
-  stroke: var(--bone);
-  stroke-width: .9;
-  opacity: .15;
-  pointer-events: none;
-}
-.geo path { stroke-dasharray: 1; stroke-dashoffset: 0; }
-html.anima .geo path { stroke-dashoffset: 1; transition: stroke-dashoffset 1.9s var(--ease-io); }
-html.anima .geo path:nth-child(2) { transition-delay: .16s; }
-html.anima .geo path:nth-child(3) { transition-delay: .32s; }
-html.anima .geo path:nth-child(4) { transition-delay: .48s; }
-html.anima .geo path:nth-child(5) { transition-delay: .64s; }
-html.anima .panel.is-on .geo path { stroke-dashoffset: 0; }
-.svc__stage.is-slider .geo {
-  right: clamp(20px, 7vw, 130px);
-  top: 46%;
-  width: min(60vh, 34vw);
-  opacity: .2;
-  transform:
-    translate(calc(var(--mx, 0) * -22px), calc(-50% + var(--my, 0) * -22px))
-    rotate(calc(var(--mx, 0) * 1.6deg));
-  transition: transform .9s var(--ease);
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -1353,10 +1277,6 @@ html.anima .panel.is-on .geo path { stroke-dashoffset: 0; }
 @media (max-width: 1080px) {
   :root { --hd-h: 68px; }
 
-  /* el panel pierde la columna del plazo: pasa abajo de la lista */
-  .panel__cols { grid-template-columns: minmax(0, 1fr); row-gap: 30px; }
-  .panel__end { flex-direction: row; align-items: center; gap: 36px; }
-
   .hd__nav { gap: 22px; }
   .ct__grid { grid-template-columns: 1fr; }
 
@@ -1403,9 +1323,13 @@ html.anima .panel.is-on .geo path { stroke-dashoffset: 0; }
 
   .hd__nav { display: none; }
 
-  /* La idea: sin columna reservada para la figura, que acá va de fondo */
-  .mani { min-height: 100svh; align-items: flex-start; }
-  .mani__in { padding-left: var(--gut); }
+  /* La idea: el arco arriba y la frase abajo */
+  .mani { min-height: 0; align-items: flex-start; }
+  .mani__in { grid-template-columns: 1fr; gap: 34px; }
+  .mani__arco, .mani__fig figcaption { width: min(70%, 44svh); margin-inline: 0; }
+  /* Servicios: el texto arriba y sus capturas abajo */
+  .sv { grid-template-columns: 1fr; gap: 28px; }
+  .sv__mm { bottom: -30%; }
   .mani__t .ln { display: inline; white-space: normal; padding-left: 0 !important; }
   /* Trabajos: el texto arriba y las capturas abajo */
   .caso { grid-template-columns: 1fr; min-height: 0; gap: 34px; padding-block: 64px; }
@@ -1419,8 +1343,6 @@ html.anima .panel.is-on .geo path { stroke-dashoffset: 0; }
 
   /* en pantallas de 740px de alto el hero no entra entero: recupero lo que
      puedo del aire de arriba antes que achicar el titular */
-
-  .panel__end { flex-direction: column; align-items: flex-start; gap: 22px; }
 
 
   .ct__data { grid-template-columns: 1fr; }
