@@ -184,20 +184,18 @@
 <main id="main">
 
 <!-- ═══════════════════════════════════════════════════════════════════════
-     1. HERO — video en loop sobre una imagen fija.
+     1. HERO — el detalle de La escuela de Atenas en capas.
 
-        La imagen fija (hero-poster.jpg) es el primer fotograma del video y
-        está SIEMPRE: es el LCP y es lo único que se ve con reduced-motion, en
-        mobile o si el autoplay queda bloqueado. El video se le funde encima
-        recién cuando arranca de verdad, y lo carga el JS: por eso el <video>
-        no trae src ni <source> en el HTML.
+        Cuatro imágenes del mismo lienzo (fondo, bloque con el hombre, el que
+        escribe en gris y en rojo) y el título metido ENTRE ellas: por eso el
+        que escribe tapa el final de la primera línea.
 
-        El video sale del original de Higgsfield (guardado en
-        generaciones/video-original/) con un fundido cruzado de 1,2s entre el
-        final y el arranque, si no el corte del loop se nota. La receta está
-        en el README.
+        El HTML y el CSS dejan el hero en su estado final. La entrada de siete
+        segundos y el zoom por capas al scrollear los pone el JS (heroPrep,
+        heroIntro, heroDepth); sin JS, con reduced-motion o con ahorro de
+        datos queda este estado, quieto y completo.
 
-        No hay estelas de CSS acá: el video ya trae las suyas.
+        El mouse no mueve nada, a propósito.
      ═══════════════════════════════════════════════════════════════════════ -->
 <section class="hero" id="top">
 

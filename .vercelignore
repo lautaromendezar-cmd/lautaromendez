@@ -12,6 +12,7 @@ ROLLBACK-PRODUCCION.md
 portfolio/portfolio.md
 assets/hero/vectorial/
 assets/hero/parallax/
+assets/hero/video/
 
 # si alguna vez se sube con el CLI desde esta carpeta: con un package.json a la
 # vista, Vercel deja de tratar esto como estático y busca un build que no hay

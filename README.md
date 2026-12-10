@@ -13,10 +13,10 @@ css/style.css       una sola hoja, secciones separadas por banner
 js/main.js          funciones con nombre llamadas desde init()
 js/pixel.js         el píxel de Meta, compartido por las dos páginas
 js/origen.js        agrega "(ref: origen)" al mensaje de WhatsApp
-assets/hero/        el video del hero + su imagen fija (parallax/ y vectorial/ archivados)
+assets/hero/        capas/ son las imágenes del hero (video/, parallax/ y vectorial/ archivados)
 assets/work/        las 8 capturas del bento
 assets/og.jpg       imagen de Open Graph (1200×630)
-assets/arte.js      La escuela de Atenas como grilla de puntos (pie)
+assets/arte.js      las dos figuras del hero como grilla de puntos (pie)
 assets/favicon.svg
 portfolio/          la grilla completa — mismo sistema visual, ver portfolio/portfolio.md
 tools/              generadores y chequeos — el sitio NO los necesita
@@ -73,56 +73,70 @@ coincidir y el encuadre final queda corrido.
 El contador está escrito a mano en dos lugares: la celda chica (`.card__n`)
 y el cartel final (`.work__cap-t`). No hay JS que lo calcule.
 
-**El hero es un video en loop sobre una imagen fija.** Los prompts que lo
-generaron están en `tools/prompts-hero-v2.md`.
+**El hero es una escena en capas con el título metido entre ellas.** Es el
+detalle de *La escuela de Atenas* de Rafael del que salió la tapa de *Use Your
+Illusion*: el que escribe y el hombre que lo mira. No son píxeles del fresco
+(en el mejor escaneo libre la figura mide 150 px): es un redibujo fiel a la
+pose, en gris piedra, con la túnica en `--signal`.
 
 ```
-hero-poster.jpg   99 KB   primer fotograma. SIEMPRE presente: es el LCP y es
-                          lo único que se ve con reduced-motion, en mobile o
-                          si el navegador bloquea el autoplay.
-hero.webm        603 KB   el loop. Lo carga el JS, no el HTML.
-hero.mp4         923 KB   respaldo para Safari.
+assets/hero/capas/
+  fondo.webp           opaco: el negro y las columnas en línea
+  medio.webp           el bloque de piedra y el hombre, con transparencia
+  escritor-gris.webp   el que escribe, desaturado
+  escritor-rojo.webp   el mismo, con la túnica roja (misma silueta)
+  m-*.webp             los cuatro a 1280×720 para ≤860px
 ```
 
-El `<video>` va **sin `src` ni `<source>` en el HTML** a propósito:
-`heroVideo()` en `js/main.js` decide si vale la pena bajarlo y recién ahí los
-inyecta. No lo baja si hay `prefers-reduced-motion`, si el visitante tiene
-ahorro de datos activado, o si la pantalla mide menos de 861px — en el
-teléfono el recorte vertical se come la composición y el megabyte pega justo
-donde peor se conecta.
+Las cuatro comparten lienzo (1920×1080), así que apiladas calzan al píxel. El
+`h1` va **entre** `medio` y `escritor` por `z-index`; por eso la figura tapa el
+final de la primera línea. Dos cosas que rompen ese efecto sin avisar:
 
-### Rehacer el loop desde un video nuevo
+- **`#scene` no puede llevar `transform` ni `z-index`.** Crearía un contexto
+  de apilado y el título dejaría de poder pasar entre las capas. La escena se
+  ubica con `top/right` y se escalan las capas, nunca la caja.
+- **La escena se ajusta por alto** (`--hero-scene: 177.78svh`), no por ancho:
+  ajustando por ancho, en pantallas bajas se cortaban las cabezas.
 
-El original tiene un push-in lento, así que **cortado en seco el salto del
-loop se ve**. La receta le funde el final contra el arranque:
+El tamaño del título sale de `--hero-room`, el hueco que queda a la izquierda
+del que escribe.
+
+**La entrada dura siete segundos reales** y corre una vez por sesión
+(`sessionStorage['hero-entrada']`). El HTML y el CSS dejan el estado final;
+`heroPrep()` esconde SÓLO la escena y `heroIntro()` la arma: columnas, figuras
+en gris, el cursor que hace clic, la caja con las medidas reales del elemento
+y la túnica que se pinta de rojo cuando el cronómetro llega a `00:07.00`. El
+título y el botón de WhatsApp se leen desde el primer cuadro. Con
+`prefers-reduced-motion`, ahorro de datos o sin GSAP queda el estado final.
+
+**Al scrollear, cada capa crece a su ritmo** (`heroDepth()`): en compu el hero
+queda fijo un tramo, fondo 1,10 · bloque 1,30 · el que escribe 1,62, y funde a
+negro; abajo de 861px no hay nada fijo. **El mouse no mueve la escena**, a
+propósito.
+
+### Rehacer las capas
+
+Hacen falta tres PNG del mismo tamaño (`fondo.png`, `medio.png`,
+`escritor.png`, los dos últimos con transparencia). `medio` tiene que tener
+reconstruido lo que tapa el que escribe.
 
 ```bash
-# ajustar duración (D) y solape (X=1.2); offset = D - 2*X
-ffmpeg -i original.mp4 -filter_complex "\
-[0:v]split[b][p];\
-[b]trim=start=1.2,setpts=PTS-STARTPTS,scale=1600:-2[body];\
-[p]trim=duration=1.2,setpts=PTS-STARTPTS,scale=1600:-2[pre];\
-[body][pre]xfade=transition=fade:duration=1.2:offset=3.641667,format=yuv420p[v]" \
--map "[v]" -an -c:v libx264 -crf 16 -preset slow loop-master.mp4
-
-ffmpeg -i loop-master.mp4 -c:v libvpx-vp9 -crf 28 -b:v 0 -row-mt 1 \
-  -deadline good -cpu-used 1 -pix_fmt yuv420p -an hero.webm
-ffmpeg -i loop-master.mp4 -c:v libx264 -crf 23 -preset slow -tune film \
-  -pix_fmt yuv420p -movflags +faststart -an hero.mp4
-ffmpeg -i loop-master.mp4 -frames:v 1 -q:v 3 hero-poster.jpg
+node tools/capas-hero.mjs carpeta/con/los/tres/png
 ```
 
-Escena oscura y lenta comprime muy bien: no hace falta apretar el CRF, y
-apretarlo produce bandas feas en los degradés del cielo.
+Escribe los ocho webp, deriva el gris del rojo conservando la silueta y baja
+la calidad hasta entrar en el tope (450 KB compu, 250 KB celular). El bloque
+`[2c]` de `check.mjs` verifica tamaños, transparencia, peso y silueta.
 
-**La obra del pie.** Es un detalle de *La escuela de Atenas* de Rafael
-(1509-1511, dominio público, escaneo de Wikimedia) dibujado como trama de
-puntos en un `<canvas>` a todo el ancho. Es el sector del que salió la tapa de
-*Use Your Illusion*. Cerca del puntero las celdas se agrandan, tiemblan y
-pasan al acento.
+**La obra del pie.** Son las mismas dos figuras del hero dibujadas como trama
+de puntos en un `<canvas>` a todo el ancho: la página cierra con la escena con
+la que abre. El que escribe va siempre en el acento, como su túnica arriba;
+el resto en hueso. Cerca del puntero las celdas se agrandan, tiemblan y pasan
+al acento.
 
-Los datos vienen **precocinados** en `assets/arte.js` (18 KB): una grilla de
-208×89 con 16 niveles de tinta, un carácter por celda. No es capricho —
+Los datos vienen **precocinados** en `assets/arte.js` (36 KB): una grilla de
+208×89 con 16 niveles de tinta, un carácter por celda, más `rojo`, otro
+carácter por celda que marca cuáles son del que escribe. No es capricho —
 `getImageData` sobre una imagen cargada desde `file://` tira `SecurityError`
 porque el canvas queda *tainted*, y este sitio se abre desde el disco. De paso,
 el navegador no decodifica ni recorre ninguna imagen: recibe la grilla lista.
@@ -151,16 +165,24 @@ no líneas). Más es ruido, menos se desarma.
 | `CORTE` | percentil que se descarta. 0.80 deja ~20% de celdas; para pinturas hace falta más densidad, ~0.60. |
 | `GAMMA` | <1 levanta los medios, >1 los aplasta. |
 | `CROP` | recorte opcional `left,top,ancho,alto`. Por defecto usa la imagen entera. |
+| `MASCARA` | opcional: imagen del mismo encuadre, blanca donde está la figura que va siempre en el acento. Sale como `ARTE.rojo`. Sin ella el pie se dibuja todo en hueso. |
 
-Para rehacer la que está puesta:
+Para rehacer la que está puesta (sale de las capas del hero, no de un escaneo):
 
 ```bash
-MODO=luz CROP=1900,1500,1780,760 CORTE=0.62 GAMMA=1.15 \
-  node tools/gen-arte.mjs atenas.jpg 208 --ver
+node tools/pie-fuente.mjs
+MODO=luz CORTE=0.50 GAMMA=1.4 MASCARA=tools/_pie-mascara.png   node tools/gen-arte.mjs tools/_pie-fuente.png 208 --ver
 ```
 
-El escaneo sale de Wikimedia Commons (*"The School of Athens" by Raffaello
-Sanzio da Urbino*, 3820×2964). Cualquier obra anterior a 1900 es dominio
+`pie-fuente.mjs` apoya la escena 16:9 sobre un lienzo negro del formato del
+pie, con las figuras al centro y los costados fundidos, y saca la máscara del
+alfa de `escritor-gris.webp`.
+
+Antes estuvo el fresco de verdad, un recorte del escaneo de Wikimedia Commons
+(*"The School of Athens" by Raffaello Sanzio da Urbino*, 3820×2964):
+`MODO=luz CROP=1900,1500,1780,760 CORTE=0.62 GAMMA=1.15 ... atenas.jpg 208`.
+Se cambió porque encuadrando las dos figuras de la tapa quedaban de 150 px y
+en puntos no se reconocían. Cualquier obra anterior a 1900 es dominio
 público. El archivo se baja por la API de Commons, no por URL armada a mano:
 las de `thumb/` devuelven un error de 2 KB.
 
@@ -188,6 +210,10 @@ Lo que costó acertar, por si hay que cambiar la obra:
 
 ### Las versiones anteriores
 
+- `assets/hero/video/` — el hero que estuvo hasta dic-2026: un loop de video
+  (silueta con notebook frente a un Buenos Aires de noche) sobre su primer
+  fotograma. `tools/prompts-hero-v2.md` tiene los prompts. Se cambió porque
+  podía ser el hero de cualquiera y porque la escena seguía al mouse.
 - `assets/hero/parallax/` — las 3 capas fotográficas con alpha (286 KB), con
   parallax de profundidad real. `tools/key-hero.mjs` y `tools/prompts-hero.md`
   las reconstruyen.
@@ -331,7 +357,7 @@ cómo caiga el redondeo.
 
 ```bash
 npm i puppeteer-core sharp    # SÓLO para las herramientas, el sitio no usa nada
-node tools/check.mjs             # la home — 111 aserciones
+node tools/check.mjs             # la home — 181 aserciones
 node tools/check-portfolio.mjs   # /portfolio — 49 aserciones
 node tools/check-pixel.mjs       # el píxel de Meta — 21 aserciones
 ```

@@ -7,15 +7,18 @@
   body{width:1200px;height:630px;background:var(--void);color:var(--bone);
        font-family:'Archivo',sans-serif;overflow:hidden;position:relative}
   .scene{position:absolute;inset:0}
-  .scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  /* las mismas capas del hero, apiladas: una caja 16:9 del alto de la tarjeta, a la derecha */
+  .scene img{position:absolute;top:0;right:-40px;height:100%;width:auto}
+  .scene img.f{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+  .scene img.m{-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 50%);mask-image:linear-gradient(90deg,transparent 30%,#000 50%)}
   .veil{position:absolute;inset:0;background:
     linear-gradient(180deg,rgb(10 11 13/.72) 0%,rgb(10 11 13/0) 26%),
-    radial-gradient(96% 132% at -10% 62%,rgb(10 11 13/.97) 0%,rgb(10 11 13/.88) 30%,
-      rgb(10 11 13/.55) 58%,rgb(10 11 13/0) 84%),
+    radial-gradient(90% 132% at -10% 62%,rgb(10 11 13/.97) 0%,rgb(10 11 13/.85) 30%,
+      rgb(10 11 13/.4) 52%,rgb(10 11 13/0) 70%),
     linear-gradient(0deg,var(--void) 0%,rgb(10 11 13/.7) 12%,rgb(10 11 13/0) 42%),
     /* más parejo que en el sitio: esto se mira en miniatura dentro de un chat,
        ahí la legibilidad vale más que el brillo de la foto */
-    linear-gradient(0deg,rgb(10 11 13/.3),rgb(10 11 13/.3))}
+    linear-gradient(0deg,rgb(10 11 13/.12),rgb(10 11 13/.12))}
   .body{position:absolute;inset:0;padding:64px 72px;display:flex;flex-direction:column;justify-content:flex-end}
   .brow{font-family:'JetBrains Mono',monospace;font-size:17px;letter-spacing:.26em;
         text-transform:uppercase;color:var(--fog);display:flex;align-items:center;gap:14px;margin-bottom:30px}
@@ -30,11 +33,13 @@
   .bar b{color:var(--bone);font-weight:500}
 </style></head><body>
 <div class="scene">
-  <img src="../assets/hero/hero-poster.jpg">
+  <img class="f" src="../assets/hero/capas/fondo.webp">
+  <img class="m" src="../assets/hero/capas/medio.webp">
+  <img src="../assets/hero/capas/escritor-rojo.webp">
   <div class="veil"></div>
 </div>
 <div class="body">
-  <p class="brow"><i class="dot"></i>Diseño + desarrollo web · Buenos Aires</p>
+  <p class="brow"><i class="dot"></i>Diseño y desarrollo web · Buenos Aires</p>
   <span class="lock"><span class="lock__a">Lautaro</span><span class="lock__b">Mendez.</span></span>
   <div class="bar"><span><b>Landing pages</b></span><span><b>Sitios institucionales</b></span><span><b>Desarrollo a medida</b></span></div>
 </div>
