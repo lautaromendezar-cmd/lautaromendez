@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#121211" />
+  <title>Elementos · Constructora desarrollista · Boceto</title>
+  <meta name="description" content="Boceto de la web de Elementos, constructora y desarrollista de Córdoba." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="Lautaro Méndez" />
+  <meta property="og:url" content="https://lautaromendez.com.ar/propuestas/elementos-constructora/demo/" />
+  <meta property="og:title" content="Boceto para Elementos" />
+  <meta property="og:description" content="Así se vería la web de Elementos Constructora." />
+  <meta property="og:image" content="https://lautaromendez.com.ar/propuestas/elementos-constructora/og.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="img/perfil.webp" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=supreme@300,400,500&f[]=gambetta@301,401&display=swap" />
+  <link rel="preload" as="image" href="img/hero.webp" media="(min-width: 761px)" />
+  <link rel="preload" as="image" href="img/hero-m.webp" media="(max-width: 760px)" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --tinta: #121211; --tinta-2: #1B1B19; --hormigon: #8A8984; --piedra: #D9D8D4;
+      --claro: #F4F4F5; --oliva: #A59A6A; --oliva-osc: #6F6744; --texto: #3B3B38;
+      --sans: 'Supreme', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --serif: 'Gambetta', Georgia, serif;
+      --suave: cubic-bezier(.16, 1, .3, 1);
+      --margen: clamp(20px, 4vw, 56px);
+    }
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    body { font-family: var(--sans); font-size: 18px; line-height: 1.55; color: var(--texto); background: #fff; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    img, video { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--oliva); outline-offset: 4px; }
+    .ancho { width: calc(100% - var(--margen) * 2); max-width: 1440px; margin-inline: auto; }
+    h1, h2, h3 { font-weight: 300; letter-spacing: -.035em; line-height: 1.02; color: var(--tinta); text-wrap: balance; }
+    em { font-family: var(--serif); font-style: italic; font-weight: 300; letter-spacing: -.01em; }
+    .eti { display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; color: var(--hormigon); }
+    .eti::before { content: ''; width: 28px; height: 1px; background: currentColor; }
+    h2 { font-size: clamp(2.4rem, 5.2vw, 5.2rem); }
+    .sec { padding: clamp(90px, 12vw, 180px) 0; }
+    .osc { background: var(--tinta); color: rgb(255 255 255 / .72); }
+    .osc h2, .osc h3 { color: #fff; }
+    .osc .eti { color: var(--oliva); }
+    .verificar { }
+    body.revisar .verificar { background: #fff3a6; color: #111; outline: 1px dashed #c9a400; }
+
+    /* Aviso de boceto */
+    .aviso { position: relative; z-index: 60; background: #000; color: rgb(255 255 255 / .7); font-size: 12.5px; text-align: center; padding: 8px 16px; }
+    .aviso b { color: var(--oliva); font-weight: 500; }
+
+    /* Logo */
+    .logo { display: inline-flex; align-items: center; gap: 14px; color: #fff; }
+    .logo b { font-weight: 300; font-size: 19px; letter-spacing: .36em; margin-right: -.36em; }
+    .logo .em-e { margin-right: .36em; }
+
+    /* Encabezado */
+    .cab { position: fixed; inset: 0 0 auto; z-index: 50; transition: transform .6s var(--suave), background .4s, color .4s; }
+    .cab .ancho { display: flex; align-items: center; justify-content: space-between; height: 84px; }
+    .cab.solido { background: rgb(18 18 17 / .86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+    .cab.oculto { transform: translateY(-100%); }
+    .nav { display: flex; gap: 34px; font-size: 15px; color: rgb(255 255 255 / .78); }
+    .nav a { position: relative; padding: 6px 0; }
+    .nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #fff; transform: scaleX(0); transform-origin: right; transition: transform .5s var(--suave); }
+    @media (hover: hover) { .nav a:hover { color: #fff; } .nav a:hover::after { transform: scaleX(1); transform-origin: left; } }
+    .cta { display: inline-flex; align-items: center; gap: 10px; height: 46px; padding: 0 22px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .35); color: #fff; font-size: 15px; transition: background .4s, color .4s; }
+    @media (hover: hover) { .cta:hover { background: #fff; color: var(--tinta); } }
+    .menu-btn { display: none; width: 46px; height: 46px; color: #fff; }
+
+    /* Portada */
+    .hero { position: relative; height: 100svh; min-height: 640px; overflow: hidden; background: var(--tinta); color: #fff; }
+    .hero .fondo { position: absolute; inset: -6% 0 0; }
+    .hero .fondo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+    .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / .45) 0%, rgb(0 0 0 / 0) 28%, rgb(0 0 0 / .05) 50%, rgb(0 0 0 / .62) 100%); pointer-events: none; }
+    .hero .cont { position: absolute; inset: auto 0 0; z-index: 2; padding-bottom: clamp(36px, 6vh, 64px); }
+    .hero .eti { color: rgb(255 255 255 / .82); margin-bottom: 26px; }
+    .hero h1 { color: #fff; font-size: clamp(3rem, 8.4vw, 9.4rem); letter-spacing: -.05em; line-height: .94; }
+    .linea { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+    .linea > span { display: block; }
+    .hero .pie-hero { margin-top: clamp(30px, 5vh, 56px); display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 30px; align-items: end; border-top: 1px solid rgb(255 255 255 / .28); padding-top: 20px; font-size: 15.5px; color: rgb(255 255 255 / .82); }
+    .hero .pie-hero p { max-width: 30em; }
+    .bajar { display: inline-flex; align-items: center; gap: 12px; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; }
+    .bajar i { width: 1px; height: 38px; background: rgb(255 255 255 / .4); position: relative; overflow: hidden; }
+    .bajar i::after { content: ''; position: absolute; inset: 0; background: #fff; animation: baja 2.2s var(--suave) infinite; }
+    @keyframes baja { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+
+    /* Manifiesto */
+    .manifiesto .grid { display: grid; grid-template-columns: 1fr 2.6fr; gap: 40px; }
+    .pinta { font-size: clamp(1.7rem, 3.3vw, 3.25rem); line-height: 1.16; letter-spacing: -.03em; font-weight: 300; color: var(--tinta); text-wrap: pretty; }
+    .pinta em { color: var(--oliva-osc); }
+    .js .pinta .w { color: #CFCFCB; transition: color .2s; }
+    .js .pinta .w.on { color: inherit; }
+    .js .pinta em .w.on { color: var(--oliva-osc); }
+    .tira { margin-top: clamp(70px, 9vw, 130px); display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--tinta); }
+    .tira div { padding: 22px 24px 0 0; }
+    .tira b { display: block; font-weight: 300; font-size: clamp(2.2rem, 3.6vw, 3.6rem); letter-spacing: -.05em; line-height: 1; color: var(--tinta); }
+    .tira span { display: block; margin-top: 10px; font-size: 15px; color: var(--hormigon); max-width: 15em; }
+
+    /* Construir consciente */
+    .consciente { background: var(--claro); }
+    .consciente .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 7vw, 120px); align-items: center; }
+    .marco { position: relative; overflow: hidden; }
+    .marco img { width: 100%; height: 100%; object-fit: cover; }
+    .consciente .marco { aspect-ratio: 4 / 5; }
+    .consciente h2 { margin-top: 22px; }
+    .consciente .bajada { margin-top: 26px; max-width: 30em; font-size: 1.12rem; }
+    .pilares { margin-top: 46px; list-style: none; counter-reset: p; }
+    .pilares li { display: grid; grid-template-columns: 56px 1fr; gap: 6px 10px; padding: 24px 0; border-top: 1px solid rgb(18 18 17 / .16); }
+    .pilares li::before { counter-increment: p; content: '0' counter(p); grid-row: span 2; font-size: 13px; letter-spacing: .12em; color: var(--oliva-osc); padding-top: 6px; }
+    .pilares h3 { font-size: 1.45rem; font-weight: 400; letter-spacing: -.025em; }
+    .pilares p { font-size: 16.5px; max-width: 32em; }
+
+    /* Desarrollos */
+    .des-cab { display: flex; justify-content: space-between; align-items: end; gap: 40px; flex-wrap: wrap; }
+    .des-cab h2 { margin-top: 22px; max-width: 12ch; }
+    .des-cab p { max-width: 26em; font-size: 1.05rem; }
+    .desarrollos { margin-top: clamp(50px, 6vw, 90px); display: grid; grid-template-columns: 1.45fr 1fr; gap: 20px; }
+    .des { position: relative; border-radius: 4px; overflow: hidden; background: var(--tinta-2); min-height: 640px; display: flex; flex-direction: column; justify-content: flex-end; color: #fff; isolation: isolate; }
+    .des .media { position: absolute; inset: 0; z-index: -1; }
+    .des .media img, .des .media video { width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s var(--suave); }
+    .des::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(0 0 0 / .2) 0%, rgb(0 0 0 / 0) 28%, rgb(0 0 0 / .7) 62%, rgb(0 0 0 / .9) 100%); }
+    @media (hover: hover) { .des:hover .media img, .des:hover .media video { transform: scale(1.04); } }
+    .des .info { padding: clamp(24px, 3vw, 40px); }
+    .estado { position: absolute; top: 24px; left: clamp(24px, 3vw, 40px); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; padding: 8px 14px; border-radius: 999px; background: rgb(255 255 255 / .14); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+    .des .lugar { font-size: 14px; color: rgb(255 255 255 / .72); letter-spacing: .02em; }
+    .des h3 { margin-top: 8px; font-size: clamp(2.2rem, 3.8vw, 3.6rem); letter-spacing: -.04em; }
+    .ficha { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .ficha span { font-size: 14px; padding: 7px 13px; border: 1px solid rgb(255 255 255 / .3); border-radius: 999px; }
+    .des .pie-des { margin-top: 26px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / .22); font-size: 15px; }
+    .flecha { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; }
+    .flecha svg { transition: transform .5s var(--suave); }
+    @media (hover: hover) { .flecha:hover svg { transform: translateX(5px); } }
+    .financia { margin-top: 20px; display: grid; grid-template-columns: auto 1fr auto; gap: 30px; align-items: center; padding: clamp(26px, 3vw, 40px); border: 1px solid rgb(255 255 255 / .16); border-radius: 4px; }
+    .financia .big { font-size: clamp(2.6rem, 5vw, 4.6rem); font-weight: 300; letter-spacing: -.05em; line-height: .9; color: var(--oliva); }
+    .financia h3 { font-size: clamp(1.4rem, 2vw, 1.9rem); font-weight: 400; letter-spacing: -.025em; }
+    .financia p { margin-top: 6px; font-size: 16px; max-width: 40em; }
+    .boton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 28px; border-radius: 999px; background: #fff; color: var(--tinta); font-weight: 500; font-size: 15.5px; white-space: nowrap; transition: transform .4s var(--suave), background .3s; }
+    .boton.oscuro { background: var(--tinta); color: #fff; }
+    @media (hover: hover) { .boton:hover { transform: translateY(-2px); } }
+
+    /* Lugares */
+    .lugares-cab { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; }
+    .lugares-cab h2 { margin-top: 22px; }
+    .lugares-cab p { max-width: 28em; font-size: 1.05rem; justify-self: end; }
+    .lugares { margin-top: clamp(50px, 6vw, 90px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .lugar { display: block; }
+    .lugar:nth-child(2) { margin-top: 90px; }
+    .lugar:nth-child(3) { margin-top: 180px; }
+    .lugar .marco { aspect-ratio: 3 / 4; border-radius: 4px; }
+    .lugar h3 { margin-top: 22px; font-size: 1.9rem; letter-spacing: -.035em; font-weight: 400; display: flex; justify-content: space-between; align-items: baseline; }
+    .lugar h3 small { font-size: 13px; letter-spacing: .12em; color: var(--hormigon); font-weight: 400; }
+    .lugar ul { list-style: none; margin-top: 12px; }
+    .lugar li { padding: 10px 0; border-top: 1px solid rgb(18 18 17 / .12); font-size: 16px; display: flex; justify-content: space-between; gap: 16px; }
+    .lugar li span { color: var(--hormigon); font-size: 14px; white-space: nowrap; }
+
+    /* Proceso */
+    .proceso { position: relative; color: #fff; overflow: hidden; }
+    .proceso .fondo { position: absolute; inset: -10% 0; }
+    .proceso .fondo img { width: 100%; height: 100%; object-fit: cover; }
+    .proceso::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgb(10 10 9 / .55), rgb(10 10 9 / .78)); }
+    .proceso .ancho { position: relative; z-index: 2; }
+    .proceso .eti { color: rgb(255 255 255 / .8); }
+    .proceso h2 { color: #fff; margin-top: 22px; max-width: 13ch; }
+    .pasos { margin-top: clamp(70px, 10vw, 160px); display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+    .paso { border-top: 1px solid rgb(255 255 255 / .4); padding-top: 22px; }
+    .paso .n { font-size: 13px; letter-spacing: .14em; color: var(--oliva); }
+    .paso h3 { margin-top: 30px; color: #fff; font-size: 1.6rem; font-weight: 400; letter-spacing: -.03em; }
+    .paso p { margin-top: 10px; font-size: 16px; color: rgb(255 255 255 / .78); }
+
+    /* A medida */
+    .medida .grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(40px, 7vw, 120px); align-items: center; }
+    .medida .marco { aspect-ratio: 4 / 5; border-radius: 4px; }
+    .medida h2 { margin-top: 22px; }
+    .medida .bajada { margin-top: 26px; font-size: 1.12rem; max-width: 30em; }
+    .medida .lista { margin-top: 36px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 30px; }
+    .medida .lista p { padding: 14px 0; border-top: 1px solid rgb(18 18 17 / .14); font-size: 16px; }
+    .medida .boton { margin-top: 40px; }
+
+    /* En obra */
+    .obra-cab { display: flex; justify-content: space-between; align-items: end; gap: 30px; flex-wrap: wrap; }
+    .obra-cab h2 { margin-top: 22px; }
+    .ig { display: inline-flex; align-items: center; gap: 10px; color: #fff; border-bottom: 1px solid rgb(255 255 255 / .4); padding-bottom: 6px; }
+    .reels { margin-top: clamp(50px, 6vw, 80px); display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .reel { position: relative; aspect-ratio: 9 / 16; border-radius: 4px; overflow: hidden; background: var(--tinta-2); }
+    .reel video { width: 100%; height: 100%; object-fit: cover; }
+    .reel span { position: absolute; left: 16px; bottom: 14px; font-size: 14px; color: #fff; text-shadow: 0 1px 12px rgb(0 0 0 / .6); }
+    .reel:nth-child(even) { transform: translateY(48px); }
+
+    /* Respaldo */
+    .respaldo .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 100px); align-items: start; }
+    .respaldo .marco { aspect-ratio: 1; border-radius: 4px; }
+    .respaldo h2 { margin-top: 22px; }
+    .hitos { margin-top: 40px; list-style: none; }
+    .hitos li { display: grid; grid-template-columns: 1fr auto; gap: 20px; padding: 20px 0; border-top: 1px solid rgb(18 18 17 / .16); align-items: baseline; }
+    .hitos b { font-weight: 400; font-size: 1.25rem; letter-spacing: -.02em; color: var(--tinta); }
+    .hitos span { font-size: 14px; color: var(--hormigon); }
+    .hitos p { grid-column: 1 / -1; font-size: 16px; margin-top: -8px; }
+
+    /* Contacto */
+    .contacto .grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(40px, 7vw, 120px); }
+    .contacto h2 { margin-top: 22px; }
+    .contacto .bajada { margin-top: 24px; max-width: 26em; }
+    .datos-c { margin-top: 48px; display: grid; gap: 0; }
+    .datos-c a, .datos-c p { display: flex; justify-content: space-between; gap: 20px; padding: 18px 0; border-top: 1px solid rgb(255 255 255 / .16); font-size: 16.5px; color: #fff; }
+    .datos-c span { color: rgb(255 255 255 / .55); font-size: 14px; }
+    .form { background: var(--tinta-2); border-radius: 4px; padding: clamp(26px, 3.4vw, 48px); }
+    .form fieldset { border: 0; margin-bottom: 30px; }
+    .form legend { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--oliva); margin-bottom: 14px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips label { position: relative; }
+    .chips input { position: absolute; opacity: 0; inset: 0; }
+    .chips span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid rgb(255 255 255 / .25); font-size: 15px; color: rgb(255 255 255 / .85); transition: background .3s, color .3s, border-color .3s; cursor: pointer; }
+    .chips input:checked + span { background: #fff; color: var(--tinta); border-color: #fff; }
+    .chips input:focus-visible + span { outline: 2px solid var(--oliva); outline-offset: 3px; }
+    .campo { display: block; margin-bottom: 22px; }
+    .campo span { display: block; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--oliva); margin-bottom: 6px; }
+    .campo input { width: 100%; font: inherit; font-size: 17px; color: #fff; background: transparent; border: 0; border-bottom: 1px solid rgb(255 255 255 / .3); padding: 10px 0; border-radius: 0; }
+    .campo input:focus { outline: none; border-bottom-color: #fff; }
+    .form .boton { width: 100%; margin-top: 10px; }
+    .form small { display: block; margin-top: 14px; font-size: 13.5px; color: rgb(255 255 255 / .5); text-align: center; }
+
+    /* Pie */
+    .pie { background: #000; color: rgb(255 255 255 / .6); padding: clamp(70px, 9vw, 130px) 0 30px; overflow: hidden; }
+    .pie .gigante { color: #fff; font-weight: 300; font-size: clamp(2.4rem, 12.2vw, 13.4rem); letter-spacing: .14em; line-height: 1; white-space: nowrap; }
+    .em-e { display: inline-block; width: .56em; height: .7em; margin-right: .14em; background: linear-gradient(currentColor 0 14%, transparent 14% 43%, currentColor 43% 57%, transparent 57% 86%, currentColor 86%); }
+    .pie .lema { margin-top: 22px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; font-size: 14px; letter-spacing: .2em; text-transform: uppercase; }
+    .pie .lema b { color: var(--oliva); font-weight: 400; }
+    .pie .legal { margin-top: 70px; padding-top: 22px; border-top: 1px solid rgb(255 255 255 / .14); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13.5px; }
+
+    /* Menú móvil */
+    .panel { position: fixed; inset: 0; z-index: 70; background: var(--tinta); color: #fff; padding: 100px var(--margen) 40px; display: flex; flex-direction: column; justify-content: space-between; transform: translateY(-100%); transition: transform .7s var(--suave); }
+    .panel.abierto { transform: none; }
+    .panel nav { display: grid; }
+    .panel nav a { font-size: 2.4rem; font-weight: 300; letter-spacing: -.03em; padding: 10px 0; border-bottom: 1px solid rgb(255 255 255 / .12); }
+    .panel .cerrar { position: absolute; top: 20px; right: var(--margen); width: 46px; height: 46px; font-size: 30px; font-weight: 300; }
+
+    @media (max-width: 1000px) {
+      .nav, .cab .cta { display: none; }
+      .menu-btn { display: grid; place-items: center; }
+      .manifiesto .grid, .consciente .grid, .medida .grid, .respaldo .grid, .contacto .grid, .lugares-cab { grid-template-columns: 1fr; }
+      .lugares-cab p { justify-self: start; }
+      .desarrollos { grid-template-columns: 1fr; }
+      .des { min-height: 560px; }
+      .pasos { grid-template-columns: 1fr 1fr; gap: 40px 24px; }
+      .reels { grid-template-columns: 1fr 1fr; }
+      .financia { grid-template-columns: 1fr; gap: 16px; }
+    }
+    @media (max-width: 760px) {
+      body { font-size: 17px; }
+      .cab .ancho { height: 70px; }
+      .logo b { font-size: 16px; }
+      .hero h1 { font-size: clamp(2.9rem, 13vw, 4.4rem); }
+      .hero .pie-hero { grid-template-columns: 1fr; gap: 14px; }
+      .hero .pie-hero .lugares-hero, .bajar { display: none; }
+      .tira { grid-template-columns: 1fr 1fr; }
+      .tira div { padding-bottom: 22px; }
+      .lugares { grid-template-columns: 1fr; gap: 56px; }
+      .lugar:nth-child(2), .lugar:nth-child(3) { margin-top: 0; }
+      .lugar .marco { aspect-ratio: 4 / 5; }
+      .pasos { grid-template-columns: 1fr; }
+      .paso h3 { margin-top: 14px; }
+      .medida .lista { grid-template-columns: 1fr; }
+      .reels { gap: 10px; }
+      .reel:nth-child(even) { transform: translateY(28px); }
+      .des { min-height: 520px; }
+      .pie .lema { flex-direction: column; }
+      .boton { white-space: normal; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+<div class="aviso">Boceto para charlar · <b>las fotos de casas terminadas, los textos y algunos datos son de ejemplo</b></div>
+
+<header class="cab" id="cab">
+  <div class="ancho">
+    <a class="logo" href="#inicio" aria-label="Elementos, inicio">
+      <b>ELEM<span class="em-e" aria-hidden="true"></span>NTOS</b>
+    </a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#desarrollos">Desarrollos</a>
+      <a href="#obras">Dónde construimos</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#nosotros">Nosotros</a>
+    </nav>
+    <a class="cta" href="#contacto">Hablemos</a>
+    <button class="menu-btn" id="abrir" aria-label="Abrir menú" aria-expanded="false">
+      <svg width="26" height="16" viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 1h26M0 8h26M0 15h26"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="panel" id="panel" aria-hidden="true">
+  <button class="cerrar" id="cerrar" aria-label="Cerrar menú">×</button>
+  <nav>
+    <a href="#desarrollos">Desarrollos</a>
+    <a href="#obras">Dónde construimos</a>
+    <a href="#proceso">Cómo trabajamos</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <p>Ituzaingó 1080, Nueva Córdoba</p>
+</div>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="fondo"><picture><source media="(max-width: 760px)" srcset="img/hero-m.webp" /><img src="img/hero.webp" width="2400" height="1340" alt="Casa de hormigón visto y madera en las sierras de Córdoba, al atardecer" fetchpriority="high" /></picture></div>
+    <div class="cont ancho">
+      <p class="eti">Constructora y desarrollista · Córdoba</p>
+      <h1><span class="linea"><span>Construimos hoy</span></span><span class="linea"><span><em>pensando en mañana.</em></span></span></h1>
+      <div class="pie-hero">
+        <p>Más de 15 años proyectando y construyendo casas, complejos y obras. Desde hace cinco, todo lo que hacemos es sustentable.</p>
+        <p class="lugares-hero">Córdoba · Mendoza · Patagonia</p>
+        <a class="bajar" href="#manifiesto"><i></i>Conocenos</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec manifiesto" id="manifiesto">
+    <div class="ancho">
+      <div class="grid">
+        <p class="eti">Quiénes somos</p>
+        <p class="pinta">Una casa bien hecha se nota en lo que no se ve: cuánto gasta en invierno, cuánto mantenimiento pide y cómo envejece. Por eso construimos con materiales nobles, buena aislación y un diseño que aprovecha el sol. <em>Viví sustentable, viví mejor.</em></p>
+      </div>
+      <div class="tira">
+        <div class="up"><b>+15</b><span>años proyectando y construyendo</span></div>
+        <div class="up"><b>+5</b><span>años construyendo de forma sustentable</span></div>
+        <div class="up"><b>3</b><span>regiones: Córdoba, Mendoza y Patagonia</span></div>
+        <div class="up"><b>5 años</b><span>de financiación propia, sin bancos</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec consciente">
+    <div class="ancho grid">
+      <div class="marco revela"><img src="img/detalle.webp" width="1200" height="1490" alt="Detalle de listones de eucalipto junto a una pared de hormigón visto" loading="lazy" data-zoom /></div>
+      <div>
+        <p class="eti up">Construir consciente</p>
+        <h2 class="up">Menos gasto, <em>más casa.</em></h2>
+        <p class="bajada up">Cada decisión de la obra piensa en los próximos 30 años: lo que vas a pagar de luz y gas, lo que vas a tener que arreglar y cómo se va a ver.</p>
+        <ol class="pilares">
+          <li class="up"><h3>Eficiencia energética</h3><p>Aislación, orientación y aberturas pensadas para gastar menos en invierno y en verano.</p></li>
+          <li class="up"><h3>Bajo mantenimiento</h3><p>Materiales que envejecen bien: hormigón visto, madera de eucalipto y acero. Luz solar en los espacios comunes.</p></li>
+          <li class="up"><h3>Seguridad inteligente</h3><p>Monitoreo, portón y cerraduras que se manejan desde el celular.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec osc" id="desarrollos">
+    <div class="ancho">
+      <div class="des-cab">
+        <div><p class="eti up">Desarrollos</p><h2 class="up">Para vivir o <em>para invertir.</em></h2></div>
+        <p class="up">Complejos propios en las sierras, con unidades listas para habitar o en pozo, y financiación nuestra.</p>
+      </div>
+      <div class="desarrollos">
+        <article class="des up">
+          <div class="media"><img src="img/bialet.webp" width="1600" height="893" alt="Render nocturno de Altos de Bialet: casas de hormigón y madera entre pastizales" loading="lazy" data-zoom /></div>
+          <span class="estado verificar">En preventa</span>
+          <div class="info">
+            <p class="lugar">Bialet Massé · a metros del puente sobre el lago San Roque</p>
+            <h3>Altos de Bialet</h3>
+            <div class="ficha"><span>16 unidades</span><span>2 dormitorios</span><span>2 baños</span><span>Galería con asador</span><span>Cochera cubierta</span><span>Canal de nado</span></div>
+            <div class="pie-des"><span>Cuotas según avance de obra</span><a class="flecha" href="#contacto" data-interes="Altos de Bialet">Pedir información <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6h16M11 1l5 5-5 5"/></svg></a></div>
+          </div>
+        </article>
+        <article class="des up">
+          <div class="media"><video style="object-position: 50% 0" src="img/v-terrazas.mp4" poster="img/v-terrazas.jpg" muted loop playsinline preload="none" data-auto></video></div>
+          <span class="estado verificar">Entrega inmediata</span>
+          <div class="info">
+            <p class="lugar">Villa del Lago · Carlos Paz</p>
+            <h3>Terrazas II</h3>
+            <div class="ficha"><span>5 dúplex</span><span>3 dormitorios</span><span>125 m²</span><span>Vista a las Altas Cumbres</span></div>
+            <div class="pie-des"><span>A 50 metros del río</span><a class="flecha" href="#contacto" data-interes="Terrazas II">Pedir información <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6h16M11 1l5 5-5 5"/></svg></a></div>
+          </div>
+        </article>
+      </div>
+      <div class="financia up">
+        <p class="big">30 %</p>
+        <div><h3>Financiación propia, sin bancos.</h3><p>Una entrega mínima al empezar, cuotas según el avance de la obra y el 30 % restante en 5 años después de recibir la llave.</p></div>
+        <a class="boton" href="#contacto" data-interes="la financiación">Consultar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="obras">
+    <div class="ancho">
+      <div class="lugares-cab">
+        <div><p class="eti up">Dónde construimos</p><h2 class="up">De las sierras <em>a la cordillera.</em></h2></div>
+        <p class="up">Arrancamos en Córdoba y hoy tenemos obras en Mendoza y en la Patagonia. El mismo equipo y la misma forma de trabajar en cada lugar.</p>
+      </div>
+      <div class="lugares">
+        <div class="lugar">
+          <div class="marco revela"><img src="img/lugar-cordoba.webp" width="720" height="1100" alt="Obra frente a un lago en las sierras de Córdoba" loading="lazy" data-zoom /></div>
+          <h3>Córdoba <small class="verificar">Desde 2010</small></h3>
+          <ul>
+            <li>Carlos Paz Golf <span>Vivienda</span></li>
+            <li>Country Aquavista <span>Viviendas</span></li>
+            <li>Quebradas de Manantiales <span>Casa Rafina</span></li>
+            <li>Palacio Municipal <span>Obra pública</span></li>
+          </ul>
+        </div>
+        <div class="lugar">
+          <div class="marco revela"><img src="img/lugar-mendoza.webp" width="720" height="1100" alt="Vista aérea de un lago con la cordillera nevada en Mendoza" loading="lazy" data-zoom /></div>
+          <h3>Mendoza <small>Desde 2025</small></h3>
+          <ul>
+            <li>Chacras de Coria <span>Vivienda</span></li>
+            <li>Valle de Uco <span>En proyecto</span></li>
+          </ul>
+        </div>
+        <div class="lugar">
+          <div class="marco revela"><img src="img/lugar-patagonia.webp" width="720" height="1100" alt="Vista aérea de San Martín de los Andes y el lago Lácar" loading="lazy" data-zoom /></div>
+          <h3>Patagonia <small>Desde 2024</small></h3>
+          <ul>
+            <li>San Martín de los Andes <span>Viviendas</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec proceso" id="proceso">
+    <div class="fondo"><img src="img/interior.webp" width="1400" height="1738" alt="" loading="lazy" /></div>
+    <div class="ancho">
+      <p class="eti up">Cómo trabajamos</p>
+      <h2 class="up">Del terreno <em>a la llave,</em> con un solo equipo.</h2>
+      <div class="pasos">
+        <div class="paso up"><p class="n">01</p><h3>Terreno y proyecto</h3><p>Vemos el lote con vos y nuestras arquitectas diseñan la casa según el sol, las vistas y tu presupuesto.</p></div>
+        <div class="paso up"><p class="n">02</p><h3>Presupuesto claro</h3><p>Te pasamos el costo por etapas y la forma de pago antes de mover un ladrillo.</p></div>
+        <div class="paso up"><p class="n">03</p><h3>Obra a la vista</h3><p>Visitas cuando quieras y fotos del avance cada semana, estés donde estés.</p></div>
+        <div class="paso up"><p class="n">04</p><h3>Entrega y después</h3><p>Te damos la llave, los planos y una garantía por escrito. Seguimos atendiendo el teléfono.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec medida">
+    <div class="ancho grid">
+      <div>
+        <p class="eti up">Tu casa, a medida</p>
+        <h2 class="up">Proyectamos y construimos <em>en tu terreno.</em></h2>
+        <p class="bajada up">Si ya tenés el lote, o lo estás buscando, te acompañamos desde el primer boceto. Casas unifamiliares, casas de fin de semana y pequeños complejos para renta.</p>
+        <div class="lista up">
+          <p>Proyecto y dirección de obra</p>
+          <p>Construcción tradicional y en seco</p>
+          <p>Remodelaciones y locales</p>
+          <p>Obras corporativas</p>
+        </div>
+        <a class="boton oscuro up" href="#contacto" data-interes="construir en mi terreno">Contanos tu proyecto</a>
+      </div>
+      <div class="marco revela"><img src="img/casa-mendoza.webp" width="1200" height="1490" alt="Casa baja de hormigón y madera entre viñedos, con la cordillera de fondo" loading="lazy" data-zoom /></div>
+    </div>
+  </section>
+
+  <section class="sec osc">
+    <div class="ancho">
+      <div class="obra-cab">
+        <div><p class="eti up">En obra</p><h2 class="up">Así trabajamos, <em>todos los días.</em></h2></div>
+        <a class="ig up" href="https://www.instagram.com/elementosconstructora/" target="_blank" rel="noopener">Seguinos en Instagram <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6h16M11 1l5 5-5 5"/></svg></a>
+      </div>
+      <div class="reels">
+        <div class="reel up"><video src="img/v-taller.mp4" poster="img/v-taller.jpg" muted loop playsinline preload="none" data-auto></video><span>Taller</span></div>
+        <div class="reel up"><video src="img/v-lago.mp4" poster="img/v-lago.jpg" muted loop playsinline preload="none" data-auto></video><span>Obra frente al lago</span></div>
+        <div class="reel up"><video src="img/v-mendoza.mp4" poster="img/v-mendoza.jpg" muted loop playsinline preload="none" data-auto></video><span>Mendoza</span></div>
+        <div class="reel up"><video src="img/v-patagonia.mp4" poster="img/v-patagonia.jpg" muted loop playsinline preload="none" data-auto></video><span>San Martín de los Andes</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec respaldo" id="nosotros" style="padding-top: clamp(130px, 14vw, 220px)">
+    <div class="ancho grid">
+      <div class="marco revela"><img src="img/ceduc.webp" width="1170" height="1169" alt="El equipo de Elementos en un encuentro de CEDUC" loading="lazy" data-zoom /></div>
+      <div>
+        <p class="eti up">Respaldo</p>
+        <h2 class="up">Quince años <em>construyendo confianza.</em></h2>
+        <ul class="hitos">
+          <li class="up"><b>CEDUC y ADEC</b><span>2026</span><p>Desayuno de trabajo con el ministro de Producción de Córdoba.</p></li>
+          <li class="up"><b>Palacio Municipal de Córdoba</b><span>Obra pública</span><p>Remodelación y equipamiento de oficinas.</p></li>
+          <li class="up"><b>Casa FOA</b><span>2024</span><p>Presentes en la 40.ª edición de la muestra de arquitectura y diseño.</p></li>
+          <li class="up"><b>Revista Punto a Punto</b><span>2023</span><p>Nota sobre nuestra propuesta de viviendas sustentables.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec osc contacto" id="contacto">
+    <div class="ancho grid">
+      <div>
+        <p class="eti up">Contacto</p>
+        <h2 class="up">Hablemos de <em>tu proyecto.</em></h2>
+        <p class="bajada up">Contanos qué tenés en mente y te respondemos por WhatsApp, con alguien del equipo.</p>
+        <div class="datos-c up">
+          <a href="https://wa.me/5493513105007" target="_blank" rel="noopener">+54 9 351 310-5007 <span>WhatsApp</span></a>
+          <p>Ituzaingó 1080, Nueva Córdoba <span>Oficina</span></p>
+          <a href="https://www.instagram.com/elementosconstructora/" target="_blank" rel="noopener">@elementosconstructora <span>Instagram</span></a>
+        </div>
+      </div>
+      <form class="form up" id="form">
+        <fieldset>
+          <legend>¿Qué querés hacer?</legend>
+          <div class="chips">
+            <label><input type="radio" name="que" value="construir mi casa" checked /><span>Construir mi casa</span></label>
+            <label><input type="radio" name="que" value="comprar en un desarrollo" /><span>Comprar en un desarrollo</span></label>
+            <label><input type="radio" name="que" value="invertir" /><span>Invertir</span></label>
+            <label><input type="radio" name="que" value="una obra para mi empresa" /><span>Obra para mi empresa</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>¿Tenés terreno?</legend>
+          <div class="chips">
+            <label><input type="radio" name="lote" value="Ya tengo terreno" checked /><span>Sí</span></label>
+            <label><input type="radio" name="lote" value="Estoy buscando terreno" /><span>Lo estoy buscando</span></label>
+            <label><input type="radio" name="lote" value="No necesito terreno" /><span>No hace falta</span></label>
+          </div>
+        </fieldset>
+        <label class="campo"><span>Zona</span><input name="zona" placeholder="Ej.: Carlos Paz" autocomplete="address-level2" /></label>
+        <label class="campo"><span>Tu nombre</span><input name="nombre" placeholder="Nombre y apellido" autocomplete="name" /></label>
+        <button class="boton" type="submit">Enviar por WhatsApp</button>
+        <small>Se abre WhatsApp con tu consulta ya escrita.</small>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="ancho">
+    <p class="gigante" aria-label="Elementos">ELEM<span class="em-e" aria-hidden="true"></span>NTOS</p>
+    <div class="lema"><span>Constructora <b>|</b> Desarrollista</span><span>Construimos conscientes</span></div>
+    <div class="legal"><span>© 2026 Elementos Constructora · Córdoba, Argentina</span><span>Boceto de Lautaro Méndez</span></div>
+  </div>
+</footer>
+
+<script src="js/gsap.min.js" defer></script>
+<script src="js/ScrollTrigger.min.js" defer></script>
+<script src="js/lenis.min.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  if (location.search.includes('revisar')) document.body.classList.add('revisar');
+  const WA = '5493513105007';
+
+  /* Menú móvil */
+  const panel = $('#panel'), abrir = $('#abrir');
+  const menu = on => { panel.classList.toggle('abierto', on); panel.setAttribute('aria-hidden', !on); abrir.setAttribute('aria-expanded', on); };
+  abrir.addEventListener('click', () => menu(true));
+  $('#cerrar').addEventListener('click', () => menu(false));
+  $$('#panel a').forEach(a => a.addEventListener('click', () => menu(false)));
+
+  /* «Pedir información» deja elegida la opción en el formulario */
+  let interes = '';
+  $$('[data-interes]').forEach(a => a.addEventListener('click', () => {
+    interes = a.dataset.interes;
+    const v = interes === 'construir en mi terreno' ? 'construir mi casa' : 'comprar en un desarrollo';
+    const r = $(`#form input[name=que][value="${v}"]`); if (r) r.checked = true;
+    if (v === 'comprar en un desarrollo') { const n = $('#form input[value="No necesito terreno"]'); if (n) n.checked = true; }
+  }));
+
+  /* Formulario → WhatsApp con el mensaje armado */
+  $('#form').addEventListener('submit', e => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    let t = `Hola, soy ${f.get('nombre') || '…'}. Quiero ${f.get('que')}`;
+    if (interes && f.get('que') === 'comprar en un desarrollo') t += ` (${interes})`;
+    t += `. ${f.get('lote')}`;
+    if (f.get('zona')) t += `, en la zona de ${f.get('zona')}`;
+    t += '. Lo vi en la web.';
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(t)}`, '_blank', 'noopener');
+  });
+
+  /* Encabezado: sólido después de la portada, se esconde al bajar */
+  const cab = $('#cab'), av = $('.aviso'); let ult = 0;
+  const alScroll = y => {
+    cab.style.top = Math.max(0, av.offsetHeight - y) + 'px';
+    cab.classList.toggle('solido', y > innerHeight * .8);
+    cab.classList.toggle('oculto', y > ult && y > innerHeight && !panel.classList.contains('abierto'));
+    ult = y;
+  };
+
+  alScroll(scrollY); addEventListener('resize', () => alScroll(scrollY));
+
+  /* Videos: solo se reproducen cuando están a la vista */
+  const vids = $$('video[data-auto]');
+  const vio = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target;
+    if (e.isIntersecting) { if (v.preload === 'none') { v.preload = 'auto'; } v.muted = true; v.play().catch(() => {}); } else v.pause();
+  }), { rootMargin: '200px 0px' });
+  vids.forEach(v => vio.observe(v));
+
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (quieto || !window.gsap || !window.ScrollTrigger) { addEventListener('scroll', () => alScroll(scrollY), { passive: true }); return; }
+
+  gsap.registerPlugin(ScrollTrigger);
+  document.documentElement.classList.add('js');
+
+  /* Scroll suave */
+  if (window.Lenis && !location.search.includes('sinsuave')) {
+    const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+    lenis.on('scroll', e => { ScrollTrigger.update(); alScroll(e.scroll); });
+    gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+    $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const d = $(a.getAttribute('href')); if (!d) return;
+      e.preventDefault(); lenis.scrollTo(d, { offset: a.getAttribute('href') === '#inicio' ? 0 : -20 });
+    }));
+  } else addEventListener('scroll', () => alScroll(scrollY), { passive: true });
+
+  /* Portada */
+  gsap.from('.hero .fondo img', { scale: 1.18, duration: 2.6, ease: 'power3.out' });
+  gsap.from('.hero .linea > span', { yPercent: 110, duration: 1.4, ease: 'power4.out', stagger: .12, delay: .25 });
+  gsap.from(['.hero .eti', '.hero .pie-hero'], { opacity: 0, y: 20, duration: 1.2, ease: 'power3.out', stagger: .1, delay: .7, clearProps: 'transform' });
+  gsap.to('.hero .fondo', { yPercent: 14, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.hero .cont', { yPercent: -20, opacity: 0, ease: 'none', scrollTrigger: { trigger: '.hero', start: '30% top', end: 'bottom top', scrub: true } });
+
+  /* Frase que se pinta al scrollear */
+  $$('.pinta').forEach(p => {
+    const partir = nodo => [...nodo.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(w => {
+          if (!w) return;
+          if (/^\s+$/.test(w)) frag.append(w); else { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; frag.append(s); }
+        });
+        n.replaceWith(frag);
+      } else partir(n);
+    });
+    partir(p);
+    const ws = $$('.w', p);
+    ScrollTrigger.create({ trigger: p, start: 'top 78%', end: 'bottom 45%', scrub: true,
+      onUpdate: s => { const k = Math.round(s.progress * ws.length); ws.forEach((w, i) => w.classList.toggle('on', i < k)); } });
+  });
+
+  /* Entradas */
+  ScrollTrigger.batch('.up', { start: 'top 88%', once: true,
+    onEnter: els => gsap.from(els, { opacity: 0, y: 40, duration: 1.1, ease: 'power3.out', stagger: .08, clearProps: 'transform,opacity' }) });
+
+  /* Imágenes que se revelan desde abajo y se acercan */
+  $$('.revela').forEach(m => {
+    gsap.from(m, { clipPath: 'inset(100% 0% 0% 0%)', duration: 1.5, ease: 'power4.inOut', scrollTrigger: { trigger: m, start: 'top 85%', once: true } });
+  });
+  $$('[data-zoom]').forEach(img => {
+    gsap.fromTo(img, { scale: 1.16 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: img.closest('.marco, .des') || img, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  /* Fondo del proceso con parallax */
+  gsap.fromTo('.proceso .fondo', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.proceso', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+  /* Logo gigante del pie */
+  gsap.from('.pie .gigante', { yPercent: 40, opacity: 0, duration: 1.4, ease: 'power3.out', scrollTrigger: { trigger: '.pie', start: 'top 80%', once: true } });
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+});
+</script>
+<script src="/propuestas/_visto.js" data-p="elementos-constructora" data-n="Milton (Elementos Constructora)" data-e="boceto" defer></script>
+</body>
+</html>
