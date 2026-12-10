@@ -613,97 +613,192 @@ console.log('\n[4] Franja scramble');
   await page.close();
 }
 
-/* ── 5. Bento: zoom scrubbeado ─────────────────────────────────────────── */
-console.log('\n[5] Zoom del bento');
+/* ── 5. Trabajos: filas con tres capturas, cinta y contador ───────────── */
+console.log('\n[5] Trabajos');
 {
   const page = await open(1440, 900);
   await sleep(2400);
-
-  const enc = await page.evaluate(() =>
-    document.querySelector('#workStage').classList.contains('is-zoom'));
-  is(enc, 'en escritorio se enciende el zoom');
-
-  const st = await page.evaluate(() => {
-    const t = ScrollTrigger.getAll().find(x => x.pin && x.trigger.id === 'workStage');
-    return t ? { start: Math.round(t.start), end: Math.round(t.end) } : null;
+  await page.evaluate(async () => {
+    const imgs = [...document.querySelectorAll('.work img')];
+    imgs.forEach((i) => { i.loading = 'eager'; });
+    await Promise.all(imgs.map((i) => i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; })));
+    ScrollTrigger.refresh();
   });
-  is(!!st, 'el escenario queda pinneado', st ? `${st.start}→${st.end}px` : 'sin trigger');
+  await sleep(400);
 
-  const enP = async (f) => {
-    await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), st.start + (st.end - st.start) * f);
-    await sleep(1400);
-    return page.evaluate(() => {
-      const h = document.querySelector('.tile--hero').getBoundingClientRect();
-      return {
-        escala: +gsap.getProperty('#bento', 'scale').toFixed(2),
-        cubre: h.width >= window.innerWidth - 2 && h.height >= window.innerHeight - 2,
-        cap: +getComputedStyle(document.querySelector('#workCap')).opacity,
-        anillo: +getComputedStyle(document.querySelector('.tile:not(.tile--hero)')).opacity,
-      };
-    });
-  };
-
-  const centro = await page.evaluate(() => {
-    const h = document.querySelector('.tile--hero');
-    const todas = [...document.querySelectorAll('#bento .tile')];
-    return { img: !!h.querySelector('img'), pos: todas.indexOf(h) + 1,
-             n: h.querySelector('.card__n')?.textContent,
-             link: h.getAttribute('href') };
+  const d = await page.evaluate(() => {
+    const filas = [...document.querySelectorAll('.caso')];
+    return {
+      filas: filas.length,
+      caps: filas.map(f => f.querySelectorAll('.cap img').length),
+      rotas: [...document.querySelectorAll('.work img')].filter(i => !i.naturalWidth).map(i => i.getAttribute('src')),
+      sinAlt: [...document.querySelectorAll('.caso img')].filter(i => !i.alt.trim()).length,
+      afuera: filas.map(f => f.querySelector('.caps').href),
+      nums: filas.map(f => f.querySelector('.caso__n').textContent.trim()),
+      fin: document.querySelector('#finN').textContent.trim(),
+      aria: document.querySelector('.cinta').getAttribute('aria-label'),
+      cinta: document.querySelector('.cinta').getAttribute('href'),
+      pin: ScrollTrigger.getAll().some(t => t.pin && document.querySelector('.work').contains(t.trigger)),
+      ejemplo: /texto de ejemplo/i.test(document.querySelector('.work').textContent)
+    };
   });
-  is(!centro.img, 'la celda del centro NO es una captura de web');
-  is(centro.pos === 5, 'y está en la posición 5, que es donde el zoom entra', `posición ${centro.pos}`);
-  is(/portfolio/.test(centro.link), 'lleva al portfolio', centro.link);
-  /* El contador de la celda 5 está escrito a mano en el HTML, pero la verdad
-     la tiene el array de portfolio/portfolio.js. Se compara contra ese array y
-     no contra un número fijo: así el día que se agregue un proyecto, es este
-     chequeo el que avisa que hay que tocar el index — que es exactamente lo
-     que pasó cuando la home decía 26 y el portfolio ya tenía 34. */
-  const enPortfolio = TOTAL;
-  is(centro.n === String(enPortfolio),
-     'el contador de la celda 5 coincide con el portfolio',
-     `la home dice ${centro.n} y el portfolio tiene ${enPortfolio}`);
+  is(d.filas === 3, 'hay tres trabajos en fila', `${d.filas}`);
+  is(d.caps.every(n => n === 3), 'cada fila trae tres capturas', d.caps.join('/'));
+  is(d.rotas.length === 0, 'todas las imágenes de Trabajos cargan', d.rotas.slice(0, 3).join(', '));
+  is(d.sinAlt === 0, 'las capturas tienen texto alternativo');
+  is(d.afuera.every(h => /^https:\/\//.test(h)) && new Set(d.afuera).size === 3, 'cada fila lleva a su sitio');
+  is(!d.ejemplo, 'no queda ningún texto de ejemplo');
+  /* El total está escrito a mano en el HTML, pero la verdad la tiene el array
+     de portfolio/portfolio.js. Se compara contra ese array y no contra un
+     número fijo: el día que se agregue un proyecto, este chequeo avisa. */
+  is(d.fin === String(TOTAL), 'el contador coincide con el portfolio', `la home dice ${d.fin} y el portfolio tiene ${TOTAL}`);
+  is(d.nums.every(n => n.endsWith('/ ' + TOTAL)), 'y la numeración de las filas también', d.nums.join(' · '));
+  is(new RegExp('\\b' + TOTAL + '\\b').test(d.aria), 'y el nombre accesible de la cinta', d.aria);
+  is(/portfolio/.test(d.cinta), 'la cinta lleva al portfolio', d.cinta);
+  is(!d.pin, 'nada queda pinneado en Trabajos: se scrollea normal');
 
-  const a = await enP(0), b2 = await enP(.5), c = await enP(1);
-  is(a.escala === 1, 'arranca sin escalar', `escala ${a.escala}`);
-  is(b2.escala > a.escala && c.escala > b2.escala, 'la grilla crece con el scroll',
-     `${a.escala} → ${b2.escala} → ${c.escala}`);
-  is(c.escala >= 3, 'el zoom llega lejos', `escala final ${c.escala}`);
-  is(c.cubre, 'el panel del portfolio termina cubriendo la pantalla entera');
-  is(a.cap < .05 && c.cap > .9, 'la invitación al portfolio aparece recién al final',
-     `${a.cap} → ${c.cap}`);
-  is(c.anillo < .05, 'las piezas del anillo se apagan', `opacidad ${c.anillo}`);
+  /* cada captura viaja a su velocidad: el teléfono se corre respecto de la portada */
+  const fila = (f) => page.evaluate(async (f) => {
+    const el = document.querySelectorAll('.caso')[1];
+    const y0 = scrollY + el.getBoundingClientRect().top;
+    scrollTo({ top: y0 - innerHeight * (1 - f) + el.offsetHeight * f * 0, behavior: 'instant' });
+    await new Promise(r => setTimeout(r, 300));
+    const a = el.querySelector('.cap--a').getBoundingClientRect(), m = el.querySelector('.cap--m').getBoundingClientRect();
+    return Math.round(m.top - a.top);
+  }, f);
+  const d1 = await fila(.5), d2 = await fila(1.4);
+  is(Math.abs(d1 - d2) > 20, 'las capturas viajan a distinta velocidad', `desfase ${d1}px → ${d2}px`);
 
-  /* expoScale: el crecimiento tiene que ser progresivo, no lineal. Con ease
-     lineal la mitad estaría en (1+S)/2; acá tiene que estar bastante abajo. */
-  const lineal = (1 + c.escala) / 2;
-  is(b2.escala < lineal - .2, 'la curva es expoScale y no lineal',
-     `a mitad ${b2.escala}, lineal daría ${lineal.toFixed(2)}`);
+  /* la cinta: las dos filas se corren con el scroll, una para cada lado */
+  const cintaX = async (f) => page.evaluate(async (f) => {
+    const c = document.querySelector('.cinta');
+    const y0 = scrollY + c.getBoundingClientRect().top;
+    scrollTo({ top: y0 - innerHeight + (c.offsetHeight + innerHeight) * f, behavior: 'instant' });
+    await new Promise(r => setTimeout(r, 300));
+    return ['.cinta__f--a', '.cinta__f--b'].map(q => Math.round(gsap.getProperty(q, 'x')));
+  }, f);
+  const c1 = await cintaX(.2), c2 = await cintaX(.8);
+  is(c2[0] < c1[0] - 50 && c2[1] > c1[1] + 50, 'la cinta se corre con el scroll, una fila para cada lado',
+     `a: ${c1[0]}→${c2[0]}  b: ${c1[1]}→${c2[1]}`);
+
+  /* recorrer y verificar que nada de Trabajos quedó escondido */
+  const alto = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < alto; y += 450) {
+    await page.evaluate((y) => window.scrollTo({ top: y, behavior: 'instant' }), y);
+    await sleep(90);
+  }
+  await sleep(1800);
+  const esc = await page.evaluate(() => [...document.querySelectorAll('.caso__info > *, .cap, .work__intro, #finN')]
+    .filter(el => { const cs = getComputedStyle(el); return +cs.opacity < .95 || (cs.clipPath !== 'none' && !/inset\(0(px|%)?( 0(px|%)?)*\)/.test(cs.clipPath)); })
+    .map(el => el.className));
+  is(esc.length === 0, 'después de recorrer, texto y capturas quedan a la vista', esc.slice(0, 3).join(', '));
+  is(await page.evaluate((t) => document.querySelector('#finN').textContent === t, String(TOTAL)), 'el contador termina en ' + TOTAL);
+  is(page.__errs.length === 0, 'sin errores de consola', page.__errs.slice(0, 2).join(' | '));
   await page.close();
 
   const mob = await open(390, 844);
   await sleep(2000);
   const m = await mob.evaluate(() => ({
-    zoom: document.querySelector('#workStage').classList.contains('is-zoom'),
-    pinned: ScrollTrigger.getAll().some(x => x.pin && x.trigger.id === 'workStage'),
-    escala: gsap.getProperty('#bento', 'scale'),
-    cols: getComputedStyle(document.querySelector('#bento')).gridTemplateColumns.split(' ').length,
+    cols: getComputedStyle(document.querySelector('.caso')).gridTemplateColumns.split(' ').length,
+    ancho: Math.round(document.querySelector('.caps').getBoundingClientRect().width)
   }));
-  is(!m.zoom, 'en mobile NO se enciende el zoom');
-  is(!m.pinned, 'en mobile no queda nada pinneado');
-  is(m.escala === 1, 'y la grilla queda sin escalar', `escala ${m.escala}`);
-  is(m.cols === 1, 'a 390px la grilla queda en 1 columna', `${m.cols} columnas`);
+  is(m.cols === 1, 'a 390px la fila queda en una columna: texto arriba, capturas abajo', `${m.cols} columnas`);
+  is(m.ancho <= 390 && m.ancho > 300, 'y las capturas entran en el ancho', `${m.ancho}px`);
   await mob.close();
+}
 
-  /* la franja intermedia: 2 columnas entre 561 y 860 */
-  const tab = await open(780, 900);
-  await sleep(1800);
-  const t2 = await tab.evaluate(() => ({
-    cols: getComputedStyle(document.querySelector('#bento')).gridTemplateColumns.split(' ').length,
-    zoom: document.querySelector('#workStage').classList.contains('is-zoom'),
+/* ── 5c. Ambiente: color de fondo, tinta y figura que viaja ───────────── */
+console.log('\n[5c] Ambiente y figura');
+{
+  const page = await open(1440, 900);
+  await sleep(2400);
+  const en = (sel, f = .3) => page.evaluate(async (sel, f) => {
+    const el = document.querySelector(sel);
+    scrollTo({ top: scrollY + el.getBoundingClientRect().top - innerHeight * f, behavior: 'instant' });
+    await new Promise(r => setTimeout(r, 450));
+    const cs = getComputedStyle(document.documentElement);
+    const n = (v) => v.match(/\d+/g).map(Number);
+    const cv = document.querySelector('#viaje'), x = cv.getContext('2d');
+    const px = x.getImageData(0, 0, cv.width, cv.height).data;
+    let puntos = 0; for (let i = 3; i < px.length; i += 16) if (px[i] > 8) puntos++;
+    return { bg: n(cs.getPropertyValue('--bg')), ink: n(cs.getPropertyValue('--ink')), puntos };
+  }, sel, f);
+
+  const idea = await en('.mani'), svc = await en('#svcStage', 0), c1 = await en('.caso', .2);
+  const c2 = await en('.caso:nth-of-type(2)', .2), faq = await en('.faq', .1), ct = await en('.ct', .1);
+  const claro = (c) => c.bg[0] > 200 && c.ink[0] < 60, oscuro = (c) => c.bg[0] < 40 && c.ink[0] > 200;
+  is(claro(idea), '«La idea» va sobre fondo claro con tinta oscura', `fondo ${idea.bg} · tinta ${idea.ink}`);
+  is(oscuro(svc), 'Servicios vuelve a oscuro', `fondo ${svc.bg}`);
+  is(oscuro(c1) && oscuro(c2) && c1.bg.join() !== c2.bg.join(), 'cada fila de Trabajos tiene su tinte', `${c1.bg} · ${c2.bg}`);
+  is(claro(faq), 'Preguntas va sobre papel claro', `fondo ${faq.bg}`);
+  is(oscuro(ct), 'Contacto cierra en oscuro', `fondo ${ct.bg}`);
+  is(idea.puntos > 300 && c1.puntos > 300 && faq.puntos > 150, 'la figura de puntos está dibujada en cada tramo',
+     `${idea.puntos} / ${c1.puntos} / ${faq.puntos}`);
+  is(svc.puntos === 0, 'y no se dibuja mientras los paneles de Servicios la tapan');
+
+  /* el modo de falla que no se ve mirando una captura: a mitad de un cambio de
+     color, que el texto quede del mismo tono que el fondo */
+  const alto = await page.evaluate(() => document.documentElement.scrollHeight);
+  let peor = { r: 99 };
+  for (let y = 600; y < alto - 900; y += 140) {
+    const r = await page.evaluate(async (y) => {
+      scrollTo({ top: y, behavior: 'instant' });
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      const n = (v) => v.match(/[\d.]+/g).slice(0, 3).map(Number);
+      const L = (c) => { const [r, g, b] = c.map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+      const bg = L(n(getComputedStyle(document.documentElement).getPropertyValue('--bg')));
+      let peor = { r: 99 };
+      document.querySelectorAll('.mani__t, .mani__d, .svc__intro .shead__t, .svc__intro .shead__d, .faq__t, .faq__d, .qa__q, .qa__a, .ct__t, .ct__d, .caso__t, .caso__d, .work__intro .shead__t').forEach((el) => {
+        const b = el.getBoundingClientRect();
+        if (b.bottom < 80 || b.top > innerHeight) return;
+        const t = L(n(getComputedStyle(el).color));
+        const r = (Math.max(t, bg) + .05) / (Math.min(t, bg) + .05);
+        if (r < peor.r) peor = { r: +r.toFixed(2), el: el.className, y };
+      });
+      return peor;
+    }, y);
+    if (r.r < peor.r) peor = r;
+  }
+  is(peor.r >= 3, 'en ningún punto del recorrido el texto queda sin contraste contra el fondo',
+     `peor caso ${peor.r}:1 en .${peor.el} a ${peor.y}px`);
+
+  /* el pie tiene que quedar por encima de la capa de fondo */
+  await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await sleep(500);
+  const pie = await page.evaluate(() => {
+    const l = document.querySelector('.ft__lock').getBoundingClientRect();
+    const el = document.elementFromPoint(l.left + l.width / 2, l.top + l.height / 2);
+    return !!el && !!el.closest('.ft');
+  });
+  is(pie, 'el pie no queda tapado por la capa de fondo');
+
+  /* las palabras de «La idea» se encienden con el scroll */
+  const pal = async (f) => page.evaluate(async (f) => {
+    const el = document.querySelector('.mani__t');
+    scrollTo({ top: scrollY + el.getBoundingClientRect().top - innerHeight * f, behavior: 'instant' });
+    await new Promise(r => setTimeout(r, 350));
+    return [...el.querySelectorAll('.pal__i')].map(p => +getComputedStyle(p).opacity);
+  }, f);
+  const antes = await pal(.95), despues = await pal(.1);
+  is(antes.length >= 10 && antes[antes.length - 1] < .3 && despues.every(o => o > .95),
+     'las palabras de «La idea» arrancan apagadas y terminan todas encendidas',
+     `${antes.length} palabras · última ${antes[antes.length - 1]} → ${despues[despues.length - 1]}`);
+  is(page.__errs.length === 0, 'sin errores de consola', page.__errs.slice(0, 2).join(' | '));
+  await page.close();
+
+  /* con reduced-motion no hay ambiente: todo oscuro, todo legible, líneas dibujadas */
+  const rm = await open(1440, 900, { rm: true });
+  await sleep(900);
+  const q = await rm.evaluate(() => ({
+    faq: getComputedStyle(document.querySelector('.faq__t')).color,
+    bg: getComputedStyle(document.querySelector('.amb')).backgroundColor,
+    trazo: getComputedStyle(document.querySelector('.geo path')).strokeDashoffset,
+    op: [...document.querySelectorAll('.mani__t, .caso__info > *, .cap')].filter(e => +getComputedStyle(e).opacity < .95).length
   }));
-  is(t2.cols === 2, 'a 780px la grilla queda en 2 columnas', `${t2.cols} columnas`);
-  is(!t2.zoom, 'y a 780px tampoco se enciende el zoom');
-  await tab.close();
+  is(/237, 235, 232/.test(q.faq) && /10, 11, 13/.test(q.bg), 'con reduced-motion queda todo en oscuro y legible', `${q.faq} sobre ${q.bg}`);
+  is(parseFloat(q.trazo) === 0, 'y los dibujos de líneas ya están trazados');
+  is(q.op === 0, 'y nada queda escondido');
+  await rm.close();
 }
 
 /* ── 5b. Trama del pie ─────────────────────────────────────────────────── */
@@ -863,7 +958,7 @@ console.log('\n[9] Recursos y links');
   await sleep(1800);
   /* Se recorre la página de a tramos y no de un salto: `loading="lazy"` sólo
      dispara cuando la imagen se acerca al viewport, y saltando al final de
-     una las del bento nunca llegan a asomar. */
+     una las de Trabajos nunca llegan a asomar. */
   const alto = await page.evaluate(() => document.body.scrollHeight);
   for (let y = 0; y < alto; y += 500) {
     await page.evaluate((v) => window.scrollTo({ top: v, behavior: 'instant' }), y);
@@ -882,17 +977,20 @@ console.log('\n[9] Recursos y links');
   is(r.rotas.length === 0, `las ${r.total} imágenes cargan`, r.rotas.join(', '));
   is(r.anclas.length === 0, 'todos los anclajes internos apuntan a un id existente', r.anclas.join(', '));
   is(r.sinAlt === 0, 'ninguna imagen sin atributo alt');
-  /* 10 imágenes: 8 del anillo (lazy) + la destacada + la fija del hero.
-     La destacada NO es lazy a propósito: es la que el zoom lleva a pantalla
-     completa y tiene que estar decodificada antes de llegar. */
-  is(r.lazy === 8, 'sólo el anillo del bento es lazy', `${r.lazy} lazy de ${r.total}`);
+  /* Todo lo de Trabajos (capturas de las filas y miniaturas de la cinta)
+     es lazy: está lejos del primer pantallazo. Lo del hero no. */
+  const lz = await page.evaluate(() => ({
+    work: [...document.querySelectorAll('.work img')].filter(i => i.loading !== 'lazy').length,
+    hero: [...document.querySelectorAll('.hero img')].filter(i => i.loading === 'lazy').length
+  }));
+  is(lz.work === 0 && lz.hero === 0, 'las imágenes de Trabajos son lazy y las del hero no', `${r.lazy} lazy de ${r.total}`);
   is(page.__errs.length === 0, 'sin errores de consola', page.__errs.slice(0, 2).join(' | '));
   await page.close();
 }
 
 /* ── 10. Animaciones de mobile ─────────────────────────────────────────
    Abajo de 861px no hay slider ni zoom: en su lugar cada panel entra cuando
-   lo alcanzás y las celdas del bento suben escalonadas. Lo que se chequea acá
+   lo alcanzás y las filas de Trabajos entran al llegar. Lo que se chequea acá
    NO es que se vea lindo —eso se mira— sino el modo de falla que NO se ve al
    mirar: que algo quede escondido en opacity 0 esperando un disparo que nunca
    llegó, o que cruzar los 861px deje restos de la otra versión.
@@ -926,21 +1024,12 @@ console.log('\n[10] Animaciones de mobile');
   is(paso.some(m => { const [r, g] = m.color.match(/\d+/g).map(Number); return r > 200 && g < 200; }),
      'y pasa por el acento antes de asentarse');
 
-  /* El bento: las celdas se mueven y el contador se cuenta solo.
-
-     Se para la celda JUSTO antes de su disparador y recién ahí se cruza, de un
-     paso corto. Muestrear mientras se scrollea a saltos grandes hacía pasar la
-     ventana entera —la entrada dura .7s— entre dos muestras, y el chequeo
-     fallaba o no según cómo cayera el redondeo.
-
-     El destino sale del `start` que calculó el propio ScrollTrigger y no de
-     medir el rect a mano. Y antes de medir hay que estabilizar la página: las
-     8 imágenes del anillo son lazy, van cargando a medida que se baja y cada
-     una corre el disparador de la celda que estamos por cruzar. Sin esto el
-     destino se movía 250px abajo de los pies y la celda quedaba parada donde
-     ya no había nada que disparar. */
+  /* El contador del portfolio se cuenta solo cuando aparece. Se para justo
+     antes de su disparador y recién ahí se cruza, de un paso corto. Antes hay
+     que estabilizar la página: las imágenes son lazy y cada una que carga
+     corre el disparador. */
   await mob.evaluate(async () => {
-    const imgs = [...document.querySelectorAll('#bento img')];
+    const imgs = [...document.querySelectorAll('.work img')];
     imgs.forEach((i) => { i.loading = 'eager'; });
     await Promise.all(imgs.map((i) => i.complete ? null
       : new Promise((r) => { i.onload = i.onerror = r; })));
@@ -948,27 +1037,19 @@ console.log('\n[10] Animaciones de mobile');
   });
   await sleep(400);
   await mob.evaluate(() => {
-    const h = document.querySelector('.tile--hero');
-    const st = ScrollTrigger.getAll().find(t => t.trigger === h);
+    const n = document.querySelector('#finN');
+    const st = ScrollTrigger.getAll().find(t => t.trigger === n);
     window.scrollTo({ top: st.start - 40, behavior: 'instant' });
   });
   await sleep(500);
-  /* cruza el disparador y nada más */
   await mob.evaluate(() => window.scrollBy({ top: 60, behavior: 'instant' }));
-  const bento = [];
+  const cuenta = [];
   for (let i = 0; i < 14; i++) {
-    bento.push(await mob.evaluate(() => ({
-      op: +getComputedStyle(document.querySelector('.tile--hero')).opacity,
-      n: +document.querySelector('.card__n').textContent
-    })));
+    cuenta.push(await mob.evaluate(() => +document.querySelector('#finN').textContent));
     await sleep(55);
   }
-  is(bento.some(x => x.op < .95), 'las celdas del bento entran animadas');
-  is(bento.some(x => x.n < TOTAL && x.n > 0), 'el contador se cuenta solo',
-     'valores ' + [...new Set(bento.map(x => x.n))].join('/'));
-  /* el reinicio a cero SÓLO puede pasar con la celda todavía transparente: si
-     no, el visitante lee el total y lo ve volver a cero de golpe */
-  is(!bento.some(x => x.op > .9 && x.n < 5), 'y el reinicio a cero no se llega a ver');
+  is(cuenta.some(n => n < TOTAL && n > 0), 'el contador se cuenta solo',
+     'valores ' + [...new Set(cuenta)].join('/'));
 
   /* recorrer toda la página y verificar que NADA quedó escondido */
   const alto = await mob.evaluate(() => document.documentElement.scrollHeight);
@@ -978,12 +1059,12 @@ console.log('\n[10] Animaciones de mobile');
   }
   await sleep(1500);
   const invisibles = await mob.evaluate(() => [...document.querySelectorAll(
-    '.panel__t .c, .panel__path, .panel__d, .panel__cols, #bento .tile, .work__intro, .svc__intro')]
+    '.panel__t .c, .panel__path, .panel__d, .panel__cols, .caso__info > *, .cap, .work__intro, .svc__intro')]
     .filter(el => +getComputedStyle(el).opacity < .95 || getComputedStyle(el).visibility === 'hidden')
     .map(el => el.className));
   is(invisibles.length === 0, 'nada queda invisible después de recorrer la página',
      invisibles.slice(0, 3).join(', '));
-  is(await mob.evaluate((t) => document.querySelector('.card__n').textContent === t, String(TOTAL)),
+  is(await mob.evaluate((t) => document.querySelector('#finN').textContent === t, String(TOTAL)),
      'el contador termina en ' + TOTAL);
   is(mob.__errs.length === 0, 'sin errores de consola en mobile', mob.__errs.slice(0, 2).join(' | '));
   await mob.close();
@@ -997,22 +1078,21 @@ console.log('\n[10] Animaciones de mobile');
   await sleep(1700);
   const aEscritorio = await cruce.evaluate(() => ({
     slider: document.querySelector('#svcStage').classList.contains('is-slider'),
-    zoom: document.querySelector('#workStage').classList.contains('is-zoom')
+    cols: getComputedStyle(document.querySelector('.caso')).gridTemplateColumns.split(' ').length
   }));
-  is(aEscritorio.slider && aEscritorio.zoom, 'al pasar a 1440 se encienden el slider y el zoom');
+  is(aEscritorio.slider && aEscritorio.cols === 2, 'al pasar a 1440 se enciende el slider y las filas pasan a dos columnas');
 
   await cruce.setViewport({ width: 390, height: 844 });
   await sleep(1700);
   const deVuelta = await cruce.evaluate(() => ({
     slider: document.querySelector('#svcStage').classList.contains('is-slider'),
-    zoom: document.querySelector('#workStage').classList.contains('is-zoom'),
-    escala: gsap.getProperty('#bento', 'scale'),
-    n: document.querySelector('.card__n').textContent,
-    escondidos: [...document.querySelectorAll('.panel__t .c, #bento .tile')]
+    cols: getComputedStyle(document.querySelector('.caso')).gridTemplateColumns.split(' ').length,
+    n: document.querySelector('#finN').textContent,
+    escondidos: [...document.querySelectorAll('.panel__t .c, .caso__info > *, .cap')]
       .filter(el => +getComputedStyle(el).opacity < .95).length
   }));
-  is(!deVuelta.slider && !deVuelta.zoom && deVuelta.escala === 1,
-     'y al volver a 390 se apagan sin dejar la grilla escalada', 'escala ' + deVuelta.escala);
+  is(!deVuelta.slider && deVuelta.cols === 1,
+     'y al volver a 390 se apaga y las filas vuelven a una columna', deVuelta.cols + ' columnas');
   is(deVuelta.escondidos === 0, 'el cruce no deja nada escondido', deVuelta.escondidos + ' escondidos');
   is(deVuelta.n === String(TOTAL), 'ni el contador a medio camino', 'quedó en ' + deVuelta.n);
   is(cruce.__errs.length === 0, 'y sin errores al cruzar', cruce.__errs.slice(0, 2).join(' | '));

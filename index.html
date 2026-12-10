@@ -272,6 +272,39 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════════════
+     EL AMBIENTE — una capa pegada a la pantalla que hace de fondo de todo lo
+     que sigue. El color sale de --bg, que el JS va cambiando según la sección
+     (data-amb), y adentro vive la figura de puntos que viaja y se transforma
+     de sección en sección (data-fig). Las secciones van transparentes encima.
+     ═══════════════════════════════════════════════════════════════════════ -->
+<div class="amb" aria-hidden="true"><canvas class="amb__fig" id="viaje"></canvas></div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     LA IDEA — el único tramo claro de arriba. Las palabras se encienden de a
+     una con el scroll.
+     ═══════════════════════════════════════════════════════════════════════ -->
+<section class="mani" id="idea" data-amb="hueso" data-amb-antes data-fig="platon" data-fig-pos="izq">
+  <div class="wrap mani__in">
+    <p class="eyebrow">[ La idea ]</p>
+    <h2 class="mani__t" data-palabras>
+      <span class="ln">Un sitio lindo no sirve</span>
+      <span class="ln">de nada si el que entra</span>
+      <span class="ln"><em>no te escribe.</em></span>
+    </h2>
+    <p class="mani__d">
+      Por eso cada sitio lo pienso al revés: primero qué tiene que hacer el que
+      entra, después cómo se ve. Rápido de cargar, claro de leer y con el
+      WhatsApp siempre a un toque.
+    </p>
+    <ul class="mani__tres">
+      <li>Lo diseño.</li>
+      <li>Lo programo.</li>
+      <li>Lo publico.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
      3. SERVICIOS — slider a pantalla completa.
 
         Cada servicio es un panel de 100svh. Al scrollear, el panel actual sube
@@ -289,11 +322,11 @@
         Abajo de 861px no hay pin ni animación: los paneles se apilan y se
         leen scrolleando normal.
      ═══════════════════════════════════════════════════════════════════════ -->
-<section class="svc" id="servicios">
+<section class="svc" id="servicios" data-amb="noche">
 
   <div class="wrap svc__intro">
     <p class="eyebrow">[ Servicios ]</p>
-    <h2 class="shead__t">Tres formas de empezar.</h2>
+    <h2 class="shead__t" data-sube>Tres formas de empezar.</h2>
     <p class="shead__d">
       No hay precio de lista porque no hay dos proyectos iguales. Contame qué
       necesitás y te paso un número cerrado, sin vueltas.
@@ -305,6 +338,7 @@
 
       <article class="panel panel--a">
         <div class="panel__outer"><div class="panel__inner">
+          <svg class="geo" viewBox="0 0 400 400" aria-hidden="true"><path pathLength="1" d="M30 380V210A170 170 0 0 1 370 210V380"/><path pathLength="1" d="M88 336V224A112 112 0 0 1 312 224V336"/><path pathLength="1" d="M129 305V233A71 71 0 0 1 271 233V305"/><path pathLength="1" d="M156 284V240A44 44 0 0 1 244 240V284"/><path pathLength="1" d="M30 380L156 284M370 380L244 284M88 336H312M129 305H271M156 284H244"/></svg>
           <span class="panel__mark" aria-hidden="true">/landing</span>
           <div class="wrap panel__body">
             <p class="panel__path">/landing</p>
@@ -332,6 +366,7 @@
 
       <article class="panel panel--b">
         <div class="panel__outer"><div class="panel__inner">
+          <svg class="geo" viewBox="0 0 400 400" aria-hidden="true"><path pathLength="1" d="M34 97H366V302H34Z"/><path pathLength="1" d="M239 97V302M239 224H366M288 224V302M239 253H288M268 224V253"/><path pathLength="1" d="M34 302A205 205 0 0 1 239 97A127 127 0 0 1 366 224A78 78 0 0 1 288 302A49 49 0 0 1 239 253A29 29 0 0 1 268 224"/></svg>
           <span class="panel__mark" aria-hidden="true">/institucional</span>
           <div class="wrap panel__body">
             <p class="panel__path">/institucional</p>
@@ -359,6 +394,7 @@
 
       <article class="panel panel--c">
         <div class="panel__outer"><div class="panel__inner">
+          <svg class="geo" viewBox="0 0 400 400" aria-hidden="true"><path pathLength="1" d="M350 190A150 150 0 1 1 50 190A150 150 0 1 1 350 190"/><path pathLength="1" d="M77 94H323V340H77Z"/><path pathLength="1" d="M77 94L323 340M323 94L77 340M200 40V340M50 190H350"/></svg>
           <span class="panel__mark" aria-hidden="true">/a-medida</span>
           <div class="wrap panel__body">
             <p class="panel__path">/a-medida</p>
@@ -403,94 +439,99 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════════════════
-     4. TRABAJOS — bento con zoom scrubbeado.
+     4. TRABAJOS — una fila por trabajo: a la izquierda qué es, a la derecha
+        tres capturas del sitio (portada, una sección de adentro y el
+        teléfono) que entran una detrás de otra y viajan cada una a su ritmo.
+        Detrás del texto pasa la figura de puntos, que cambia en cada fila, y
+        el fondo cambia de tinte de una a la otra.
 
-        La grilla es 3×3 y escala en bloque hasta que la celda del CENTRO
-        ocupa la pantalla entera. Por eso tiene que ser simétrica: el origen
-        del transform es 50% 50%, que es exactamente el centro de la celda 5.
-        Si movés una celda o cambiás el número de columnas, se rompe.
+        PARA CAMBIAR UN TRABAJO: tres capturas en assets/work/casos/
+        (nombre-a.webp 1280×800, nombre-b.webp 960×600, nombre-m.webp 420×909)
+        y los textos de su <article>. Los textos describen lo que el sitio
+        tiene publicado: no poner cifras ni resultados que no estén a la vista.
 
-        PARA CAMBIAR UNA PIEZA: guardá la captura en assets/work/ y cambiá
-        src, alt y los dos textos del <span>. Las del anillo van a 900px de
-        ancho; la del centro a 1920, porque es la única que se ve grande.
-
-        Abajo de 861px no hay zoom ni pin: queda una grilla de 2 columnas que
-        se scrollea normal.
+        Abajo, la cinta: miniaturas de otros trabajos que se corren con el
+        scroll, y la invitación al portfolio.
      ═══════════════════════════════════════════════════════════════════════ -->
 <section class="work" id="trabajos">
 
   <div class="wrap work__intro">
     <p class="eyebrow">[ Trabajos ]</p>
-    <h2 class="shead__t">Algunos de los últimos.</h2>
+    <h2 class="shead__t" data-sube>Algunos de los últimos.</h2>
   </div>
 
-  <div class="work__stage" id="workStage">
-    <div class="bento" id="bento">
-
-      <a class="tile" href="/portfolio/">
-        <img src="assets/work/place-vendome.webp" alt="Sitio de Place Vendôme" loading="lazy" decoding="async">
-        <span class="tile__cap"><b>Place Vendôme</b><i>Desarrollos inmobiliarios</i></span>
-      </a>
-
-      <a class="tile" href="/portfolio/">
-        <img src="assets/work/house-in-baires.webp" alt="Sitio de House in Baires" loading="lazy" decoding="async">
-        <span class="tile__cap"><b>House in Baires</b><i>Alquileres temporales</i></span>
-      </a>
-
-      <a class="tile" href="/portfolio/">
-        <img src="assets/work/adequate.webp" alt="Sitio de Adequate" loading="lazy" decoding="async">
-        <span class="tile__cap"><b>Adequate</b><i>Fintech B2B</i></span>
-      </a>
-
-      <a class="tile" href="/portfolio/">
-        <img src="assets/work/liliana-donato.webp" alt="Sitio de Liliana Donato" loading="lazy" decoding="async">
-        <span class="tile__cap"><b>Liliana Donato</b><i>Portfolio de artista</i></span>
-      </a>
-
-      <!-- LA CELDA 5 NO ES UN TRABAJO: es la invitación al portfolio.
-           Una captura de web ampliada 4x no le dice nada a nadie; esto sí.
-           Todo el panel es el link, así que a pantalla completa se puede
-           clickear en cualquier lado. -->
-      <a class="tile tile--hero" href="/portfolio/">
-        <span class="card">
-          <span class="card__k">/portfolio</span>
-          <span class="card__n">49</span>
-          <span class="card__d">proyectos publicados</span>
-        </span>
-      </a>
-
-      <a class="tile" href="/portfolio/">
-        <img src="assets/work/tr3.webp" alt="Sitio de TR3 Turismo" loading="lazy" decoding="async">
-        <span class="tile__cap"><b>TR3 Turismo</b><i>Excursiones · pagos online</i></span>
-      </a>
-
-      <a class="tile" href="/portfolio/">
-        <img src="assets/work/barba.webp" alt="Sitio de Grupo Barba" loading="lazy" decoding="async">
-        <span class="tile__cap"><b>Grupo Barba</b><i>E-commerce mayorista</i></span>
-      </a>
-
-      <a class="tile" href="/portfolio/">
-        <img src="assets/work/jorgeribak.webp" alt="Sitio de Jorge Ribak" loading="lazy" decoding="async">
-        <span class="tile__cap"><b>Jorge Ribak</b><i>Sitio para mago</i></span>
-      </a>
-
-      <a class="tile" href="/portfolio/">
-        <img src="assets/work/bacity.webp" alt="Sitio de Transfer BA City" loading="lazy" decoding="async">
-        <span class="tile__cap"><b>Transfer BA City</b><i>Turismo receptivo</i></span>
-      </a>
-
+  <article class="caso" data-amb="azul" data-fig="apolo" data-fig-pos="fila">
+    <div class="caso__info">
+      <p class="caso__n">01 / 49</p>
+      <h3 class="caso__t">Place Vendôme</h3>
+      <dl class="caso__meta">
+        <div><dt>Rubro</dt><dd>Desarrollos inmobiliarios</dd></div>
+        <div><dt>Tipo</dt><dd>Sitio de un edificio</dd></div>
+      </dl>
+      <p class="caso__d">Un edificio en Liniers contado en una sola página: galería, amenities, tipologías y terminaciones, con la consulta por WhatsApp a un toque.</p>
+      <p class="caso__go">
+        <a href="https://placevendome.com.ar/" target="_blank" rel="noopener">Visitar el sitio</a>
+        <a href="/portfolio/">Ver el portfolio</a>
+      </p>
     </div>
+    <a class="caps" href="https://placevendome.com.ar/" target="_blank" rel="noopener" aria-label="Visitar el sitio de Place Vendôme">
+      <span class="cap cap--a"><img src="assets/work/casos/place-vendome-a.webp" alt="Portada del sitio de Place Vendôme" width="1280" height="800" loading="lazy" decoding="async"></span>
+      <span class="cap cap--b"><img src="assets/work/casos/place-vendome-b.webp" alt="Una sección interior del sitio de Place Vendôme" width="960" height="600" loading="lazy" decoding="async"></span>
+      <span class="cap cap--m"><img src="assets/work/casos/place-vendome-m.webp" alt="El sitio de Place Vendôme en el teléfono" width="420" height="909" loading="lazy" decoding="async"></span>
+    </a>
+  </article>
 
-    <!-- La invitación entra recién cuando el panel llena la pantalla. Va acá
-         y no adentro de la grilla porque adentro se escalaría 4x junto con
-         todo lo demás; así se dibuja a su tamaño real y queda nítida. -->
-    <div class="work__cap" id="workCap" aria-hidden="true">
-      <p class="eyebrow"><i class="dot"></i>Portfolio</p>
-      <p class="work__cap-t">Cuarenta y nueve proyectos,<br>todos publicados.</p>
-      <p class="work__cap-d">Inmobiliarias, turismo, e-commerce, estudios, artistas.</p>
-      <span class="work__cap-cta">Ver el portfolio completo</span>
+  <article class="caso" data-amb="tierra" data-fig="cariatide" data-fig-pos="fila">
+    <div class="caso__info">
+      <p class="caso__n">02 / 49</p>
+      <h3 class="caso__t">House in Baires</h3>
+      <dl class="caso__meta">
+        <div><dt>Rubro</dt><dd>Alquileres temporales</dd></div>
+        <div><dt>Tipo</dt><dd>Catálogo con reserva</dd></div>
+      </dl>
+      <p class="caso__d">Departamentos para alquilar por unas noches o por varios meses en Buenos Aires. Cada uno con sus fotos y la reserva directa por WhatsApp.</p>
+      <p class="caso__go">
+        <a href="https://www.houseinbaires.com.ar/" target="_blank" rel="noopener">Visitar el sitio</a>
+        <a href="/portfolio/">Ver el portfolio</a>
+      </p>
     </div>
-  </div>
+    <a class="caps" href="https://www.houseinbaires.com.ar/" target="_blank" rel="noopener" aria-label="Visitar el sitio de House in Baires">
+      <span class="cap cap--a"><img src="assets/work/casos/house-in-baires-a.webp" alt="Portada del sitio de House in Baires" width="1280" height="800" loading="lazy" decoding="async"></span>
+      <span class="cap cap--b"><img src="assets/work/casos/house-in-baires-b.webp" alt="Una sección interior del sitio de House in Baires" width="960" height="600" loading="lazy" decoding="async"></span>
+      <span class="cap cap--m"><img src="assets/work/casos/house-in-baires-m.webp" alt="El sitio de House in Baires en el teléfono" width="420" height="909" loading="lazy" decoding="async"></span>
+    </a>
+  </article>
+
+  <article class="caso" data-amb="musgo" data-fig="atenea" data-fig-pos="fila">
+    <div class="caso__info">
+      <p class="caso__n">03 / 49</p>
+      <h3 class="caso__t">TR3 Turismo</h3>
+      <dl class="caso__meta">
+        <div><dt>Rubro</dt><dd>Turismo</dd></div>
+        <div><dt>Tipo</dt><dd>Dos negocios, una entrada</dd></div>
+      </dl>
+      <p class="caso__d">Una hostería en Villa Carlos Paz y una empresa de traslados a festivales y eventos, cada una con su mitad de la portada.</p>
+      <p class="caso__go">
+        <a href="https://www.tr3viajesyturismo.com/" target="_blank" rel="noopener">Visitar el sitio</a>
+        <a href="/portfolio/">Ver el portfolio</a>
+      </p>
+    </div>
+    <a class="caps" href="https://www.tr3viajesyturismo.com/" target="_blank" rel="noopener" aria-label="Visitar el sitio de TR3 Turismo">
+      <span class="cap cap--a"><img src="assets/work/casos/tr3-a.webp" alt="Portada del sitio de TR3 Turismo" width="1280" height="800" loading="lazy" decoding="async"></span>
+      <span class="cap cap--b"><img src="assets/work/casos/tr3-b.webp" alt="Una sección interior del sitio de TR3 Turismo" width="960" height="600" loading="lazy" decoding="async"></span>
+      <span class="cap cap--m"><img src="assets/work/casos/tr3-m.webp" alt="El sitio de TR3 Turismo en el teléfono" width="420" height="909" loading="lazy" decoding="async"></span>
+    </a>
+  </article>
+
+  <a class="cinta" href="/portfolio/" data-amb="noche" aria-label="Ver el portfolio completo: 49 proyectos publicados">
+    <div class="cinta__f cinta__f--a"><img src="assets/work/cinta/adequate.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><img src="assets/work/cinta/liliana-donato.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><img src="assets/work/cinta/barba.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><img src="assets/work/cinta/jorgeribak.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><img src="assets/work/cinta/bacity.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><img src="assets/work/cinta/fosque.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><img src="assets/work/cinta/santabarrica.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
+    <div class="cinta__f cinta__f--b"><img src="assets/work/cinta/magicdoor.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><img src="assets/work/cinta/physiomove.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><img src="assets/work/cinta/lga.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><img src="assets/work/cinta/yerba-latina.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><img src="assets/work/cinta/jaque-empanadas.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><img src="assets/work/cinta/centenaria.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><img src="assets/work/cinta/claudio-benitez.webp" alt="" width="640" height="400" loading="lazy" decoding="async"></div>
+    <span class="fin">
+      <span class="fin__n" id="finN">49</span>
+      <span class="fin__d">proyectos publicados</span>
+      <span class="fin__cta">Ver el portfolio completo</span>
+    </span>
+  </a>
 
 </section>
 
@@ -504,12 +545,12 @@
         Va antes de contacto a propósito: son las objeciones que aparecen
         justo antes de escribir.
      ═══════════════════════════════════════════════════════════════════════ -->
-<section class="section faq" id="preguntas">
+<section class="section faq" id="preguntas" data-amb="papel" data-fig="escritor" data-fig-pos="izq-abajo">
   <div class="wrap faq__grid">
 
     <div class="faq__head">
       <p class="eyebrow"><i class="dot"></i>Preguntas</p>
-      <h2 class="faq__t">Lo que me<br>preguntan antes.</h2>
+      <h2 class="faq__t" data-sube>Lo que me<br>preguntan antes.</h2>
       <p class="faq__d">
         Si falta la tuya, escribime y te la contesto el mismo día.
       </p>
@@ -596,12 +637,12 @@
         Las dos vías terminan en el mismo lugar: no hay servicio de terceros
         ni clave que cargar en ningún lado.
      ═══════════════════════════════════════════════════════════════════════ -->
-<section class="section ct" id="contacto">
+<section class="section ct" id="contacto" data-amb="noche" data-fig="platon" data-fig-pos="der-tenue">
   <div class="wrap ct__grid">
 
     <div class="ct__left">
       <p class="eyebrow">[ Contacto ]</p>
-      <h2 class="ct__t">Contame qué necesitás.</h2>
+      <h2 class="ct__t" data-sube>Contame qué necesitás.</h2>
       <p class="ct__d">
         Si me escribís por WhatsApp te contesto el mismo día. Decime qué querés
         hacer y para cuándo, y te digo si me da el tiempo y cuánto sale.
@@ -683,6 +724,9 @@
 
 </main>
 
+<!-- pastilla que sigue al cursor sobre las capturas de Trabajos -->
+<div class="pill" id="pill" aria-hidden="true">Ver el sitio</div>
+
 <!-- ═══════════════════════════════════════════════════════════════════════
      FOOTER — cierra con el mismo bloque tipográfico del preloader.
      ═══════════════════════════════════════════════════════════════════════ -->
@@ -714,10 +758,8 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrambleTextPlugin.min.js"></script>
-<!-- EasePack trae expoScale, que es lo que hace que el zoom del bento se
-     perciba parejo en vez de acelerando -->
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/EasePack.min.js"></script>
 <script src="assets/arte.js"></script>
+<script src="assets/figs.js"></script>
 <script src="js/main.js"></script>
 <!-- Píxel de Meta. El ID vive adentro del archivo, no acá: es la misma hoja
      para las dos páginas. Con defer para no pelearle el ancho de banda al

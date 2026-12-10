@@ -402,6 +402,7 @@ function servicesSlider() {
       if (i === activo) return;
       activo = i;
       marcar(i);
+      paneles.forEach((p, k) => p.classList.toggle('is-on', k === i));
       entradas[i].restart();
     };
 
@@ -459,8 +460,17 @@ function servicesSlider() {
     /* Al cruzar a mobile se apaga todo y el contenido vuelve a su estado
        normal. El clearProps es imprescindible: sin él los paneles quedarían
        apilados pero con las letras en opacity 0, o sea invisibles. */
+    /* los dibujos de líneas se corren apenas con el mouse */
+    const alMover = (ev) => {
+      stage.style.setProperty('--mx', (ev.clientX / innerWidth - .5).toFixed(3));
+      stage.style.setProperty('--my', (ev.clientY / innerHeight - .5).toFixed(3));
+    };
+    if (FINE) stage.addEventListener('mousemove', alMover, { passive: true });
+
     return () => {
       stage.classList.remove('is-slider');
+      stage.removeEventListener('mousemove', alMover);
+      paneles.forEach((p) => p.classList.remove('is-on'));
       entradas.forEach((e) => e.kill());
       gsap.set([...letras.flat(), ...restos.flat()], { clearProps: 'all' });
       marcar(0);
@@ -495,6 +505,7 @@ function servicesSlider() {
            llega nunca. Construida en el onEnter, lo peor que puede pasar es
            que no se anime — el texto ya está en pantalla. */
         onEnter: () => {
+          p.classList.add('is-on');
           const tl = gsap.timeline({
             /* el clearProps devuelve el color al del CSS y saca los transform
                inline, que si no le ganan a cualquier cosa que venga después */
@@ -520,6 +531,7 @@ function servicesSlider() {
     });
 
     return () => {
+      paneles.forEach((p) => p.classList.remove('is-on'));
       disparos.forEach((t) => t.kill());
       vivas.forEach((t) => t.kill());
       gsap.set([...letras.flat(), ...restos.flat(), ...$$('.panel__path', stage)],
@@ -529,144 +541,400 @@ function servicesSlider() {
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   TRABAJOS — bento con zoom scrubbeado
-
-   La grilla entera escala desde su centro hasta que la celda del medio ocupa
-   la pantalla. Las de alrededor se van de cuadro solas, no hay que moverlas
-   una por una.
-
-   La clave es la curva: con un ease lineal un zoom se percibe acelerando cada
-   vez más, porque lo que el ojo registra es el cambio RELATIVO de tamaño y no
-   el absoluto. `expoScale` compensa eso y el acercamiento se siente parejo de
-   punta a punta. Es la diferencia entre que parezca un efecto y que parezca
-   una cámara.
+   AMBIENTE — el color de fondo cambia de sección en sección
+   Cada sección con data-amb trae su color. Mientras su borde de arriba cruza
+   la pantalla, --bg pasa del color anterior al suyo. El texto de los tramos
+   que pueden quedar sobre fondo claro usa --ink y --ink-2, que cambian de
+   clara a oscura cuando el fondo cruza el gris medio: nunca queda claro
+   sobre claro ni oscuro sobre oscuro.
+   Sin JS o con reduced-motion las variables quedan en su valor oscuro.
    ══════════════════════════════════════════════════════════════════════════ */
-function bento() {
-  const stage = $('#workStage');
-  const grid  = $('#bento');
-  const hero  = $('.tile--hero', grid || document);
-  const cap   = $('#workCap');
-  if (!stage || !grid || !hero) return;
+const OSCURO = { ink: [237, 235, 232], ink2: [125, 132, 145], rule: [25, 28, 35] };
+const CLARO  = { ink: [10, 11, 13],    ink2: [78, 82, 90],    rule: [203, 198, 189] };
+const AMB = {
+  noche:  { bg: [10, 11, 13],    ...OSCURO },
+  azul:   { bg: [11, 15, 30],    ...OSCURO },
+  tierra: { bg: [27, 16, 13],    ...OSCURO },
+  musgo:  { bg: [12, 22, 20],    ...OSCURO },
+  hueso:  { bg: [237, 235, 232], ...CLARO },
+  papel:  { bg: [231, 226, 216], ...CLARO }
+};
+/* lo que el resto del JS necesita saber del ambiente en este cuadro */
+const ambiente = { ink: OSCURO.ink.slice(), cambio: true };
 
-  const anillo = $$('.tile:not(.tile--hero)', grid);
+const entre01 = (v) => Math.max(0, Math.min(1, v));
+const suave   = (t) => t * t * (3 - 2 * t);
 
-  const mm = gsap.matchMedia();
+function ambienteColor() {
+  const tramos = $$('[data-amb]').filter((el) => AMB[el.dataset.amb]);
+  if (!tramos.length) return;
+  const raiz = document.documentElement.style;
+  const CLAVES = ['bg', 'ink', 'ink2', 'rule'];
+  const VARS   = { bg: '--bg', ink: '--ink', ink2: '--ink-2', rule: '--rule' };
+  let puesto = '';
 
-  mm.add('(min-width: 861px)', () => {
-    stage.classList.add('is-zoom');
+  /* luminancia relativa (WCAG) de un color en 0-255 */
+  const lum = (rgb) => {
+    const [r, g, b] = rgb.map((v) => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
+    return .2126 * r + .7152 * g + .0722 * b;
+  };
+  /* Con el fondo en este gris, la tinta clara y la oscura contrastan igual
+     (unos 4,5:1). Es el único punto donde se puede cambiar de una a otra sin
+     pasar por un momento ilegible. */
+  const CORTE = .18;
 
-    /* offsetWidth y no getBoundingClientRect: el rect ya viene multiplicado
-       por la escala en curso, y acá hace falta la medida de layout. */
-    const escala = () => Math.max(
-      stage.clientWidth  / hero.offsetWidth,
-      stage.clientHeight / hero.offsetHeight
-    );
-    let S = escala();
-
-    const tl = gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: {
-        trigger: stage,
-        start: 'top top',
-        end: () => '+=' + window.innerHeight * 1.9,
-        pin: true,
-        anticipatePin: 1,
-        scrub: .7,
-        invalidateOnRefresh: true,
-        onRefreshInit: () => { S = escala(); }
+  const calcular = () => {
+    const vh = innerHeight;
+    const c = { bg: AMB.noche.bg.slice(), rule: AMB.noche.rule.slice() };
+    for (const el of tramos) {
+      /* data-amb-antes: el cambio termina antes de que la sección asome. Lo usa
+         «La idea», que sube como una hoja clara sobre el hero y no puede
+         llegar a medio teñir. */
+      const top = el.getBoundingClientRect().top;
+      const p = el.hasAttribute('data-amb-antes')
+        ? entre01((vh * 1.3 - top) / (vh * .25))
+        : entre01((vh * .78 - top) / (vh * .36));
+      if (p <= 0) continue;
+      const e = suave(p), d = AMB[el.dataset.amb];
+      for (let i = 0; i < 3; i++) {
+        c.bg[i]   += (d.bg[i]   - c.bg[i])   * e;
+        c.rule[i] += (d.rule[i] - c.rule[i]) * e;
       }
-    });
+    }
+    /* El fondo se funde; la tinta NO: si se fundiera, a mitad de camino texto
+       y fondo serían el mismo gris. Salta de clara a oscura en el corte. Y el
+       texto secundario, mientras el fondo está a medio camino, se acerca a la
+       tinta plena para no perder contraste. */
+    const L = lum(c.bg), claro = L > CORTE, set = claro ? CLARO : OSCURO;
+    const medio = claro ? entre01((.7 - L) / (.7 - CORTE)) : entre01((L - .02) / (CORTE - .02));
+    c.ink  = set.ink.slice();
+    c.ink2 = set.ink2.map((v, i) => v + (set.ink[i] - v) * medio);
 
-    tl.fromTo(grid,
-        { scale: 1 },
-        { scale: () => S, duration: 1, ease: `expoScale(1, ${S})` }, 0)
-      /* los pies se apagan enseguida: escalados 4x quedan gigantes */
-      .to('.tile__cap', { opacity: 0, duration: .12 }, 0)
-      /* La miniatura de la invitación se apaga a mitad de camino y le deja el
-         lugar al cartel de verdad. Si se quedara, el "26" escalado 4x chocaría
-         con el texto grande que entra después. */
-      .to($('.card', hero), { opacity: 0, duration: .2 }, .34)
-      /* el panel pierde el marco: un borde de 1px escalado 4x se ve como un
-         recuadro claro alrededor de algo que ya ocupa toda la pantalla */
-      .to(hero, { borderRadius: 0, borderWidth: 0, duration: .3 }, .25)
-      /* el anillo se desvanece cuando ya está fuera de foco */
-      .to(anillo, { opacity: 0, duration: .3 }, .42)
-      .fromTo(cap, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .22 }, .74);
+    const firma = CLAVES.map((k) => c[k].map(Math.round).join(',')).join('|');
+    if (firma === puesto) return;
+    puesto = firma;
+    CLAVES.forEach((k) => raiz.setProperty(VARS[k], `rgb(${c[k].map(Math.round).join(' ')})`));
+    ambiente.ink = c.ink;
+    ambiente.cambio = true;
+  };
 
-    return () => {
-      stage.classList.remove('is-zoom');
-      gsap.set([grid, hero, cap, $('.card', hero), ...anillo, ...$$('.tile__cap', grid)],
-        { clearProps: 'all' });
-    };
+  let y = -1;
+  gsap.ticker.add(() => { if (scrollY !== y) { y = scrollY; calcular(); } });
+  ScrollTrigger.addEventListener('refresh', calcular);
+  calcular();
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   LA FIGURA QUE VIAJA
+   Una sola trama de puntos, pegada a la pantalla detrás del contenido. Cada
+   sección con data-fig nombra una figura del fresco (assets/figs.js); cuando
+   esa sección entra, los mismos puntos se desarman y se vuelven a armar como
+   la figura nueva, corriéndose al lugar que le toca. Cerca del mouse los
+   puntos se apartan y pasan al rojo.
+
+   Se redibuja sólo cuando algo cambió (scroll, mouse, tamaño, color): quieta
+   no gasta nada.
+   ══════════════════════════════════════════════════════════════════════════ */
+function viaje() {
+  const cv = $('#viaje');
+  const F  = window.FIGS;
+  if (!cv || !F) return;
+  const ctx = cv.getContext('2d');
+  const est = $$('[data-fig]').filter((el) => F[el.dataset.fig]);
+  if (!est.length) return;
+  const tapa = $('#svcStage');
+  const ROJO = [255, 45, 70];
+
+  /* azar con semilla: la figura se arma igual en cada visita */
+  let semilla = 7;
+  const azar = () => (semilla = (semilla * 16807) % 2147483647) / 2147483647;
+
+  /* Puntos de cada figura en unidades de su propio alto, mezclados: así el
+     punto i de una figura no cae al lado del punto i de la siguiente y el
+     cambio se ve como un enjambre, no como una persiana. */
+  const P = {};
+  let N = 0;
+  [...new Set(est.map((el) => el.dataset.fig))].forEach((nombre) => {
+    const f = F[nombre], lista = [];
+    for (let i = 0; i < f.celdas.length; i++) {
+      const q = parseInt(f.celdas[i], 16);
+      if (q < 2) continue;
+      lista.push([((i % f.cols) + .5) / f.rows, (((i / f.cols) | 0) + .5) / f.rows, q / 15]);
+    }
+    for (let i = lista.length - 1; i > 0; i--) {
+      const j = (azar() * (i + 1)) | 0; [lista[i], lista[j]] = [lista[j], lista[i]];
+    }
+    P[nombre] = { pts: lista, ancho: f.cols / f.rows, filas: f.rows };
+    N = Math.max(N, lista.length);
   });
+  /* en el teléfono, menos de la mitad de los puntos */
+  const TOPE = matchMedia('(max-width: 860px)').matches ? 1900 : 5200;
+  N = Math.min(N, TOPE);
 
-  /* ── Mobile: sin zoom, pero no muerto ────────────────────────────────────
-     El zoom pide una pantalla ancha y una GPU que no sea la de un teléfono,
-     así que abajo de 861px la grilla se scrollea y listo. El problema es que
-     era el momento más fuerte de la página y en mobile no quedaba NADA: una
-     lista de capturas quietas. Lo reemplazan dos cosas mucho más baratas.
-     ─────────────────────────────────────────────────────────────────────── */
-  mm.add('(max-width: 860px)', () => {
-    if (REDUCED) return;
+  const orden = new Float32Array(N), rx = new Float32Array(N), ry = new Float32Array(N);
+  for (let i = 0; i < N; i++) { orden[i] = azar(); rx[i] = azar() - .5; ry[i] = azar() - .5; }
 
-    const tiles = $$('.tile', grid);
+  let W = 0, H = 0, cajas = [];
+  const mouse = { x: -9999, y: -9999, on: false };
+  let sucio = true;
 
-    /* 2. El premio de la sección pasa a ser el número: en escritorio el zoom
-       termina en el cartel del portfolio, acá el 35 se cuenta solo. Es la
-       misma promesa contada en un gesto que entra en 390px.
+  /* dónde va cada figura en la pantalla, según el data-fig-pos de su sección */
+  function medir() {
+    const r = cv.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5);
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * d); cv.height = Math.round(H * d);
+    ctx.setTransform(d, 0, 0, d, 0, 0);
+    const chico = W <= 860;
+    cajas = est.map((el) => {
+      const f = P[el.dataset.fig], pos = el.dataset.figPos || 'izq';
+      let alto = Math.min(H * .76, W * .36 / f.ancho), cx = W * .2, cy = H * .53, alfa = 1;
+      /* en las filas de Trabajos va corrida hacia las capturas y más tenue: el
+         texto de la fila se tiene que leer sin pelear con los puntos */
+      if (pos === 'fila') { cx = W * .29; alfa = .62; }
+      if (pos === 'izq-abajo') { alto = Math.min(H * .5, W * .26 / f.ancho); cx = W * .19; cy = H * .7; alfa = .85; }
+      if (pos === 'der-tenue') { alto = Math.min(H * .7, W * .3 / f.ancho); cx = W * .9; cy = H * .56; alfa = .22; }
+      /* en el teléfono va abajo a la derecha, de fondo; donde hay mucha lectura
+         encima (Preguntas) casi no se nota */
+      if (chico) {
+        alto = Math.min(H * .5, W * .8 / f.ancho); cx = W * .72; cy = H * .66;
+        alfa = pos === 'izq' ? .8 : pos === 'fila' ? .5 : pos === 'izq-abajo' ? .26 : .2;
+      }
+      return { alto, x0: cx - alto * f.ancho / 2, y0: cy - alto / 2, alfa, paso: alto / f.filas };
+    });
+    sucio = true;
+  }
 
-       El HTML trae el 35 puesto —tiene que estar ahí sin JS— así que contar
-       arranca por REINICIARLO a cero, y eso sólo puede pasar mientras la celda
-       está invisible. Por eso no tiene ScrollTrigger propio: lo dispara el
-       fundido de su propia celda, abajo. Con un trigger aparte el visitante
-       llegaba a leer el 35 y lo veía volver a cero. */
-    const nEl = $('.card__n', hero);
-    const destino = parseInt(nEl ? nEl.textContent : '', 10);
-    let cuenta;
+  function dibujar() {
+    sucio = false;
+    ctx.clearRect(0, 0, W, H);
+    const vh = innerHeight;
+    /* los paneles de Servicios son opacos y tapan toda la pantalla */
+    if (tapa && tapa.classList.contains('is-slider')) {
+      const t = tapa.getBoundingClientRect();
+      if (t.top <= 1 && t.bottom >= vh - 1) return;
+    }
 
-    const contar = () => {
-      if (!nEl || !(destino > 0)) return;
-      const obj = { v: 0 };
-      nEl.textContent = '0';
-      cuenta = gsap.to(obj, {
-        v: destino,
-        duration: 1.1,
-        ease: 'expo.out',
-        /* onUpdate y no un tween sobre textContent: gsap.to({}) no dispara
-           onUpdate si el objeto no tiene la propiedad que se anima */
-        onUpdate: () => { nEl.textContent = Math.round(obj.v); },
-        onComplete: () => { nEl.textContent = destino; }
+    /* cuál figura está, hacia cuál va y cuánto falta */
+    let b = -1, t = 0;
+    const rects = est.map((el) => el.getBoundingClientRect());
+    rects.forEach((r, i) => {
+      const p = entre01((vh * .9 - r.top) / (vh * .7));
+      if (p > 0) { b = i; t = p; }
+    });
+    if (b < 0) return;
+    const a = b - 1;
+    /* cada figura se apaga cuando su sección ya se fue por arriba */
+    const vida = (i) => i < 0 ? 0 : entre01((rects[i].bottom - vh * .42) / (vh * .4));
+    const A = a >= 0 ? cajas[a] : null, B = cajas[b];
+    const fa = a >= 0 ? P[est[a].dataset.fig] : null, fb = P[est[b].dataset.fig];
+    const alfaA = A ? A.alfa * vida(a) : 0, alfaB = B.alfa * vida(b);
+    if (alfaA <= .003 && alfaB <= .003) return;
+
+    const [ir, ig, ib] = ambiente.ink.map(Math.round);
+    const R = 150, R2 = R * R;
+    const vuelo = Math.min(W, H) * .16;
+
+    for (let i = 0; i < N; i++) {
+      /* cada punto sale en su momento: los primeros arrancan ya, los últimos esperan */
+      const e = suave(entre01(t * 1.4 - orden[i] * .4));
+      const pb = fb.pts[i % fb.pts.length];
+      const vb = i < fb.pts.length ? pb[2] : 0;
+      let x = B.x0 + pb[0] * B.alto, y = B.y0 + pb[1] * B.alto, v = vb, paso = B.paso, alfa = alfaB;
+
+      if (e < 1) {
+        let xa, ya, va = 0, pasoA = B.paso;
+        if (fa) {
+          const pa = fa.pts[i % fa.pts.length];
+          xa = A.x0 + pa[0] * A.alto; ya = A.y0 + pa[1] * A.alto;
+          va = i < fa.pts.length ? pa[2] : 0; pasoA = A.paso;
+        } else { xa = x + rx[i] * vuelo * 5; ya = y + ry[i] * vuelo * 5; }
+        const arco = Math.sin(Math.PI * e);
+        x = xa + (x - xa) * e + rx[i] * vuelo * arco;
+        y = ya + (y - ya) * e + ry[i] * vuelo * arco;
+        v = va + (vb - va) * e;
+        paso = pasoA + (B.paso - pasoA) * e;
+        alfa = alfaA + (alfaB - alfaA) * e;
+      }
+      if (v <= .02 || alfa <= .003) continue;
+
+      let c = 0;
+      if (mouse.on) {
+        const dx = x - mouse.x, dy = y - mouse.y, d2 = dx * dx + dy * dy;
+        if (d2 < R2) {
+          const d = Math.sqrt(d2) || 1;
+          c = Math.pow(1 - d / R, 1.4);
+          x += dx / d * c * 22; y += dy / d * c * 22;
+        }
+      }
+      const lado = paso * (.24 + v * .52 + c * .3);
+      const op = Math.min(1, (.07 + v * .34) * alfa + c * .75 * Math.min(1, alfa * 2.5));
+      ctx.fillStyle = c > .02
+        ? `rgba(${ROJO[0]},${ROJO[1]},${ROJO[2]},${op})`
+        : `rgba(${ir},${ig},${ib},${op})`;
+      ctx.fillRect(x - lado / 2, y - lado / 2, lado, lado);
+    }
+  }
+
+  let y = -1;
+  gsap.ticker.add(() => {
+    if (scrollY !== y) { y = scrollY; sucio = true; }
+    if (ambiente.cambio) { ambiente.cambio = false; sucio = true; }
+    if (sucio) dibujar();
+  });
+  addEventListener('resize', medir, { passive: true });
+  ScrollTrigger.addEventListener('refresh', medir);
+  if (FINE) {
+    addEventListener('mousemove', (ev) => {
+      const r = cv.getBoundingClientRect();
+      mouse.x = ev.clientX - r.left; mouse.y = ev.clientY - r.top;
+      mouse.on = mouse.y > -40 && mouse.y < r.height + 40;
+      sucio = true;
+    }, { passive: true });
+  }
+  medir();
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   TEXTO QUE SE MUEVE
+   partirPalabras envuelve cada palabra en dos spans (ventana + contenido) sin
+   tocar los <em> ni los <br>. Con eso se hacen dos cosas:
+   · data-palabras: las palabras se encienden de a una, atadas al scroll.
+   · data-sube: las palabras del título suben desde abajo al entrar.
+   ══════════════════════════════════════════════════════════════════════════ */
+function partirPalabras(el) {
+  const dentro = [];
+  const andar = (nodo) => {
+    [...nodo.childNodes].forEach((n) => {
+      if (n.nodeType === 1) { andar(n); return; }
+      if (n.nodeType !== 3 || !n.textContent.trim()) return;
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach((trozo) => {
+        if (!trozo) return;
+        if (/^\s+$/.test(trozo)) { frag.appendChild(document.createTextNode(' ')); return; }
+        const v = document.createElement('span'); v.className = 'pal';
+        const c = document.createElement('span'); c.className = 'pal__i'; c.textContent = trozo;
+        v.appendChild(c); frag.appendChild(v); dentro.push(c);
       });
-    };
+      n.replaceWith(frag);
+    });
+  };
+  andar(el);
+  return dentro;
+}
 
-    /* 1. Las celdas entran escalonadas. batch y no un trigger por celda: las
-       que aparecen juntas tienen que moverse juntas y en cascada entre sí, no
-       cada una arrancando por su cuenta. batchMax 3 es lo más que puede
-       entrar de una en el peor caso (dos columnas entre 561 y 860px). */
-    const lote = ScrollTrigger.batch(tiles, {
-      start: 'top 92%',
-      once: true,
-      batchMax: 3,
-      /* fromTo adentro del onEnter, igual que en los paneles: nada queda
-         escondido de antemano esperando un disparo que puede no llegar */
-      onEnter: (grupo) => {
-        gsap.fromTo(grupo,
-          { y: 26, opacity: 0 },
-          { y: 0, opacity: 1, duration: .7, ease: 'expo.out', stagger: .09,
-            clearProps: 'transform,opacity' });
-        if (grupo.includes(hero)) contar();
+function textos() {
+  $$('[data-palabras]').forEach((el) => {
+    const ps = partirPalabras(el);
+    gsap.fromTo(ps, { opacity: .13 }, {
+      opacity: 1, ease: 'none', stagger: .12,
+      scrollTrigger: { trigger: el, start: 'top 84%', end: 'bottom 46%', scrub: true }
+    });
+  });
+
+  $$('[data-sube]').forEach((el) => {
+    const ps = partirPalabras(el);
+    el.classList.add('es-sube');
+    gsap.from(ps, {
+      yPercent: 112, duration: .95, ease: 'expo.out', stagger: .055,
+      scrollTrigger: { trigger: el, start: 'top 92%' }
+    });
+  });
+
+  /* las tres frases cortas de «La idea» entran una por una */
+  const tres = $$('.mani__tres li');
+  if (tres.length) {
+    gsap.from(tres, {
+      y: 22, opacity: 0, duration: .8, ease: 'expo.out', stagger: .16,
+      scrollTrigger: { trigger: '.mani__tres', start: 'top 86%' }
+    });
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   TRABAJOS — filas con tres capturas
+   Al entrar la fila: el texto sube en cascada y las capturas se destapan una
+   detrás de otra. Mientras pasa: cada captura viaja a su propia velocidad, así
+   que se van acomodando una contra la otra. Sobre las capturas, una pastilla
+   sigue al cursor.
+
+   Las entradas se arman adentro del onEnter: si algo fallara, lo peor que
+   pasa es que no se animen. Nada queda escondido esperando.
+   ══════════════════════════════════════════════════════════════════════════ */
+function casos() {
+  const filas = $$('.caso');
+  if (!filas.length) return;
+
+  filas.forEach((fila) => {
+    const info = $$('.caso__info > *', fila);
+    const caps = [
+      [$('.cap--a', fila),  13, 'inset(0% 0% 100% 0%)', 0],
+      [$('.cap--b', fila), -11, 'inset(100% 0% 0% 0%)', .14],
+      [$('.cap--m', fila), -27, 'inset(0% 0% 100% 0%)', .28]
+    ].filter((c) => c[0]);
+
+    ScrollTrigger.create({
+      trigger: fila, start: 'top 72%', once: true,
+      onEnter: () => {
+        gsap.fromTo(info, { y: 34, opacity: 0 },
+          { y: 0, opacity: 1, duration: .9, ease: 'expo.out', stagger: .07, clearProps: 'transform,opacity' });
+        caps.forEach(([el, , clip, espera]) => gsap.fromTo(el, { clipPath: clip },
+          { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, delay: espera, ease: 'expo.out', clearProps: 'clipPath' }));
       }
     });
 
-    return () => {
-      lote.forEach((t) => t.kill());
-      if (cuenta) cuenta.kill();
-      /* el número vuelve a su valor final: si el visitante cruza a escritorio
-         a mitad del conteo, la celda se quedaría con un 19 */
-      if (nEl && destino > 0) nEl.textContent = destino;
-      gsap.set(tiles, { clearProps: 'transform,opacity' });
-    };
+    /* en el teléfono el recorrido es más corto: las capturas van apiladas */
+    const mm = gsap.matchMedia();
+    mm.add({ grande: '(min-width: 861px)', chico: '(max-width: 860px)' }, (c) => {
+      const k = c.conditions.grande ? 1 : .35;
+      caps.forEach(([el, v]) => gsap.fromTo(el, { yPercent: v * k }, {
+        yPercent: -v * k, ease: 'none',
+        scrollTrigger: { trigger: fila, start: 'top bottom', end: 'bottom top', scrub: true }
+      }));
+    });
   });
+
+  const pill = $('#pill');
+  if (pill && FINE) {
+    $$('.caps').forEach((c) => {
+      c.addEventListener('mousemove', (ev) => {
+        pill.style.left = ev.clientX + 'px'; pill.style.top = ev.clientY + 'px';
+        pill.classList.add('is-on');
+      });
+      c.addEventListener('mouseleave', () => pill.classList.remove('is-on'));
+    });
+    addEventListener('scroll', () => pill.classList.remove('is-on'), { passive: true });
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   LA CINTA — dos filas de miniaturas que se corren con el scroll, una para
+   cada lado, y el 49 que se cuenta solo cuando aparece.
+   ══════════════════════════════════════════════════════════════════════════ */
+function cinta() {
+  const c = $('.cinta');
+  if (!c) return;
+  const st = { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true, invalidateOnRefresh: true };
+  const sobra = (el) => Math.max(0, el.scrollWidth - innerWidth);
+  const a = $('.cinta__f--a', c), b = $('.cinta__f--b', c);
+  if (a) gsap.fromTo(a, { x: 0 }, { x: () => -sobra(a), ease: 'none', scrollTrigger: st });
+  if (b) gsap.fromTo(b, { x: () => -sobra(b) }, { x: 0, ease: 'none', scrollTrigger: st });
+
+  const n = $('#finN');
+  const destino = parseInt(n ? n.textContent : '', 10);
+  if (n && destino > 0) {
+    ScrollTrigger.create({
+      trigger: n, start: 'top 98%', once: true,
+      onEnter: () => {
+        const o = { v: 0 };
+        n.textContent = '0';
+        gsap.to(o, {
+          v: destino, duration: 1.5, ease: 'expo.out',
+          onUpdate: () => { n.textContent = Math.round(o.v); },
+          onComplete: () => { n.textContent = destino; }
+        });
+      }
+    });
+  }
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -950,7 +1218,7 @@ function init() {
   services();
 
   if (!window.gsap) { sinGsap(); return; }
-  gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin, ExpoScaleEase);
+  gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin);
 
   header();
   footerArt();               // con reduced-motion se dibuja quieto, no se apaga
@@ -963,13 +1231,20 @@ function init() {
     return;                  // el resto ya quedó visible por CSS
   }
 
+  /* a partir de acá hay movimiento: el CSS esconde lo que se va a dibujar */
+  document.documentElement.classList.add('anima');
+
   preloader().then(heroIntro);
   heroDepth();               // antes que los otros pin: el orden define los offsets
 
   startScramble();
+  textos();                  // parte los títulos en palabras antes de medir nada
   servicesSlider();
-  bento();
+  casos();
+  cinta();
   reveals();
+  ambienteColor();           // después de los pin: mide con el layout final
+  viaje();
 
   /* Las fuentes variables cambian la altura de los títulos al cargar:
      sin este refresh los ScrollTrigger quedan calculados sobre el fallback. */
