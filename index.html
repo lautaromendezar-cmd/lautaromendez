@@ -539,18 +539,19 @@
      5. PREGUNTAS — el único bloque de la página pensado para alguien que
         todavía no me conoce. Search Console dice que hoy entra gente que ya
         buscó el nombre; las búsquedas de quien no lo buscó son estas
-        preguntas, así que las respuestas van en texto plano y visibles, sin
-        acordeón: nada de esconder detrás de un click lo único que lee Google.
+        preguntas. Las respuestas están todas en el HTML (y en el FAQPage
+        de arriba); el JS sólo muestra una por vez para que la sección
+        entre en una pantalla. Sin JS quedan todas abiertas.
 
         Va antes de contacto a propósito: son las objeciones que aparecen
         justo antes de escribir.
      ═══════════════════════════════════════════════════════════════════════ -->
-<section class="section faq" id="preguntas" data-amb="papel" data-fig="escritor" data-fig-pos="izq-abajo">
+<section class="section faq" id="preguntas" data-amb="papel" data-fig="escritor" data-fig-pos="der-abajo">
   <div class="wrap faq__grid">
 
     <div class="faq__head">
       <p class="eyebrow"><i class="dot"></i>Preguntas</p>
-      <h2 class="faq__t" data-sube>Lo que me<br>preguntan antes.</h2>
+      <h2 class="faq__t" data-sube>Lo que me<br> preguntan antes.</h2>
       <p class="faq__d">
         Si falta la tuya, escribime y te la contesto el mismo día.
       </p>
@@ -559,35 +560,42 @@
     <div class="faq__list">
 
       <article class="qa">
-        <h3 class="qa__q">¿Cuánto sale un sitio?</h3>
+        <h3 class="qa__q"><button class="qa__btn" type="button" aria-controls="qa-1">¿Cuánto sale un sitio?</button></h3>
+        <div class="qa__body" id="qa-1"><div class="qa__in">
         <p class="qa__a">
           No tengo precio de lista. El número lo mueven tres cosas: cuántas
           páginas son, si necesitás editar el contenido vos, y si hay que
           conectarlo con algo que ya usás. Contame qué necesitás y te paso un
           número cerrado antes de arrancar.
         </p>
+        </div></div>
       </article>
 
       <article class="qa">
-        <h3 class="qa__q">¿Cuánto tarda?</h3>
+        <h3 class="qa__q"><button class="qa__btn" type="button" aria-controls="qa-2">¿Cuánto tarda?</button></h3>
+        <div class="qa__body" id="qa-2"><div class="qa__in">
         <p class="qa__a">
           Una landing page, entre 7 y 10 días. Un sitio institucional completo,
           3 a 4 semanas. Un desarrollo a medida depende del alcance, y ese
           alcance lo dejo por escrito antes de empezar.
         </p>
+        </div></div>
       </article>
 
       <article class="qa">
-        <h3 class="qa__q">¿Trabajás sólo en Buenos Aires?</h3>
+        <h3 class="qa__q"><button class="qa__btn" type="button" aria-controls="qa-3">¿Trabajás sólo en Buenos Aires?</button></h3>
+        <div class="qa__body" id="qa-3"><div class="qa__in">
         <p class="qa__a">
           La base es Buenos Aires y es donde está la mayoría de los clientes,
           pero el trabajo es a distancia: videollamada o WhatsApp, y el sitio se
           va viendo en línea desde el primer día.
         </p>
+        </div></div>
       </article>
 
       <article class="qa">
-        <h3 class="qa__q">¿Usás WordPress o alguna plantilla?</h3>
+        <h3 class="qa__q"><button class="qa__btn" type="button" aria-controls="qa-4">¿Usás WordPress o alguna plantilla?</button></h3>
+        <div class="qa__body" id="qa-4"><div class="qa__in">
         <p class="qa__a">
           WordPress sí, cuando el proyecto lo pide: hay varios en el portfolio,
           y es lo lógico si ya lo venís usando y querés seguir cargando el
@@ -596,29 +604,35 @@
           y no dependen de plugins; si tenés un WordPress lento y querés ir
           para ese lado, se puede migrar respetando lo que ya está publicado.
         </p>
+        </div></div>
       </article>
 
       <article class="qa">
-        <h3 class="qa__q">¿Hay algo que pagar por mes?</h3>
+        <h3 class="qa__q"><button class="qa__btn" type="button" aria-controls="qa-5">¿Hay algo que pagar por mes?</button></h3>
+        <div class="qa__body" id="qa-5"><div class="qa__in">
         <p class="qa__a">
           El dominio se renueva una vez al año. Un sitio común se publica sin
           costo mensual; si lleva base de datos, usuarios o un panel para
           cargar contenido, ahí sí hay un servicio mensual, y te digo cuál y
           cuánto sale antes de contratarlo.
         </p>
+        </div></div>
       </article>
 
       <article class="qa">
-        <h3 class="qa__q">¿Qué necesitás de mí para arrancar?</h3>
+        <h3 class="qa__q"><button class="qa__btn" type="button" aria-controls="qa-6">¿Qué necesitás de mí para arrancar?</button></h3>
+        <div class="qa__body" id="qa-6"><div class="qa__in">
         <p class="qa__a">
           El logo si lo tenés, fotos propias y una idea de qué querés que diga
           cada sección. Los textos los puedo escribir yo sobre eso. Lo que no
           se reemplaza son las fotos: las de banco se notan.
         </p>
+        </div></div>
       </article>
 
       <article class="qa">
-        <h3 class="qa__q">¿El sitio va a aparecer en Google?</h3>
+        <h3 class="qa__q"><button class="qa__btn" type="button" aria-controls="qa-7">¿El sitio va a aparecer en Google?</button></h3>
+        <div class="qa__body" id="qa-7"><div class="qa__in">
         <p class="qa__a">
           Sale indexable, con sitemap, datos estructurados y Analytics puesto,
           y en los sitios institucionales también dejo armada la ficha de
@@ -626,6 +640,7 @@
           búsquedas del rubro, donde ya hay diez competidores pagando, es un
           trabajo aparte y sostenido: si hace falta, te lo digo de entrada.
         </p>
+        </div></div>
       </article>
 
     </div>

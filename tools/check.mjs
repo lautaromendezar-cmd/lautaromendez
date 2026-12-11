@@ -692,6 +692,19 @@ console.log('\n[5c] Ambiente y figura');
   is(oscuro(c1) && oscuro(c2) && c1.bg.join() !== c2.bg.join(), 'cada fila de Trabajos tiene su tinte', `${c1.bg} · ${c2.bg}`);
   is(claro(faq), 'Preguntas va sobre papel claro', `fondo ${faq.bg}`);
   is(oscuro(ct), 'Contacto cierra en oscuro', `fondo ${ct.bg}`);
+
+  /* Preguntas entra en una pantalla y muestra una sola respuesta por vez */
+  const pq = await page.evaluate(async () => {
+    const f = document.querySelector('.faq'), v = () => [...f.querySelectorAll('.qa__body')].filter((b) => getComputedStyle(b).visibility === 'visible').length;
+    const antes = v();
+    f.querySelectorAll('.qa__btn')[3].click();
+    await new Promise((r) => setTimeout(r, 400));
+    return { alto: Math.round(f.getBoundingClientRect().height), vh: innerHeight, antes, despues: v(),
+             on: [...f.querySelectorAll('.qa')].findIndex((q) => q.classList.contains('is-on')),
+             aria: f.querySelectorAll('.qa__btn[aria-expanded="true"]').length };
+  });
+  is(pq.alto <= pq.vh - 74, 'Preguntas entra entera en una pantalla, debajo del encabezado', `${pq.alto}px de ${pq.vh}px`);
+  is(pq.antes === 1 && pq.despues === 1 && pq.on === 3 && pq.aria === 1, 'y muestra una sola respuesta: la de la pregunta elegida', `visibles ${pq.antes} → ${pq.despues} · elegida ${pq.on + 1}`);
   is(c1.puntos > 300 && faq.puntos > 150, 'la figura de puntos está dibujada en Trabajos y en Preguntas',
      `${c1.puntos} / ${faq.puntos}`);
   is(idea.puntos === 0 && svc.puntos === 0, 'y no aparece en «La idea» ni en Servicios, que traen sus propias imágenes', `${idea.puntos} / ${svc.puntos}`);

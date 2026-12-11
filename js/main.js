@@ -599,13 +599,14 @@ function viaje() {
       /* en las filas de Trabajos va corrida hacia las capturas y más tenue: el
          texto de la fila se tiene que leer sin pelear con los puntos */
       if (pos === 'fila') { cx = W * .29; alfa = .62; }
-      if (pos === 'izq-abajo') { alto = Math.min(H * .5, W * .26 / f.ancho); cx = W * .19; cy = H * .7; alfa = .85; }
+      /* Preguntas: abajo a la derecha, en el hueco que deja la respuesta, y tenue */
+      if (pos === 'der-abajo') { alto = Math.min(H * .44, W * .2 / f.ancho); cx = W * .91; cy = H * .78; alfa = .34; }
       if (pos === 'der-tenue') { alto = Math.min(H * .7, W * .3 / f.ancho); cx = W * .9; cy = H * .56; alfa = .22; }
       /* en el teléfono va abajo a la derecha, de fondo; donde hay mucha lectura
          encima (Preguntas) casi no se nota */
       if (chico) {
         alto = Math.min(H * .5, W * .8 / f.ancho); cx = W * .72; cy = H * .66;
-        alfa = pos === 'izq' ? .8 : pos === 'fila' ? .5 : pos === 'izq-abajo' ? .26 : .2;
+        alfa = pos === 'izq' ? .8 : pos === 'fila' ? .5 : pos === 'der-abajo' ? .26 : .2;
       }
       return { alto, x0: cx - alto * f.ancho / 2, y0: cy - alto / 2, alfa, paso: alto / f.filas };
     });
@@ -874,6 +875,39 @@ function reveals() {
   });
 }
 
+/* ── Preguntas ─────────────────────────────────────────────────────────────
+   Una respuesta a la vista por vez, para que la sección entre en una pantalla.
+   Escritorio: siempre hay una elegida (click, foco o pasar el mouse por la
+   pregunta). Teléfono: acordeón que arranca cerrado y deja abrir de a una.
+   No usa GSAP: tiene que andar aunque la librería no cargue. */
+function preguntas() {
+  const faq = document.querySelector('.faq');
+  if (!faq) return;
+  const qs = [...faq.querySelectorAll('.qa')];
+  if (!qs.length) return;
+  const ancho = matchMedia('(min-width: 861px)');
+  const fino = matchMedia('(hover: hover) and (pointer: fine)');
+  let activa = -1;
+
+  const abrir = (i) => {
+    activa = i;
+    qs.forEach((q, n) => {
+      q.classList.toggle('is-on', n === i);
+      q.querySelector('.qa__btn').setAttribute('aria-expanded', n === i ? 'true' : 'false');
+    });
+  };
+
+  faq.style.setProperty('--qa-n', qs.length);
+  faq.classList.add('is-js');
+  qs.forEach((q, i) => {
+    const b = q.querySelector('.qa__btn');
+    b.addEventListener('click', () => abrir(!ancho.matches && activa === i ? -1 : i));
+    b.addEventListener('mouseenter', () => { if (ancho.matches && fino.matches) abrir(i); });
+  });
+  abrir(ancho.matches ? 0 : -1);
+  ancho.addEventListener('change', () => { if (ancho.matches && activa < 0) abrir(0); });
+}
+
 /* ══════════════════════════════════════════════════════════════════════════
    FORMULARIO — Web3Forms por fetch, sin recargar
    ══════════════════════════════════════════════════════════════════════════ */
@@ -1135,6 +1169,7 @@ function sinGsap() {
 function init() {
   setYear();
   contactForm();
+  preguntas();
   services();
 
   if (!window.gsap) { sinGsap(); return; }

@@ -64,7 +64,7 @@ tiene que usar `var(--ink)` / `var(--ink-2)` / `var(--rule)` y no `--bone` /
 `--fog` / `--steel`: si no, queda claro sobre claro.
 
 **La figura de una sección.** `data-fig` nombra una figura de `assets/figs.js`
-y `data-fig-pos` dónde va (`izq`, `fila`, `izq-abajo`, `der-tenue`). Las figuras
+y `data-fig-pos` dónde va (`izq`, `fila`, `der-abajo`, `der-tenue`). Las figuras
 salen de recortes de *La escuela de Atenas* con `tools/gen-figs.py`.
 
 `tools/check.mjs` verifica lo que no se ve mirando: que el preloader salga una
@@ -203,6 +203,10 @@ funciona igual abriendo el `index.html` desde el disco.
   un arco (`assets/idea/atenas-centro.webp`). Antes iba una figura de puntos
   y no se entendía qué era: la trama de puntos queda para Trabajos, Preguntas
   y Contacto, donde va de fondo.
+- **Preguntas entra en una pantalla.** Tres columnas: título, las siete
+  preguntas y la respuesta de la elegida (click, foco o pasar el mouse).
+  En el teléfono es un acordeón que arranca cerrado. Las respuestas están
+  todas en el HTML y en el `FAQPage`; sin JS se ven todas abiertas.
 - **En la entrada del hero nada espera quieto.** Las columnas del fondo son
   muy tenues: si entran solas, el primer segundo parece vacío. Por eso el
   bloque con el hombre arranca con ellas y cada paso pisa al anterior; la
