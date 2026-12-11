@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0D0D0D" />
-  <meta name="description" content="Propuesta para Temple: rediseño de la tienda online y publicidad para que le llegue gente, con tres opciones." />
+  <meta name="description" content="Propuesta para Temple: rediseño de la tienda online y publicidad para que le llegue gente, con tres opciones y un catálogo propio." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_AR" />
   <meta property="og:site_name" content="Lautaro Méndez" />
@@ -114,6 +114,19 @@
     .cond h3 { font-size: 1.35rem; font-weight: 400; letter-spacing: -.03em; }
     .cond p { margin-top: 8px; font-size: 16.5px; }
 
+    /* Catalogo propio */
+    .ap-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px 56px; margin-top: clamp(36px, 5vw, 56px); align-items: start; }
+    .ap-lista { list-style: none; }
+    .ap-lista li { padding: 16px 0; border-top: 1px solid var(--linea); font-size: 17px; }
+    .ap-lista li b { display: block; color: var(--marino); font-weight: 500; }
+    .ap-card { background: var(--fondo); border-radius: 14px; padding: 30px 28px; }
+    .ap-card .quien { font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--verde); }
+    .ap-card .monto { margin-top: 12px; font-size: clamp(2.4rem, 4vw, 3.4rem); font-weight: 400; letter-spacing: -.05em; line-height: 1; color: var(--marino); }
+    .ap-card .plazo { margin-top: 10px; font-size: 15px; }
+    .ap-card p.sub { margin-top: 16px; font-size: 15.5px; }
+    .ap-card .boton { margin-top: 22px; width: 100%; }
+    .ref { margin-top: 22px; font-size: 16px; color: var(--gris); }
+    .ref a { color: var(--marino); text-underline-offset: 4px; }
     /* Cierre */
     .fin { background: radial-gradient(110% 90% at 8% 100%, #2E2E2E 0%, rgb(46 46 46 / 0) 60%), var(--marino-2); color: rgb(255 255 255 / .82); }
     .fin h2 { color: #fff; font-size: clamp(2.6rem, 6vw, 5.4rem); }
@@ -132,6 +145,7 @@
       .datos span { margin: 0; }
       .planes, .mes, .cond, .diag > div { grid-template-columns: 1fr; }
       .cond { gap: 28px; }
+      .ap-grid { grid-template-columns: 1fr; }
       .pc { width: 100%; }
       .cel { width: 36%; right: 6px; bottom: -6px; border-width: 5px; border-radius: 20px; }
       .vistas { padding-bottom: 130px; }
@@ -209,7 +223,7 @@
     <div class="ancho">
       <p class="mono rv">Precios</p>
       <h2 class="rv" data-visto="opciones">Tres opciones, <em>precio cerrado.</em></h2>
-      <p class="bajada rv">La tienda sigue en Tienda Nube, con los productos que ya cargaron. No hay que empezar de cero.</p>
+      <p class="bajada rv">Las tres siguen en Tienda Nube, con los productos que ya cargaron. No hay que empezar de cero. Más abajo hay una cuarta opción, distinta: un catálogo propio.</p>
       <div class="planes">
         <article class="plan rv" data-nombre="Catálogo ordenado">
           <p class="nombre">Opción 1</p>
@@ -219,7 +233,7 @@
           <ul>
             <li>Portada nueva, colores y letras a partir del logo</li>
             <li>Un catálogo corto: los 30 a 50 productos que nunca faltan</li>
-            <li>Botón «¿Tenés mi talle?» a WhatsApp en cada producto</li>
+            <li>Botón de WhatsApp en toda la tienda, para consultar talle y stock</li>
             <li>El resto de las categorías, ocultas hasta que tengan el stock al día</li>
           </ul>
           <a class="boton elegir" href="#" target="_blank" rel="noopener">Elegir esta</a>
@@ -269,6 +283,35 @@
     </div>
   </section>
 
+  <section class="sec" id="catalogo" style="padding-top:0">
+    <div class="ancho">
+      <p class="mono rv">Opción aparte · Catálogo propio</p>
+      <h2 class="rv" data-visto="catalogo">Un catálogo para pedir <em>por WhatsApp.</em></h2>
+      <p class="bajada rv">Otra forma de vender online, más parecida a cómo venden hoy en el local. El cliente elige talle, arma su pedido y lo manda por WhatsApp. Ustedes le contestan, confirman stock y coordinan el pago y el envío. Es un sitio propio, fuera de Tienda Nube, con otro diseño.</p>
+      <div class="vistas rv">
+        <img class="pc" src="catalogo-pc.jpg" width="1440" height="1197" alt="Boceto del catálogo propio de Temple en una computadora, con el pedido armado a la derecha" loading="lazy" />
+        <img class="cel" src="catalogo-movil.jpg" width="780" height="1688" alt="Boceto del catálogo propio en un celular, con la barra para enviar el pedido" loading="lazy" />
+      </div>
+      <p class="aclara rv">Es una imagen, armada con el logo y fotos que ya tienen cargadas.</p>
+      <div class="ap-grid">
+        <ul class="ap-lista rv">
+          <li><b>El pedido llega armado a su WhatsApp</b>Con producto, talle, cantidad y total. No hay que preguntar «¿qué querías?».</li>
+          <li><b>Un panel para manejarlo desde el celular</b>Cargar productos y fotos, cambiar precios y marcar «sin stock» con un toque.</li>
+          <li><b>Sin cobro online</b>El pago se coordina por WhatsApp, como hoy en el local. Si alguien pide algo que no hay, se le ofrece otra cosa en el momento.</li>
+          <li><b>Sin abono de plataforma</b>Pueden dejar de pagar Tienda Nube. Aparte queda solo el dominio propio (por ejemplo, temple.com.ar), que se renueva una vez por año.</li>
+        </ul>
+        <div class="ap-card rv">
+          <p class="quien">Catálogo propio</p>
+          <p class="monto"><span class="verificar">$600.000</span></p>
+          <p class="plazo">Listo en 4 semanas</p>
+          <p class="sub">Diseño a medida, panel, los productos cargados desde la tienda actual y un manual para usar el panel. La publicidad se puede sumar igual que en la opción 3.</p>
+          <a class="boton" id="wa-catalogo" href="#" target="_blank" rel="noopener">Me interesa el catálogo</a>
+        </div>
+      </div>
+      <p class="ref rv">Un catálogo así ya está funcionando: <a href="https://aldetallemayorista.com.ar" target="_blank" rel="noopener">AD Distribuidora</a>, accesorios para moto, con pedido por WhatsApp y panel desde el celular.</p>
+    </div>
+  </section>
+
   <section class="sec" style="padding-top:0">
     <div class="ancho">
       <p class="mono rv">Para empezar</p>
@@ -300,6 +343,9 @@
 (() => {
   if (location.search.includes('revisar')) document.body.classList.add('revisar');
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  const wc = document.getElementById('wa-catalogo');
+  if (wc) { wc.href = 'https://wa.me/5491130011145?text=' + encodeURIComponent('Hola Lautaro, vi la propuesta para Temple. Me interesa el catálogo propio.'); wc.addEventListener('click', () => { if (window.lmVisto) window.lmVisto('seccion', { x: 'Catalogo propio' }); }); }
 
   /* Cada «Elegir esta» abre WhatsApp con la opción ya escrita */
   $$('.plan').forEach(p => {
