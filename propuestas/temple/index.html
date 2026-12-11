@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0D0D0D" />
-  <meta name="description" content="Propuesta para Temple: rediseño de la tienda online y publicidad para que le llegue gente, con tres opciones." />
+  <meta name="description" content="Propuesta para Temple: rediseño de la tienda online y publicidad para que le llegue gente, con dos opciones." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_AR" />
   <meta property="og:site_name" content="Lautaro Méndez" />
   <meta property="og:url" content="https://lautaromendez.com.ar/propuestas/temple/" />
   <meta property="og:title" content="Propuesta para Temple" />
-  <meta property="og:description" content="Rediseño de la tienda y publicidad para que le llegue gente. Tres opciones." />
+  <meta property="og:description" content="Rediseño de la tienda y publicidad para que le llegue gente. Dos opciones." />
   <meta property="og:image" content="https://lautaromendez.com.ar/propuestas/temple/og.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
@@ -71,7 +71,7 @@
     .osc { background: var(--marino); color: rgb(255 255 255 / .8); }
     .osc h2 { color: #fff; }
     .osc .mono { color: var(--agua); }
-    .planes { margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; align-items: stretch; }
+    .planes { margin-top: clamp(40px, 5vw, 64px); display: grid; grid-template-columns: repeat(2, 1fr); max-width: 900px; gap: 16px; align-items: stretch; }
     .plan { background: rgb(255 255 255 / .06); border-radius: 14px; padding: 30px 28px 28px; display: flex; flex-direction: column; }
     .plan.reco { background: #fff; color: var(--texto); }
     .plan .nombre { font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--agua); }
@@ -106,8 +106,10 @@
     .mes p { margin-top: 14px; font-size: 16.5px; max-width: 28em; }
     .aclara { margin-top: 24px; font-size: 16.5px; max-width: 46em; }
 
+    .ojo { margin-top: clamp(32px, 4vw, 48px); max-width: 46em; padding: 26px 28px; border-radius: 14px; border: 1px solid rgb(255 255 255 / .3); font-size: 17px; }
+    .ojo b { display: block; color: #fff; font-weight: 500; font-size: 1.15rem; margin-bottom: 8px; }
     /* Para empezar */
-    .cond { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 48px; margin-top: clamp(36px, 5vw, 56px); }
+    .cond { display: grid; grid-template-columns: repeat(2, 1fr); gap: 36px 48px; margin-top: clamp(36px, 5vw, 56px); }
     .cond div { padding-top: 22px; border-top: 1px solid var(--marino); }
     .cond h3 { font-size: 1.35rem; font-weight: 400; letter-spacing: -.03em; }
     .cond p { margin-top: 8px; font-size: 16.5px; }
@@ -147,8 +149,8 @@
   <header class="hero osc">
     <div class="ancho">
       <p class="mono">Propuesta para Temple</p>
-      <h1>Veinte años vendiendo en Santiago. <em>Que la tienda online también venda.</em></h1>
-      <p class="bajada">Me contaste que desde 2022 entraron unas cinco personas. Son dos problemas juntos: la tienda no invita a comprar y casi nadie llega a verla. La propuesta resuelve los dos.</p>
+      <h1>Veinte años vendiendo en Santiago. <em>Que la tienda online esté a la altura.</em></h1>
+      <p class="bajada">Me contaste que desde 2022 entraron unas cinco personas. Hay tres cosas para resolver: que la tienda invite a comprar, que lo que se ve esté en stock y que llegue gente. Acá va qué hago yo y qué hace falta de su lado.</p>
     </div>
     <div class="ancho datos">
       <div><span>Preparada para</span>Arianna, de Temple</div>
@@ -180,7 +182,11 @@
         </div>
         <div class="rv">
           <div><h3>Nadie llega a la tienda</h3><p class="hoy">La publicidad que hicieron fue con el botón «Promocionar» de Instagram: suma vistas al perfil, pero no lleva gente a comprar.</p></div>
-          <p class="cambio"><b>Lo que cambio</b>Una campaña en Instagram y Facebook que muestra los productos a gente de Santiago y La Banda y la lleva directo a la tienda.</p>
+          <p class="cambio"><b>Lo que cambio</b>Una campaña en Instagram y Facebook que muestra los productos a gente de Santiago y La Banda y la lleva directo a la tienda (opción 2).</p>
+        </div>
+        <div class="rv">
+          <div><h3>El stock no está al día</h3><p class="hoy">Me contaste que lo que figura en la tienda no siempre está en el local. Si alguien compra algo que no hay, se pierde la venta y también el cliente.</p></div>
+          <p class="cambio"><b>Lo que hace falta</b>Antes de publicar la tienda nueva, dejar a la vista solo lo que tienen. Después, que alguien del equipo lo mantenga al día. Es lo que más pesa para que una venta online salga bien.</p>
         </div>
       </div>
     </div>
@@ -202,62 +208,39 @@
   <section class="sec osc" id="opciones">
     <div class="ancho">
       <p class="mono rv">Precios</p>
-      <h2 class="rv" data-visto="opciones">Tres opciones, <em>precio cerrado.</em></h2>
+      <h2 class="rv" data-visto="opciones">Dos opciones, <em>precio cerrado.</em></h2>
       <p class="bajada rv">La tienda sigue en Tienda Nube, con los productos que ya cargaron. No hay que empezar de cero.</p>
       <div class="planes">
-        <article class="plan rv" data-nombre="Rediseño">
-          <p class="nombre">Opción 1</p>
+        <article class="plan reco rv" data-nombre="Rediseño">
+          <p class="nombre">Opción 1 · La recomendada para empezar</p>
           <h3>Rediseño de la tienda</h3>
           <p class="precio"><span class="verificar">$300.000</span></p>
           <p class="plazo">Lista en 2 semanas</p>
           <ul>
             <li>Portada nueva, con banners diseñados</li>
             <li>Colores y letras nuevos</li>
-            <li>Menú y categorías ordenados</li>
+            <li>Menú de cuatro o cinco grupos, en vez de veintiuna categorías</li>
             <li>Textos de la tienda: quiénes somos, envíos y cambios</li>
           </ul>
           <a class="boton elegir" href="#" target="_blank" rel="noopener">Elegir esta</a>
         </article>
-        <article class="plan reco rv" data-nombre="Rediseño y publicidad">
-          <p class="nombre">Opción 2 · La recomendada</p>
-          <h3>Rediseño + publicidad</h3>
+        <article class="plan rv" data-nombre="Rediseño y campaña">
+          <p class="nombre">Opción 2</p>
+          <h3>Rediseño + campaña armada</h3>
           <p class="precio"><span class="verificar">$450.000</span></p>
           <p class="plazo">Lista en 3 semanas</p>
           <ul>
             <li>Todo lo de la opción 1</li>
-            <li>Campaña en Instagram y Facebook que lleva a la tienda</li>
+            <li>Campaña en Instagram y Facebook para Santiago y La Banda, que lleva a la tienda</li>
             <li>Los productos conectados, para anunciarlos con foto y precio</li>
-            <li>4 anuncios diseñados y mi primer mes manejando la campaña</li>
-          </ul>
-          <a class="boton elegir" href="#" target="_blank" rel="noopener">Elegir esta</a>
-        </article>
-        <article class="plan rv" data-nombre="Con Instagram">
-          <p class="nombre">Opción 3</p>
-          <h3>Rediseño + publicidad + Instagram</h3>
-          <p class="precio"><span class="verificar">$600.000</span></p>
-          <p class="plazo">Lista en 3 a 4 semanas</p>
-          <ul>
-            <li>Todo lo de la opción 2</li>
-            <li><span class="verificar">12 publicaciones diseñadas</span> para el primer mes</li>
-            <li>Plantillas para que sigan publicando ustedes</li>
-            <li>El perfil ordenado, con el link a la tienda</li>
+            <li>4 anuncios diseñados</li>
+            <li>El primer mes la sigo yo, y les dejo una guía para que la sigan ustedes. Sin cuota mensual</li>
           </ul>
           <a class="boton elegir" href="#" target="_blank" rel="noopener">Elegir esta</a>
         </article>
       </div>
-      <p class="pagos rv"><b>Forma de pago:</b> mitad al empezar y mitad al publicar. <b>En un solo pago al empezar, 10 % menos.</b></p>
-    </div>
-  </section>
-
-  <section class="sec">
-    <div class="ancho">
-      <p class="mono rv">Aparte, todos los meses</p>
-      <h2 class="rv">Lo que cuesta <em>la publicidad.</em></h2>
-      <div class="mes">
-        <div class="rv"><p class="quien">A Meta, directo</p><p class="monto"><span class="verificar">desde $150.000</span><small>por mes</small></p><p>Es lo que cobran Instagram y Facebook por mostrar los anuncios. Lo pagan ustedes desde su cuenta, con el tope que elijan.</p></div>
-        <div class="rv"><p class="quien">A mí, desde el segundo mes</p><p class="monto"><span class="verificar">$150.000</span><small>por mes</small></p><p>Por manejar la campaña, cambiar los anuncios y pasarles el informe de visitas y ventas.</p></div>
-      </div>
-      <p class="aclara rv">Sin permanencia: si un mes quieren frenar, se frena, y la tienda queda como está. Tienda Nube se sigue pagando aparte, como hasta ahora.</p>
+      <p class="pagos rv"><b>Forma de pago:</b> mitad al empezar y mitad al publicar. <b>En un solo pago al empezar, 10 % menos.</b> Tienda Nube se sigue pagando aparte, como hasta ahora.</p>
+      <div class="ojo rv"><b>Antes de elegir, lo más importante</b>La tienda nueva ordena la vidriera, pero no trae gente sola. Con $30.000 por mes de publicidad van a llegar pocas personas: alcanza para probar, no para vender en cantidad. Para una prueba que muestre algo, recomiendo empezar con <span class="verificar">$100.000 por mes</span>, que se le pagan directo a Meta desde su cuenta. Si por ahora no da, la opción 1 sola es lo que tiene sentido.</div>
     </div>
   </section>
 
@@ -266,9 +249,10 @@
       <p class="mono rv">Para empezar</p>
       <h2 class="rv">Qué necesito <em>de su lado.</em></h2>
       <div class="cond">
-        <div class="rv"><h3>Entrar a la tienda</h3><p>Un usuario en el panel de Tienda Nube. También saber qué plan tienen, porque de eso depende qué se puede cambiar.</p></div>
+        <div class="rv"><h3>Entrar a la tienda</h3><p>Un usuario en el panel de Tienda Nube. Con el plan básico se hace el rediseño desde el editor; si algo puntual necesitara un plan mayor, se los aviso antes de tocarlo.</p></div>
         <div class="rv"><h3>Fotos de Temple</h3><p>Los locales, la vidriera, la gente atendiendo. Con el celular alcanza.</p></div>
         <div class="rv"><h3>Qué se vende más</h3><p>Los diez productos que más salen en el local, para ponerlos arriba y en los anuncios.</p></div>
+        <div class="rv"><h3>El stock al día</h3><p>Que lo que se ve en la tienda sea lo que hay en el local, antes de publicar y después. Esa parte queda de su lado.</p></div>
       </div>
       <p class="aclara rv">La publicidad lleva gente a la tienda, y eso se ve en los números desde la primera semana. Cuánta de esa gente compra depende de los precios, el stock y el envío, y eso nadie lo puede prometer.</p>
     </div>
@@ -277,7 +261,7 @@
   <section class="sec fin osc">
     <div class="ancho">
       <h2 class="rv" data-visto="final">¿Lo <em>charlamos?</em></h2>
-      <p class="bajada rv">Arianna, si alguna opción les cierra, escribime y arrancamos. Si tienen dudas, también.</p>
+      <p class="bajada rv">Arianna, si alguna de las dos opciones les cierra, escribime y arrancamos. Si tienen dudas, también.</p>
       <div class="acc rv">
         <a class="boton claro" id="wa" href="https://wa.me/5491130011145?text=Hola%20Lautaro%2C%20vi%20la%20propuesta%20para%20la%20tienda%20de%20Temple%20y%20quiero%20que%20la%20charlemos." target="_blank" rel="noopener">Escribirle a Lautaro</a>
         <a class="otro" href="/portfolio/" target="_blank" rel="noopener">Ver otros trabajos</a>
