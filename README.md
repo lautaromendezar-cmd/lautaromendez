@@ -203,6 +203,13 @@ funciona igual abriendo el `index.html` desde el disco.
   un arco (`assets/idea/atenas-centro.webp`). Antes iba una figura de puntos
   y no se entendía qué era: la trama de puntos queda para Trabajos, Preguntas
   y Contacto, donde va de fondo.
+- **La escena del hero reacciona** (`heroVivo` en `js/main.js`, WebGL). El
+  mouse deja una estela que estira la imagen y separa los canales RGB, y
+  quieta, cada 5 a 8 segundos un barrido recorre al que escribe. La escena
+  no se mueve de lugar. Arranca cuando termina la entrada; mientras no
+  pasa nada se ven las imágenes y no se dibuja. No corre con
+  reduced-motion, con ahorro de datos ni abriendo el archivo suelto
+  (`file://`): para verlo hace falta un servidor.
 - **Preguntas entra en una pantalla.** Tres columnas: título, las siete
   preguntas y la respuesta de la elegida (click, foco o pasar el mouse).
   En el teléfono es un acordeón que arranca cerrado. Las respuestas están

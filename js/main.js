@@ -124,7 +124,7 @@ function heroPrep() {
 }
 
 function heroIntro() {
-  if (!heroCorre) { heroMedir(); return null; }
+  if (!heroCorre) { heroMedir(); heroVivo(); return null; }
 
   const movil = matchMedia('(max-width: 860px)').matches;
   const reloj = { t: 0 };
@@ -134,6 +134,7 @@ function heroIntro() {
       heroReloj(HERO_SEG);
       heroMedir();
       try { sessionStorage.setItem(HERO_KEY, '1'); } catch (e) { /* nada */ }
+      heroVivo();
     }
   });
 
@@ -188,8 +189,231 @@ function heroIntro() {
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
+   HERO — la escena reacciona
+   Dos cosas, las dos sobre las mismas capas y sin mover la escena de lugar:
+
+   · El mouse deja una estela. Por donde pasa, la imagen se estira en la
+     dirección del movimiento y los canales rojo, verde y azul se separan; al
+     soltarla vuelve sola. Es un "flowmap": una textura chica donde se pinta
+     la velocidad del cursor y que se va disipando cuadro a cuadro.
+   · Quieta, cada tantos segundos un barrido recorre al que escribe de arriba
+     abajo, como si se volviera a leer la capa seleccionada.
+
+   Un solo contexto WebGL dibuja cada capa y la copia a un canvas 2D que vive
+   DENTRO de esa capa: así hereda su z-index (el título sigue pasando entre la
+   piedra y el que escribe), su máscara y el zoom del scroll. Mientras no pasa
+   nada se ven las imágenes de siempre y no se dibuja ni un cuadro.
+   No arranca con reduced-motion, con ahorro de datos ni si WebGL falla.
+   ══════════════════════════════════════════════════════════════════════════ */
+let heroVivoListo = false;
+function heroVivo() {
+  const scene = $('#scene');
+  if (heroVivoListo || !scene || REDUCED || navigator.connection?.saveData === true) return;
+  heroVivoListo = true;
+
+  const hero = $('.hero');
+  const CAPAS = [
+    { el: $('.hero__layer--fondo'),    img: $('.hero__layer--fondo img'),             barrido: 0 },
+    { el: $('.hero__layer--medio'),    img: $('.hero__layer--medio img'),             barrido: 0 },
+    { el: $('.hero__layer--escritor'), img: $('.hero__layer--escritor img.is-rojo'),  barrido: 1 }
+  ];
+  if (CAPAS.some((c) => !c.el || !c.img)) return;
+  const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  let gl, glc, pFlow, pImg, quad, fb = [], cual = 0, roto = false, armado = false;
+  let W = 0, H = 0, activo = false, visible = true;
+  const FW = 128, FH = 72;
+  const m = { x: .5, y: .5, vx: 0, vy: 0, px: 0, py: 0, t: 0, hay: false, energia: 0 };
+  const scan = { pos: -1, amp: 0 };
+  let tl = null, proximo = 0, barriendo = false, antes = 0;
+
+  const VERT = 'attribute vec2 p; varying vec2 v; void main(){ v = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }';
+  /* la velocidad se guarda corrida a 0..1 (0,5 = quieto) para no depender de
+     texturas float, que en muchos teléfonos no se pueden usar de destino */
+  const F_FLOW = `precision highp float; varying vec2 v;
+    uniform sampler2D tMap; uniform vec2 uMouse, uVel; uniform float uAspect, uFalloff, uAlpha, uDis;
+    void main(){
+      vec3 c = (texture2D(tMap, v).rgb - vec3(.5, .5, 0.)) * uDis;
+      vec2 d = v - uMouse; d.x *= uAspect;
+      vec3 sello = vec3(uVel, 1. - pow(1. - min(1., length(uVel) * 2.), 3.));
+      float f = smoothstep(uFalloff, 0., length(d)) * uAlpha;
+      c = mix(c, sello, f);
+      gl_FragColor = vec4(c + vec3(.5, .5, 0.), 1.);
+    }`;
+  const F_IMG = `precision highp float; varying vec2 v;
+    uniform sampler2D tMap, tFlow; uniform float uScan, uAmp, uT, uBarrido;
+    void main(){
+      vec2 uv = vec2(v.x, 1. - v.y);
+      vec3 fl = texture2D(tFlow, v).rgb; vec2 f = (fl.xy - .5) * 2.;
+      vec2 off = vec2(f.x, -f.y) * .11;
+      float sep = fl.z * .014 + length(f) * .02;
+      float d = uv.y - uScan, banda = smoothstep(.07, 0., abs(d)) * uAmp * uBarrido;
+      float fila = floor(uv.y * 110.);
+      float n = fract(sin(fila * 12.9898 + floor(uT * 20.) * 78.233) * 43758.5453) - .5;
+      off.x += banda * (n * .018 + sin(d * 70.) * .003);
+      sep += banda * .006;
+      vec2 u = uv - off, dir = length(f) > .001 ? normalize(vec2(f.x, -f.y)) : vec2(1., 0.);
+      vec4 r = texture2D(tMap, u + dir * sep), g = texture2D(tMap, u), b = texture2D(tMap, u - dir * sep);
+      gl_FragColor = vec4(r.r, g.g, b.b, max(g.a, max(r.a, b.a)));
+    }`;
+
+  const prog = (fs) => {
+    const mk = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+    const p = gl.createProgram();
+    gl.attachShader(p, mk(gl.VERTEX_SHADER, VERT)); gl.attachShader(p, mk(gl.FRAGMENT_SHADER, fs));
+    gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+    const u = {}, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+    for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); }
+    return { p, u };
+  };
+  const tex = (w, h, src) => {
+    const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (src) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+    else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    return t;
+  };
+
+  function medir() {
+    const r = scene.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 1.5);
+    /* offsetWidth y no el rect: con el zoom del scroll el rect crece y no
+       hace falta dibujar más píxeles de los que tiene la imagen */
+    W = Math.min(1920, Math.round(scene.offsetWidth * d)); H = Math.round(W * 9 / 16);
+    if (!W || !armado) return r;
+    glc.width = W; glc.height = H;
+    CAPAS.forEach((c) => { c.cv.width = W; c.cv.height = H; });
+    return r;
+  }
+
+  function armar() {
+    if (armado || roto) return !roto;
+    try {
+      glc = document.createElement('canvas');
+      gl = glc.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false });
+      if (!gl) throw new Error('sin webgl');
+      pFlow = prog(F_FLOW); pImg = prog(F_IMG);
+      quad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+      gl.disable(gl.BLEND);
+      for (let i = 0; i < 2; i++) {
+        const t = tex(FW, FH), f = gl.createFramebuffer();
+        gl.bindFramebuffer(gl.FRAMEBUFFER, f);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
+        gl.clearColor(.5, .5, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT);
+        fb.push({ t, f });
+      }
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      CAPAS.forEach((c) => {
+        c.tex = tex(0, 0, c.img);          // tira SecurityError abriendo el archivo suelto (file://)
+        c.cv = document.createElement('canvas'); c.cv.className = 'hero__gl';
+        c.ctx = c.cv.getContext('2d');
+        c.el.appendChild(c.cv);
+      });
+      glc.addEventListener('webglcontextlost', () => { roto = true; apagar(); });
+      armado = true; medir();
+      return true;
+    } catch (e) {
+      roto = true; return false;
+    }
+  }
+
+  function apagar() {
+    activo = false;
+    scene.classList.remove('is-gl');
+  }
+
+  function cuadro(ahora) {
+    if (!activo) return;
+    if (roto || !visible) { apagar(); return; }
+    const t = ahora / 1000;
+    /* todo decae por tiempo y no por cuadro: a 30 fps tiene que durar lo mismo que a 144 */
+    const k = Math.min(4, antes ? (ahora - antes) / 16.67 : 1); antes = ahora;
+    const dis = Math.pow(.955, k);
+
+    /* la estela: se pinta la velocidad del cursor y todo lo anterior se apaga un poco */
+    const a = fb[cual], b = fb[1 - cual]; cual = 1 - cual;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, b.f); gl.viewport(0, 0, FW, FH);
+    gl.useProgram(pFlow.p);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, a.t); gl.uniform1i(pFlow.u.tMap, 0);
+    gl.uniform2f(pFlow.u.uMouse, m.x, 1 - m.y);
+    gl.uniform2f(pFlow.u.uVel, m.vx, -m.vy);
+    gl.uniform1f(pFlow.u.uAspect, 16 / 9); gl.uniform1f(pFlow.u.uFalloff, .16);
+    gl.uniform1f(pFlow.u.uAlpha, m.hay ? 1 : 0); gl.uniform1f(pFlow.u.uDis, dis);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    m.energia = Math.max(m.energia * dis, Math.min(1, Math.hypot(m.vx, m.vy) * 2));
+    const fr = Math.pow(.82, k); m.vx *= fr; m.vy *= fr;
+    if (Math.hypot(m.vx, m.vy) < .002) m.hay = false;
+
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H);
+    gl.useProgram(pImg.p);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, b.t); gl.uniform1i(pImg.u.tFlow, 1);
+    gl.uniform1f(pImg.u.uScan, scan.pos); gl.uniform1f(pImg.u.uAmp, scan.amp); gl.uniform1f(pImg.u.uT, t);
+    gl.activeTexture(gl.TEXTURE0); gl.uniform1i(pImg.u.tMap, 0);
+    for (const c of CAPAS) {
+      gl.bindTexture(gl.TEXTURE_2D, c.tex);
+      gl.uniform1f(pImg.u.uBarrido, c.barrido);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      c.ctx.clearRect(0, 0, W, H); c.ctx.drawImage(glc, 0, 0);
+    }
+    scene.classList.add('is-gl');
+
+    /* cuando la estela se apagó y no hay barrido, vuelven las imágenes y se deja de dibujar */
+    if (m.energia < .004 && !barriendo) { apagar(); return; }
+    requestAnimationFrame(cuadro);
+  }
+
+  function prender() {
+    if (activo || !visible || !armar()) return;
+    /* con el hero ya scrolleado no se arranca: las capas están con zoom distinto */
+    if (scrollY > innerHeight * .5) return;
+    activo = true; antes = 0; requestAnimationFrame(cuadro);
+  }
+
+  if (fino) {
+    hero.addEventListener('pointermove', (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      const r = scene.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, ahora = performance.now();
+      if (m.t) {
+        const dt = Math.max(8, ahora - m.t);
+        /* en anchos de escena por cada 100 ms, suavizado para que un tirón no pegue un latigazo */
+        const vx = (x - m.px) / dt * 100, vy = (y - m.py) / dt * 100;
+        m.vx += (Math.max(-.5, Math.min(.5, vx)) - m.vx) * .5;
+        m.vy += (Math.max(-.5, Math.min(.5, vy)) - m.vy) * .5;
+      }
+      m.px = x; m.py = y; m.t = ahora; m.x = x; m.y = y; m.hay = true;
+      prender();
+    }, { passive: true });
+  }
+
+  /* el barrido: recorre la caja del que escribe (17 % a 96 % del alto) */
+  function barrer() {
+    if (!visible || document.hidden || scrollY > innerHeight * .25 || !armar()) return;
+    tl?.kill();
+    barriendo = true;
+    tl = gsap.timeline({ onComplete: () => { scan.amp = 0; barriendo = false; } })
+      .set(scan, { pos: .2, amp: 0 })
+      .to(scan, { amp: 1, duration: .25, ease: 'power2.out' }, 0)
+      .to(scan, { pos: .98, duration: 1.5, ease: 'power1.inOut' }, 0)
+      .to(scan, { amp: 0, duration: .3, ease: 'power2.in' }, 1.2);
+    prender();
+  }
+  const agendar = () => { proximo = setTimeout(() => { barrer(); agendar(); }, 5200 + Math.random() * 2600); };
+  setTimeout(() => { barrer(); agendar(); }, 1800);
+
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: .2 }).observe(hero);
+  addEventListener('resize', () => { if (armado) medir(); }, { passive: true });
+  window.__heroVivo = { barrer, estado: () => ({ activo, armado, roto, barriendo }) };
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
    HERO — profundidad al scrollear
-   El mouse no mueve nada. Lo que da profundidad es que cada capa crece a un
+   El mouse no mueve la escena de lugar. Lo que da profundidad es que cada capa crece a un
    ritmo distinto con el scroll, y el título queda en el medio.
    matchMedia arma una versión u otra y desarma la anterior al cruzar 860px.
    ══════════════════════════════════════════════════════════════════════════ */
