@@ -127,6 +127,27 @@
     .ap-card .boton { margin-top: 22px; width: 100%; }
     .ref { margin-top: 22px; font-size: 16px; color: var(--gris); }
     .ref a { color: var(--marino); text-underline-offset: 4px; }
+    .cami2 { background: #3A1219; color: rgb(255 255 255 / .82); }
+    .cami2 h2 { color: #fff; }
+    .cami2 em { color: #E3B9BF; }
+    .cami2 .mono { color: #E3B9BF; }
+    .cami2 .bajada, .cami2 .aclara { color: rgb(255 255 255 / .82); }
+    .cami2 .ap-lista li { border-top-color: rgb(255 255 255 / .18); }
+    .cami2 .ap-lista li b { color: #fff; }
+    .cami2 .ap-card { background: #fff; color: var(--texto); }
+    .cami2 .ap-card .quien { color: #7A2A35; }
+    .cami2 .ap-card .boton { background: #3A1219; }
+    .cami2 .ref { color: rgb(255 255 255 / .7); }
+    .cami2 .ref a { color: #fff; }
+    .cami2 .pc { box-shadow: 0 50px 100px -40px rgb(0 0 0 / .7), 0 0 0 1px rgb(255 255 255 / .1); }
+    .resumen { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px 48px; margin: clamp(36px, 5vw, 56px) 0 clamp(28px, 4vw, 44px); }
+    .resumen .cual { font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--agua); padding-bottom: 12px; border-bottom: 1px solid rgb(255 255 255 / .35); }
+    .resumen .fila { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 14px 0; border-bottom: 1px solid rgb(255 255 255 / .14); font-size: 17px; }
+    .resumen .fila i { font-style: normal; display: inline-block; margin-left: 8px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; background: #fff; color: var(--marino); padding: 2px 8px; border-radius: 999px; vertical-align: 2px; }
+    .resumen .fila b { color: #fff; font-weight: 500; font-size: 1.2rem; white-space: nowrap; text-align: right; font-variant-numeric: tabular-nums; }
+    .resumen .fila small { display: block; font-size: 13px; font-weight: 400; color: rgb(255 255 255 / .65); }
+    .resumen .nota { margin-top: 14px; font-size: 15.5px; }
+    .fin .mono { color: var(--agua); }
     /* Cierre */
     .fin { background: radial-gradient(110% 90% at 8% 100%, #2E2E2E 0%, rgb(46 46 46 / 0) 60%), var(--marino-2); color: rgb(255 255 255 / .82); }
     .fin h2 { color: #fff; font-size: clamp(2.6rem, 6vw, 5.4rem); }
@@ -145,7 +166,9 @@
       .datos span { margin: 0; }
       .planes, .mes, .cond, .diag > div { grid-template-columns: 1fr; }
       .cond { gap: 28px; }
-      .ap-grid { grid-template-columns: 1fr; }
+      .ap-grid, .resumen { grid-template-columns: 1fr; }
+      .resumen .fila { flex-direction: column; gap: 4px; }
+      .resumen .fila b { text-align: left; }
       .pc { width: 100%; }
       .cel { width: 36%; right: 6px; bottom: -6px; border-width: 5px; border-radius: 20px; }
       .vistas { padding-bottom: 130px; }
@@ -221,13 +244,13 @@
 
   <section class="sec osc" id="opciones">
     <div class="ancho">
-      <p class="mono rv">Precios</p>
+      <p class="mono rv">Camino 1 · Mejorar la tienda de Tienda Nube</p>
       <h2 class="rv" data-visto="opciones">Tres opciones, <em>precio cerrado.</em></h2>
-      <p class="bajada rv">Las tres siguen en Tienda Nube, con los productos que ya cargaron. No hay que empezar de cero. Más abajo hay una cuarta opción, distinta: un catálogo propio.</p>
+      <p class="bajada rv">Las tres siguen en Tienda Nube, con los productos que ya cargaron. No hay que empezar de cero. Más abajo hay otro camino, distinto: un catálogo propio, fuera de Tienda Nube.</p>
       <div class="planes">
-        <article class="plan rv" data-nombre="Catálogo ordenado">
+        <article class="plan rv" data-nombre="Tienda simple">
           <p class="nombre">Opción 1</p>
-          <h3>Catálogo ordenado</h3>
+          <h3>Tienda simple</h3>
           <p class="precio"><span class="verificar">$300.000</span></p>
           <p class="plazo">Listo en 2 semanas</p>
           <ul>
@@ -273,7 +296,7 @@
 
   <section class="sec">
     <div class="ancho">
-      <p class="mono rv">Solo en la opción 3, todos los meses</p>
+      <p class="mono rv">Camino 1 · Solo en la opción 3, todos los meses</p>
       <h2 class="rv">Lo que cuesta <em>la publicidad.</em></h2>
       <div class="mes">
         <div class="rv"><p class="quien">A Meta, directo</p><p class="monto"><span class="verificar">desde $100.000</span><small>por mes</small></p><p>Es lo que cobran Instagram y Facebook por mostrar los anuncios. Lo pagan ustedes desde su cuenta, con el tope que elijan.</p></div>
@@ -283,9 +306,23 @@
     </div>
   </section>
 
-  <section class="sec" id="catalogo" style="padding-top:0">
+  <section class="sec" style="padding-top:0">
     <div class="ancho">
-      <p class="mono rv">Opción aparte · Catálogo propio</p>
+      <p class="mono rv">Camino 1 · Para empezar</p>
+      <h2 class="rv">Qué necesito <em>de su lado.</em></h2>
+      <div class="cond">
+        <div class="rv"><h3>Entrar a la tienda</h3><p>Un usuario en el panel de Tienda Nube. Con el plan básico se hace el rediseño desde el editor; si algo puntual necesitara un plan mayor, se los aviso antes de tocarlo.</p></div>
+        <div class="rv"><h3>Fotos de Temple</h3><p>Los locales, la vidriera, la gente atendiendo. Con el celular alcanza.</p></div>
+        <div class="rv"><h3>Qué se vende más</h3><p>Los diez productos que más salen en el local, para ponerlos arriba y en los anuncios.</p></div>
+        <div class="rv"><h3>El stock al día</h3><p>En la opción 1, elegir los productos que nunca faltan. En la 2 y la 3, que lo que se ve en la tienda sea lo que hay en el local, antes de publicar y después. Esa parte queda de su lado.</p></div>
+      </div>
+      <p class="aclara rv">La publicidad lleva gente a la tienda, y eso se ve en los números desde la primera semana. Cuánta de esa gente compra depende de los precios, el stock y el envío, y eso nadie lo puede prometer.</p>
+    </div>
+  </section>
+
+  <section class="sec cami2" id="catalogo">
+    <div class="ancho">
+      <p class="mono rv">Camino 2 · Catálogo propio, fuera de Tienda Nube</p>
       <h2 class="rv" data-visto="catalogo">Un catálogo para pedir <em>por WhatsApp.</em></h2>
       <p class="bajada rv">Otra forma de vender online, más parecida a cómo venden hoy en el local. El cliente elige talle, arma su pedido y lo manda por WhatsApp. Ustedes le contestan, confirman stock y coordinan el pago y el envío. Es un sitio propio, fuera de Tienda Nube, con otro diseño.</p>
       <div class="vistas rv">
@@ -312,24 +349,24 @@
     </div>
   </section>
 
-  <section class="sec" style="padding-top:0">
-    <div class="ancho">
-      <p class="mono rv">Para empezar</p>
-      <h2 class="rv">Qué necesito <em>de su lado.</em></h2>
-      <div class="cond">
-        <div class="rv"><h3>Entrar a la tienda</h3><p>Un usuario en el panel de Tienda Nube. Con el plan básico se hace el rediseño desde el editor; si algo puntual necesitara un plan mayor, se los aviso antes de tocarlo.</p></div>
-        <div class="rv"><h3>Fotos de Temple</h3><p>Los locales, la vidriera, la gente atendiendo. Con el celular alcanza.</p></div>
-        <div class="rv"><h3>Qué se vende más</h3><p>Los diez productos que más salen en el local, para ponerlos arriba y en los anuncios.</p></div>
-        <div class="rv"><h3>El stock al día</h3><p>En la opción 1, elegir los productos que nunca faltan. En la 2 y la 3, que lo que se ve en la tienda sea lo que hay en el local, antes de publicar y después. Esa parte queda de su lado.</p></div>
-      </div>
-      <p class="aclara rv">La publicidad lleva gente a la tienda, y eso se ve en los números desde la primera semana. Cuánta de esa gente compra depende de los precios, el stock y el envío, y eso nadie lo puede prometer.</p>
-    </div>
-  </section>
-
   <section class="sec fin osc">
     <div class="ancho">
-      <h2 class="rv" data-visto="final">¿Lo <em>charlamos?</em></h2>
-      <p class="bajada rv">Arianna, si alguna de las opciones les cierra, escribime y arrancamos. Si tienen dudas, también.</p>
+      <p class="mono rv">En resumen</p>
+      <h2 class="rv" data-visto="final">Dos caminos, <em>ustedes eligen.</em></h2>
+      <div class="resumen">
+        <div class="rv">
+          <p class="cual">Camino 1 · Mejorar la tienda de Tienda Nube</p>
+          <p class="fila"><span>Opción 1 · Tienda simple</span><b>$300.000</b></p>
+          <p class="fila"><span>Opción 2 · Tienda completa</span><b>$380.000</b></p>
+          <p class="fila"><span>Opción 3 · Tienda + publicidad <i>La recomendada</i></span><b>$450.000<small>+ $150.000 por mes, desde el 2.º mes</small></b></p>
+        </div>
+        <div class="rv">
+          <p class="cual">Camino 2 · Catálogo propio, fuera de Tienda Nube</p>
+          <p class="fila"><span>Catálogo con pedido por WhatsApp y panel</span><b>$600.000</b></p>
+          <p class="nota">Dejan Tienda Nube. Los pedidos llegan por WhatsApp y el pago se coordina como en el local.</p>
+        </div>
+      </div>
+      <p class="bajada rv">Arianna, decime qué camino y qué opción les cierra, y arrancamos. Si tienen dudas, también.</p>
       <div class="acc rv">
         <a class="boton claro" id="wa" href="https://wa.me/5491130011145?text=Hola%20Lautaro%2C%20vi%20la%20propuesta%20para%20la%20tienda%20de%20Temple%20y%20quiero%20que%20la%20charlemos." target="_blank" rel="noopener">Escribirle a Lautaro</a>
         <a class="otro" href="/portfolio/" target="_blank" rel="noopener">Ver otros trabajos</a>
