@@ -21,17 +21,23 @@
   /* El mismo lenguaje de la portada: el número gigante del preloader, la
      cursiva en rojo que glitchea (.gx, en style.css) y la caja de selección
      del hero, que acá está vacía porque la figura no está. */
+  /* La página entera entra en una pantalla: el cuerpo mide 100svh, el pie
+     va pegado abajo y lo del medio se reparte. Por eso los tamaños grandes
+     también topean por alto (svh) y no sólo por ancho. */
+  body { min-height: 100svh; display: flex; flex-direction: column; }
   .e404 {
     position: relative;
-    min-height: 100svh;
+    flex: 1;
     display: flex; flex-direction: column; justify-content: space-between;
-    gap: clamp(28px, 5vh, 56px);
-    padding: calc(var(--hd-h) + clamp(28px, 5vh, 72px)) 0 clamp(18px, 3vw, 40px);
+    gap: clamp(14px, 3svh, 48px);
+    padding: calc(var(--hd-h) + clamp(18px, 4svh, 64px)) 0 clamp(10px, 2svh, 24px);
     overflow: hidden;
   }
+  .e404-ft { padding-block: clamp(12px, 2svh, 22px) clamp(14px, 2.4svh, 26px); }
+  .e404-ft .ft__bar { margin-top: 0; padding-top: 0; border-top: 0; }
   .e404__t {
     margin-top: clamp(16px, 2vw, 26px);
-    font-size: clamp(44px, 5.6vw, 84px);
+    font-size: clamp(38px, min(5.6vw, 11svh), 84px);
     line-height: 1.02;
     letter-spacing: -.022em;
     font-variation-settings: var(--fv-display);
@@ -41,15 +47,15 @@
     font-variation-settings: normal; font-size: 1.09em; letter-spacing: -.01em;
     color: var(--signal);
   }
-  .e404__d { margin-top: clamp(14px, 1.8vw, 22px); max-width: 44ch; color: var(--fog); }
-  .e404__acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(22px, 3vw, 36px); }
+  .e404__d { margin-top: clamp(10px, 2svh, 22px); max-width: 44ch; color: var(--fog); }
+  .e404__acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(14px, 3svh, 36px); }
 
   .e404__pie { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
   .e404__n {
     --gx-a: var(--signal);
     font-family: var(--sans);
     font-variation-settings: 'wdth' 100, 'wght' 300;
-    font-size: clamp(120px, min(24vw, 34svh), 400px);
+    font-size: clamp(96px, min(24vw, 27svh), 400px);
     line-height: .76;
     letter-spacing: -.045em;
     font-variant-numeric: tabular-nums;
@@ -66,10 +72,9 @@
   .e404__box {
     position: absolute;
     right: calc(var(--gut) + clamp(0px, 6vw, 110px));
-    top: calc(var(--hd-h) + clamp(56px, 12vh, 120px));
-    width: clamp(170px, 19vw, 300px);
+    top: calc(var(--hd-h) + clamp(40px, 9svh, 110px));
+    height: min(56svh, 34vw);
     aspect-ratio: 390 / 707;
-    max-height: 62svh;
     border: 1px solid var(--bone);
   }
   .e404__box b {
@@ -89,13 +94,26 @@
   }
   .e404__box svg { position: absolute; left: 46%; top: 44%; width: 22px; height: 22px; }
 
-  .e404 + .ft { border-top: 1px solid var(--bone-06); }
-
   @media (max-width: 860px) {
     .e404__box { display: none; }
-    .e404__n { font-size: 44vw; }
+    .e404__n { font-size: min(44vw, 21svh); }
+    .e404__d { font-size: 15.5px; }
+    /* los tres botones ya llevan a todos lados: abajo queda sólo la firma */
+    .e404-ft .ft__nav { display: none; }
     .e404__pie { flex-direction: column-reverse; align-items: flex-start; gap: 6px; }
     .e404__tag { text-align: left; padding-bottom: 0; }
+  }
+  /* pantallas bajas: el número se achica y se va lo accesorio antes que cortar */
+  @media (max-height: 660px) {
+    .e404__n { font-size: min(24vw, 21svh); }
+    .e404__tag { display: none; }
+  }
+  @media (max-height: 660px) and (max-width: 860px) {
+    .e404__n { font-size: min(44vw, 15svh); }
+  }
+  @media (max-height: 600px) and (max-width: 860px) {
+    .e404-ft { display: none; }
+    .e404__n { font-size: min(44vw, 13svh); }
   }
 </style>
 </head>
@@ -134,7 +152,7 @@
   </div>
 </main>
 
-<footer class="ft" style="padding-block: 28px 34px">
+<footer class="ft e404-ft">
   <div class="wrap ft__in">
     <div class="ft__bar">
       <p>© <span id="year">2026</span> Lautaro Mendez · Buenos Aires</p>
