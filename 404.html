@@ -18,42 +18,90 @@
 <link rel="stylesheet" href="/css/style.css">
 
 <style>
+  /* El mismo lenguaje de la portada: el número gigante del preloader, la
+     cursiva en rojo que glitchea (.gx, en style.css) y la caja de selección
+     del hero, que acá está vacía porque la figura no está. */
   .e404 {
+    position: relative;
     min-height: 100svh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding-block: clamp(90px, 14vw, 150px);
+    display: flex; flex-direction: column; justify-content: space-between;
+    gap: clamp(28px, 5vh, 56px);
+    padding: calc(var(--hd-h) + clamp(28px, 5vh, 72px)) 0 clamp(18px, 3vw, 40px);
+    overflow: hidden;
   }
-  .e404__n {
-    font-family: var(--mono);
-    font-size: clamp(56px, 13vw, 132px);
-    font-weight: 200;
-    line-height: 1;
-    letter-spacing: -.02em;
-    color: var(--steel);
-    /* el cero del medio en acento: el rojo entra como destello, no como bloque */
-  }
-  .e404__n i { font-style: normal; color: var(--signal); }
   .e404__t {
-    margin-top: clamp(18px, 2.4vw, 30px);
-    font-size: clamp(30px, 5.6vw, 68px);
-    line-height: 1.04;
+    margin-top: clamp(16px, 2vw, 26px);
+    font-size: clamp(44px, 5.6vw, 84px);
+    line-height: 1.02;
     letter-spacing: -.022em;
     font-variation-settings: var(--fv-display);
-    text-wrap: balance;
   }
-  .e404__d {
-    margin-top: clamp(14px, 1.8vw, 22px);
-    max-width: 44ch;
-    color: var(--fog);
+  .e404__t em {
+    font-family: var(--serif); font-style: italic; font-weight: 400;
+    font-variation-settings: normal; font-size: 1.09em; letter-spacing: -.01em;
+    color: var(--signal);
   }
-  .e404__acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(26px, 3.4vw, 40px); }
+  .e404__d { margin-top: clamp(14px, 1.8vw, 22px); max-width: 44ch; color: var(--fog); }
+  .e404__acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(22px, 3vw, 36px); }
+
+  .e404__pie { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+  .e404__n {
+    --gx-a: var(--signal);
+    font-family: var(--sans);
+    font-variation-settings: 'wdth' 100, 'wght' 300;
+    font-size: clamp(120px, min(24vw, 34svh), 400px);
+    line-height: .76;
+    letter-spacing: -.045em;
+    font-variant-numeric: tabular-nums;
+    color: var(--bone);
+    margin-left: -.05em;
+  }
+  .e404__tag {
+    font-family: var(--mono); font-size: 11px; font-weight: 500;
+    letter-spacing: .16em; text-transform: uppercase; line-height: 1.7;
+    color: var(--fog); text-align: right; padding-bottom: 1.2em;
+  }
+
+  /* la caja de selección, sin nada adentro */
+  .e404__box {
+    position: absolute;
+    right: calc(var(--gut) + clamp(0px, 6vw, 110px));
+    top: calc(var(--hd-h) + clamp(56px, 12vh, 120px));
+    width: clamp(170px, 19vw, 300px);
+    aspect-ratio: 390 / 707;
+    max-height: 62svh;
+    border: 1px solid var(--bone);
+  }
+  .e404__box b {
+    position: absolute; width: 9px; height: 9px; margin: -5px;
+    border: 1px solid var(--bone); background: var(--void);
+  }
+  .e404__box b:nth-of-type(1) { left: 0; top: 0; }
+  .e404__box b:nth-of-type(2) { left: 100%; top: 0; }
+  .e404__box b:nth-of-type(3) { left: 0; top: 100%; }
+  .e404__box b:nth-of-type(4) { left: 100%; top: 100%; }
+  .e404__box span {
+    position: absolute; left: -1px; bottom: 100%; margin-bottom: 9px;
+    padding: 5px 7px;
+    background: var(--void); color: var(--bone);
+    font-family: var(--mono); font-size: 11px; line-height: 1; letter-spacing: .04em;
+    white-space: nowrap; border: 1px solid var(--bone-12);
+  }
+  .e404__box svg { position: absolute; left: 46%; top: 44%; width: 22px; height: 22px; }
+
+  .e404 + .ft { border-top: 1px solid var(--bone-06); }
+
+  @media (max-width: 860px) {
+    .e404__box { display: none; }
+    .e404__n { font-size: 44vw; }
+    .e404__pie { flex-direction: column-reverse; align-items: flex-start; gap: 6px; }
+    .e404__tag { text-align: left; padding-bottom: 0; }
+  }
 </style>
 </head>
 
 <body>
-<header class="hd is-stuck">
+<header class="hd">
   <div class="hd__in">
     <a class="mark" href="/" aria-label="Lautaro Mendez, ir al inicio">
       <span class="lock lock--mark"><span class="lock__a">Lautaro</span><span class="lock__b">Mendez.</span></span>
@@ -61,20 +109,32 @@
   </div>
 </header>
 
-<main class="wrap e404">
-  <p class="eyebrow"><i class="dot"></i>Error 404</p>
-  <p class="e404__n" aria-hidden="true">4<i>0</i>4</p>
-  <h1 class="e404__t">Esta página no existe.</h1>
-  <p class="e404__d">Puede que el link esté viejo o que me haya equivocado yo escribiéndolo.
-    Lo que sí está, está acá abajo.</p>
-  <div class="e404__acts">
-    <a class="btn btn--solid" href="/">Ir al inicio</a>
-    <a class="btn btn--ghost" href="/portfolio/">Ver el portfolio</a>
-    <a class="btn btn--ghost" href="https://wa.me/5491130011145?text=Hola%20Lautaro%2C%20te%20escribo%20desde%20la%20web." target="_blank" rel="noopener">WhatsApp</a>
+<main class="e404">
+  <div class="wrap">
+    <p class="eyebrow"><i class="dot"></i>Error 404</p>
+    <h1 class="e404__t">Esta página<br><em class="gx" id="e404Em" data-t="no existe.">no existe.</em></h1>
+    <p class="e404__d">Puede que el link esté viejo o que me haya equivocado yo escribiéndolo.
+      Lo que sí está, está acá abajo.</p>
+    <div class="e404__acts">
+      <a class="btn btn--solid" href="/">Ir al inicio</a>
+      <a class="btn btn--ghost" href="/portfolio/">Ver el portfolio</a>
+      <a class="btn btn--ghost" href="https://wa.me/5491130011145?text=Hola%20Lautaro%2C%20te%20escribo%20desde%20la%20web." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="e404__box" aria-hidden="true">
+    <b></b><b></b><b></b><b></b>
+    <span>figura_404 · 0 × 0</span>
+    <svg viewBox="0 0 22 22"><path d="M2 1.5 L2 17.5 L6.6 13.4 L9.6 20.2 L12.6 18.9 L9.7 12.3 L15.8 12.3 Z" fill="#EDEBE8" stroke="#0A0B0D" stroke-width="1.2" stroke-linejoin="round"/></svg>
+  </div>
+
+  <div class="wrap e404__pie" aria-hidden="true">
+    <p class="e404__n"><span class="gx" id="e404N" data-t="404">404</span></p>
+    <p class="e404__tag">Página no encontrada<br>Buenos Aires</p>
   </div>
 </main>
 
-<footer class="ft" style="padding-block: clamp(48px, 7vw, 90px) 34px">
+<footer class="ft" style="padding-block: 28px 34px">
   <div class="wrap ft__in">
     <div class="ft__bar">
       <p>© <span id="year">2026</span> Lautaro Mendez · Buenos Aires</p>
@@ -87,6 +147,25 @@
   </div>
 </footer>
 
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+/* el 404 y "no existe." glitchean cada tanto, a destiempo; sin movimiento
+   pedido por el visitante quedan quietos */
+(function () {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function ciclo(el, base, azar, primero) {
+    if (!el) return;
+    el.addEventListener('animationend', function (e) { if (e.target === el) el.classList.remove('is-glitch'); });
+    (function sig(espera) {
+      setTimeout(function () {
+        if (!document.hidden) { el.classList.remove('is-glitch'); void el.offsetWidth; el.classList.add('is-glitch'); }
+        sig(base + Math.random() * azar);
+      }, espera);
+    })(primero);
+  }
+  ciclo(document.getElementById('e404N'), 2600, 2600, 700);
+  ciclo(document.getElementById('e404Em'), 3800, 3200, 1900);
+})();
+</script>
 </body>
 </html>

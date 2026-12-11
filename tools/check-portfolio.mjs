@@ -142,55 +142,39 @@ console.log('\n[2] Filtros');
   await page.close();
 }
 
-/* ── 3. Titular con morph ─────────────────────────────────────────────── */
+/* ── 3. Titular ────────────────────────────────────────────────────────── */
 console.log('\n[3] Titular');
 {
   const page = await open();
   await sleep(2200);
 
-  const paths = await page.$$eval('#pfH1 path', (p) => p.length);
-  is(paths === 16, 'se armaron los 16 paths de "Proyectos reales."', `hay ${paths}`);
+  const tit = await page.evaluate(() => {
+    const h1 = document.querySelector('#pfH1'), em = h1.querySelector('em');
+    return {
+      aria: h1.getAttribute('aria-label'), txt: h1.innerText.replace(/\s+/g, ' ').trim(),
+      letras: h1.querySelectorAll('.pf-h1__l').length,
+      rojo: getComputedStyle(em).color.replace(/\s/g, ''),
+      cursiva: getComputedStyle(em).fontStyle, fs: parseFloat(getComputedStyle(h1).fontSize),
+      libs: !!window.MorphSVGPlugin || !!window.opentype
+    };
+  });
+  is(tit.aria === 'Proyectos reales.' && tit.txt === 'Proyectos reales.', 'el título dice "Proyectos reales." y lo guarda en aria-label', `${tit.txt} · ${tit.aria}`);
+  is(tit.letras === 9, '"Proyectos" quedó partido en 9 letras para la onda', `hay ${tit.letras}`);
+  is(tit.rojo === 'rgb(255,45,70)' && tit.cursiva === 'italic', '"reales." va en cursiva y en rojo, como "siete segundos" en la portada', `${tit.rojo} · ${tit.cursiva}`);
+  is(tit.fs >= 60 && tit.fs <= 112, 'el titular usa la escala del título de la portada', `${tit.fs.toFixed(0)}px`);
+  is(!tit.libs, 'ya no se cargan MorphSVG ni opentype.js');
 
-  const plano = await page.$$eval('#pfH1 text', (t) =>
-    t.every((x) => getComputedStyle(x).visibility === 'hidden' || +getComputedStyle(x).opacity === 0));
-  is(plano, 'el texto plano se apagó recién después del morph');
+  const gl = await page.evaluate(async () => {
+    window.__pfTitular.glitch();
+    await new Promise((r) => setTimeout(r, 60));
+    const em = document.querySelector('#pfH1 em'), on = em.classList.contains('is-glitch');
+    await new Promise((r) => setTimeout(r, 700));
+    return { on, off: !em.classList.contains('is-glitch') };
+  });
+  is(gl.on && gl.off, '"reales." glitchea y vuelve a quedar quieto');
 
-  /* El color se lee normalizado a rgb y se espera a que la entrada del morph
-     cierre. Mientras el tween corre GSAP escribe el fill como rgb(); buscar el
-     texto "FF2D46" a los 2,2s ataba la aserción al milisegundo exacto en que
-     se miraba, y una tarjeta más en la grilla ya alcanzaba para romperla. */
-  const CANON = `(el) => {
-    const f = el.getAttribute('fill');
-    if (!f.startsWith('#')) return f.replace(/\\s/g, '');
-    const h = f.slice(1);
-    return 'rgb(' + [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16)) + ')';
-  }`;
-  const SIGNAL = 'rgb(255,45,70)', HUESO = 'rgb(237,235,232)';
-
-  let cerro = true;
-  await page.waitForFunction(
-    `[...document.querySelectorAll('#pfH1 path')].map(${CANON})
-       .filter((c) => c === '${HUESO}').length === 15`,
-    { timeout: 8000 }
-  ).catch(() => (cerro = false));
-  is(cerro, 'la entrada del morph cierra en las letras armadas');
-
-  const rojos = await page.$$eval('#pfH1 path',
-    (p, canon, signal) => p.map(new Function('return ' + canon)()).filter((c) => c === signal).length,
-    CANON, SIGNAL);
-  is(rojos === 1, 'sólo el punto final va en rojo', `${rojos} paths rojos`);
-
-  const vb = await page.$eval('#pfH1', (s) => s.getAttribute('viewBox'));
-  is(/^-?\d+ \d+ \d+ \d+$/.test(vb) && +vb.split(' ')[3] < 340,
-     'el viewBox se recortó a la tinta real, sin aire muerto abajo', vb);
-
-  /* El titular está dibujado a 150 unidades de cuerpo: el tamaño con el que
-     se ve en pantalla es (ancho renderizado ÷ ancho del viewBox) × 150. Tiene
-     que caer en la misma escala que el H1 de la home, que topea en 80px. */
-  const cuerpo = await page.$eval('#pfH1', (s) =>
-    s.getBoundingClientRect().width / +s.getAttribute('viewBox').split(' ')[2] * 150);
-  is(cuerpo > 60 && cuerpo <= 82, 'el titular respeta la escala del H1 de la home',
-     `se ve a ${cuerpo.toFixed(0)}px de cuerpo`);
+  const big = await page.evaluate(() => { const b = document.querySelector('#pfN'); return { fs: parseFloat(getComputedStyle(b).fontSize), t: b.dataset.t, txt: b.textContent.trim() }; });
+  is(big.fs >= 200 && big.t === big.txt, 'la cantidad de proyectos va en grande, como el contador del preloader', `${big.fs.toFixed(0)}px · ${big.txt}`);
 
   /* Con el titular en escala, la grilla tiene que asomar en un portátil. */
   const asoma = await page.evaluate(() =>
@@ -249,8 +233,8 @@ console.log('\n[5] prefers-reduced-motion');
   is(opacas, 'ninguna tarjeta queda invisible esperando una animación');
 
   is(await page.$$eval('.pf-card__gl', (c) => c.length) === 0, 'el shader no se instancia');
-  is(await page.$$eval('#pfH1 path', (p) => p.length) === 0, 'el titular no se morphea');
-  is(await page.$eval('#pfH1 text', (t) => getComputedStyle(t).visibility) === 'visible',
+  is(await page.$$eval('#pfH1 .pf-h1__l', (p) => p.length) === 0, 'el titular no se parte en letras');
+  is(await page.$eval('#pfH1', (t) => t.innerText.replace(/\s+/g, ' ').trim()) === 'Proyectos reales.',
      'el titular queda como texto plano legible');
   is(await page.$eval('#pfN', (e) => e.textContent.trim()) === String(TOTAL), 'el contador muestra el total sin animar');
   await page.close();

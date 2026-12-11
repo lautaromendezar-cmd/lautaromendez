@@ -70,25 +70,19 @@ falla si no coinciden — que es exactamente cómo se descubrió que la home dec
 
 ## Las animaciones
 
-**El titular se arma con MorphSVG.** Dieciséis formas geométricas se
-transforman en las letras de "Proyectos reales.", se quedan armadas unos
-segundos y vuelven a la forma. Los contornos salen de Archivo con opentype.js,
-que se baja como fuente estática desde fontsource.
+**El titular es el de la portada.** "Proyectos" en Archivo liviana y
+"reales." en cursiva serif y en rojo, igual que "siete segundos". Cada 6 a 9
+segundos una onda recorre "Proyectos" letra por letra (la fuente es variable y
+engorda un instante) y al final "reales." glitchea (clase `.gx`, definida en
+`../css/style.css`); a veces glitchea solo. Antes el titular se armaba con
+MorphSVG y opentype.js: se sacó para que la página hable igual que la portada,
+y de paso son dos librerías menos.
 
-Tres cosas de ese titular:
-
-- **El `<text>` de adentro del `<svg>` es el estado de reposo y se ve siempre.**
-  El JS lo apaga recién cuando ya construyó los paths. Si no hay JS, si el CDN
-  no llega, si el `fetch` de la fuente falla o si el visitante pidió menos
-  movimiento, queda el texto plano — el mismo criterio que el H1 de la home.
-- **De rojo entra sólo el punto final**, que es el mismo gesto que el punto de
-  "Lautaro Mendez." del logotipo. Las otras quince letras van de gris a hueso.
-  La versión anterior las prendía las dieciséis en violeta a la vez: en este
-  sistema eso se come de un saque todo el presupuesto de acento de la página.
-- **El tamaño se ata al del H1 de la home.** Los paths están dibujados a 150
-  unidades de cuerpo y el `<svg>` se mide en `em`, así que el `font-size:
-  clamp(32px, 5.6vw, 80px)` de `.pf-h1` —el mismo de `.hero__h1`— manda igual
-  que en cualquier texto. El JS escribe el ancho medido en `--pf-h1-w`.
+- **Sin JS, sin GSAP o con reduced-motion queda el texto plano.** El JS lo
+  parte en letras recién al arrancar y deja la frase en `aria-label`.
+- **La cantidad de proyectos va en grande** a la derecha, del tamaño del
+  contador del preloader: sube a los saltos y glitchea al llegar. Sigue
+  saliendo de `PROYECTOS.length`.
 
 **Las capturas llevan un shader al scrollear:** una onda y una separación de
 canales RGB proporcional a la velocidad. Va en **WebGL crudo**, sin three.js:

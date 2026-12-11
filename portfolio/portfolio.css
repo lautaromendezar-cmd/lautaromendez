@@ -27,39 +27,51 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.pf-hero__in { position: relative; z-index: 1; }
+.pf-hero__in {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(24px, 4vw, 64px);
+}
 
-/* El titular vive en un <svg> porque el morph necesita <path>, no texto. Las
-   dos capas <text> de adentro son el estado estático: se ven siempre, y el JS
-   recién las apaga cuando pudo construir los paths. Si no hay JS, si falla el
-   CDN o si el visitante pidió menos movimiento, lo que queda es este texto
-   plano — igual que el H1 de la home. */
-/* El <svg> se dimensiona en em y no en px para que el titular use EXACTAMENTE
-   la misma escala que el H1 de la home. Los paths están dibujados a 150
-   unidades de cuerpo, así que el ancho es (tinta ÷ 150) em: cambiando el
-   font-size de acá, el titular escala igual que cualquier texto.
-   --pf-h1-w es el ancho de la tinta medida; el 646 de respaldo es lo que mide
-   "Proyectos" en Archivo si el JS nunca llega a medir nada. */
+/* El título de la portada, tal cual: palo seco liviano y la cursiva en rojo.
+   El JS lo parte en letras para la onda; "reales." no entra y glitchea (.gx
+   está en style.css). Sin JS queda este texto, entero y legible. */
 .pf-h1 {
-  font-size: clamp(32px, 5.6vw, 80px);   /* el mismo clamp que .hero__h1 */
-  width: calc(var(--pf-h1-w, 646) / 150 * 1em);
-  max-width: 100%;
-  height: auto;
-  margin: clamp(20px, 2.6vw, 34px) 0 0;
-  overflow: visible;
-}
-.pf-h1__t {
-  font-family: var(--sans);
+  font-size: clamp(40px, 7.4vw, 112px);
   font-variation-settings: var(--fv-display);
-  font-size: 150px;
-  letter-spacing: -.026em;
-  fill: var(--bone);
+  line-height: 1.02;
+  letter-spacing: -.022em;
+  margin: clamp(20px, 2.6vw, 34px) 0 0;
 }
-/* El punto final es el único rojo del titular. Es el mismo gesto que el punto
-   de "Lautaro Mendez." del logotipo, y mantiene el acento en dosis mínima:
-   si las 16 letras entraran en rojo se comería el presupuesto de toda la
-   página de una sola vez. */
-.pf-h1__dot { fill: var(--signal); }
+.pf-h1__a { display: block; }
+.pf-h1 em {
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-variation-settings: normal; font-size: 1.09em; letter-spacing: -.01em;
+  color: var(--signal);
+}
+.pf-h1__l { display: inline-block; }
+
+/* la cantidad de proyectos, del tamaño del contador del preloader */
+.pf-big {
+  display: flex; align-items: flex-end; gap: clamp(10px, 1.4vw, 20px);
+  color: var(--bone);
+}
+.pf-big b {
+  --gx-a: var(--signal);
+  font-family: var(--sans);
+  font-variation-settings: 'wdth' 100, 'wght' 300;
+  font-size: clamp(120px, 22vw, 330px);
+  line-height: .76;
+  letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums;
+}
+.pf-big span {
+  font-family: var(--mono); font-size: 11.5px; font-weight: 500;
+  letter-spacing: .16em; text-transform: uppercase; line-height: 1.7;
+  color: var(--fog);
+}
 
 .pf-hero__sub {
   margin-top: clamp(20px, 2.4vw, 30px);
@@ -301,7 +313,10 @@
 }
 @media (max-width: 860px) {
   .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .pf-h1__t { font-size: 150px; }
+  /* el número baja a su propia fila, a la derecha */
+  .pf-hero__in { grid-template-columns: minmax(0, 1fr); }
+  .pf-big { justify-content: flex-end; margin-top: 8px; }
+  .pf-big b { font-size: 38vw; }
 }
 @media (max-width: 560px) {
   .pf-grid { grid-template-columns: minmax(0, 1fr); }

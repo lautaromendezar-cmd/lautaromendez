@@ -67,37 +67,28 @@
 <main id="main">
 
 <!-- ═══════════════════════════════════════════════════════════════════════
-     HERO
-
-     El titular va en <svg> porque el morph necesita <path> y no texto. Las
-     dos capas <text> son el estado estático y se ven SIEMPRE: el JS recién
-     las apaga cuando pudo construir los paths con la fuente descargada. Sin
-     JS, sin CDN o con reduced-motion queda este texto plano — el mismo
-     criterio que el H1 de la home, que tampoco depende de JS para existir.
+     HERO — el mismo lenguaje de la portada: el título con la onda letra por
+     letra y la cursiva en rojo que glitchea, y la cantidad de proyectos en
+     grande, como el contador del preloader. El número sale de portfolio.js.
      ═══════════════════════════════════════════════════════════════════════ -->
 <section class="pf-hero">
   <i class="pf-hero__grain" aria-hidden="true"></i>
   <div class="wrap pf-hero__in">
-    <p class="eyebrow"><i class="dot"></i>Portfolio</p>
+    <div class="pf-hero__txt">
+      <p class="eyebrow"><i class="dot"></i>Portfolio</p>
 
-    <h1>
-      <!-- El viewBox de arranque está calzado a la tinta de estas dos líneas
-           en Archivo a 150 de cuerpo. El JS lo vuelve a medir con la fuente
-           real y lo ajusta; esto es lo que se ve si nunca llega a hacerlo. -->
-      <svg class="pf-h1" id="pfH1" viewBox="-4 47 654 291" role="img" aria-label="Proyectos reales.">
-        <text class="pf-h1__t" x="0" y="160">Proyectos</text>
-        <text class="pf-h1__t" x="0" y="330">reales<tspan class="pf-h1__dot">.</tspan></text>
-      </svg>
-    </h1>
+      <h1 class="pf-h1" id="pfH1"><span class="pf-h1__a">Proyectos</span> <em class="gx" data-t="reales.">reales.</em></h1>
 
-    <p class="pf-hero__sub">Todos publicados y andando. Cada uno tiene su link:
-      <b>entrá y miralos</b>, que es la única forma honesta de mostrar un sitio.</p>
+      <p class="pf-hero__sub">Todos publicados y andando. Cada uno tiene su link:
+        <b>entrá y miralos</b>, que es la única forma honesta de mostrar un sitio.</p>
 
-    <ul class="pf-meta">
-      <li><b id="pfN">36</b> proyectos</li>
-      <li><b id="pfR">8</b> rubros</li>
-      <li>Buenos Aires</li>
-    </ul>
+      <ul class="pf-meta">
+        <li><b id="pfR">8</b> rubros</li>
+        <li>Buenos Aires</li>
+      </ul>
+    </div>
+
+    <p class="pf-big"><b class="gx" id="pfN" data-t="36">36</b> <span>proyectos<br>publicados</span></p>
   </div>
 </section>
 
@@ -158,15 +149,12 @@
 </footer>
 
 <!-- ═══ GSAP 3.15 desde jsDelivr, igual que la home ════════════════════════
-     MorphSVG arma el titular y opentype.js le saca los contornos a Archivo.
      El shader de las capturas va en WebGL crudo, adentro de portfolio.js: no
-     hay three.js ni ninguna otra librería. Los dos plugins son opcionales —
-     si no llegan, el titular queda como texto plano y la página entera sigue.
+     hay three.js ni ninguna otra librería. Si GSAP no llega, la página queda
+     armada y navegable, sin animaciones.
      ═══════════════════════════════════════════════════════════════════════ -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/MorphSVGPlugin.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
 <script src="portfolio.js"></script>
 <!-- El mismo píxel que la home: mismo archivo, mismo ID -->
 <script src="../js/pixel.js" defer></script>

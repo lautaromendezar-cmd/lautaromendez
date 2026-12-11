@@ -207,18 +207,19 @@ function contadores() {
   if (rEl) rEl.textContent = rubros;
   if (!nEl) return;
 
-  if (REDUCED || !window.gsap) { nEl.textContent = total; return; }
+  const poner = (v) => { nEl.textContent = v; nEl.dataset.t = v; };
+  if (REDUCED || !window.gsap) { poner(total); return; }
 
+  /* sube a los saltos, como el contador del preloader, y glitchea al llegar */
   const obj = { v: 0 };
   gsap.to(obj, {
     v: total,
     duration: 1.1,
-    ease: 'expo.out',
-    /* onUpdate y no un tween sobre textContent: gsap.to({}) no dispara
-       onUpdate si el objeto no tiene la propiedad que se anima */
-    onUpdate: () => { nEl.textContent = Math.round(obj.v); },
-    onComplete: () => { nEl.textContent = total; }
+    ease: 'steps(9)',
+    onUpdate: () => poner(Math.round(obj.v)),
+    onComplete: () => { poner(total); nEl.classList.add('is-glitch'); }
   });
+  nEl.addEventListener('animationend', (e) => { if (e.target === nEl) nEl.classList.remove('is-glitch'); });
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
@@ -508,160 +509,47 @@ function shader() {
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
-   TITULAR — las letras se arman desde formas geométricas (MorphSVG).
+   TITULAR — el mismo gesto que el título de la portada.
 
-   El texto plano del <svg> es el estado de reposo y se ve siempre. Recién
-   cuando se pudo bajar y parsear la fuente se lo apaga y entran los paths.
-   Cualquier eslabón que falle —el CDN, el fetch, el parseo— deja el titular
-   legible: por eso todo cuelga de un .catch() que no hace nada.
-
-   Del rojo: entra SÓLO el punto final, que es el mismo gesto del punto de
-   "Lautaro Mendez." del logotipo. Las 15 letras restantes van de gris a
-   hueso. Con la paleta vieja las 16 entraban en violeta a la vez; en este
-   sistema eso se comería de un saque todo el presupuesto de acento.
+   Cada tantos segundos una onda recorre "Proyectos" letra por letra (la
+   Archivo es variable y engorda un instante) y, cuando llega al final,
+   "reales." glitchea (clase .gx de style.css). A veces glitchea solo.
+   El h1 guarda la frase entera en aria-label; sin JS o con reduced-motion
+   queda el texto plano.
    ══════════════════════════════════════════════════════════════════════════ */
 function titular() {
-  const svg = $('#pfH1');
-  if (!svg || REDUCED) return;
-  if (!window.gsap || !window.MorphSVGPlugin || !window.opentype) return;
+  const h1 = $('#pfH1'), a = $('.pf-h1__a', h1), em = $('em', h1);
+  if (!h1 || !a || REDUCED || !window.gsap) return;
 
-  gsap.registerPlugin(MorphSVGPlugin);
+  h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
+  const letras = [...a.textContent].map((ch) => {
+    const l = document.createElement('span');
+    l.className = 'pf-h1__l'; l.setAttribute('aria-hidden', 'true'); l.textContent = ch;
+    return l;
+  });
+  a.replaceChildren(...letras);
 
-  const FUENTE = 'https://cdn.jsdelivr.net/npm/@fontsource/archivo/files/archivo-latin-300-normal.woff';
-  const NS = 'http://www.w3.org/2000/svg';
-  const FS = 150;
-  const LINEAS = [{ txt: 'Proyectos', y: 160 }, { txt: 'reales.', y: 330 }];
-
-  const GRIS   = token('--fog')    || '#7D8491';
-  const HUESO  = token('--bone')   || '#EDEBE8';
-  const SIGNAL = token('--signal') || '#FF2D46';
-
-  fetch(FUENTE)
-    .then((res) => (res.ok ? res.arrayBuffer() : Promise.reject(new Error(res.status))))
-    .then((buf) => armar(opentype.parse(buf)))
-    .catch(() => { /* queda el texto plano, que ya está en pantalla */ });
-
-  /* opentype.js devuelve comandos Q (cuadráticos) para fuentes TrueType.
-     MorphSVG sólo entiende M/L/C/Z: si le llega una Q toma la cadena entera
-     por un selector CSS y revienta en querySelectorAll. Se elevan a cúbicas. */
-  function aCubicas(path) {
-    let d = '', x = 0, y = 0;
-    for (const c of path.commands) {
-      if (c.type === 'M' || c.type === 'L') {
-        d += c.type + c.x.toFixed(2) + ' ' + c.y.toFixed(2) + ' ';
-        x = c.x; y = c.y;
-      } else if (c.type === 'Q') {
-        d += 'C' + (2 / 3 * c.x1 + 1 / 3 * x).toFixed(2) + ' ' + (2 / 3 * c.y1 + 1 / 3 * y).toFixed(2)
-           + ' ' + (2 / 3 * c.x1 + 1 / 3 * c.x).toFixed(2) + ' ' + (2 / 3 * c.y1 + 1 / 3 * c.y).toFixed(2)
-           + ' ' + c.x.toFixed(2) + ' ' + c.y.toFixed(2) + ' ';
-        x = c.x; y = c.y;
-      } else if (c.type === 'C') {
-        d += 'C' + c.x1.toFixed(2) + ' ' + c.y1.toFixed(2) + ' ' + c.x2.toFixed(2) + ' '
-           + c.y2.toFixed(2) + ' ' + c.x.toFixed(2) + ' ' + c.y.toFixed(2) + ' ';
-        x = c.x; y = c.y;
-      } else if (c.type === 'Z') {
-        d += 'Z ';
-      }
-    }
-    return d.trim();
-  }
-
-  /* Formas de reposo, todas centradas en el mismo punto que la letra que van
-     a formar: así el morph no arrastra la pieza por la pantalla. */
-  const FORMAS = [
-    (cx, cy, r) => { const d = r.toFixed(1), x = (cx - r).toFixed(1), w = (2 * r).toFixed(1);
-                     return `M${x},${cy.toFixed(1)} a${d},${d} 0 1,0 ${w},0 a${d},${d} 0 1,0 -${w},0 Z`; },
-    (cx, cy, r) => `M${(cx - r).toFixed(1)},${(cy - r).toFixed(1)} L${(cx + r).toFixed(1)},${(cy - r).toFixed(1)} `
-                 + `L${(cx + r).toFixed(1)},${(cy + r).toFixed(1)} L${(cx - r).toFixed(1)},${(cy + r).toFixed(1)} Z`,
-    (cx, cy, r) => `M${cx.toFixed(1)},${(cy - r).toFixed(1)} L${(cx + r).toFixed(1)},${cy.toFixed(1)} `
-                 + `L${cx.toFixed(1)},${(cy + r).toFixed(1)} L${(cx - r).toFixed(1)},${cy.toFixed(1)} Z`,
-    (cx, cy, r) => `M${cx.toFixed(1)},${(cy - r).toFixed(1)} L${(cx + r).toFixed(1)},${(cy + r).toFixed(1)} `
-                 + `L${(cx - r).toFixed(1)},${(cy + r).toFixed(1)} Z`
-  ];
-
-  function armar(fuente) {
-    const letras = [];
-    const caja = { x2: 0, y1: Infinity, y2: -Infinity };
-
-    LINEAS.forEach((ln) => {
-      /* getPaths() ya devuelve una Path por carácter, escalada y ubicada.
-         El offset alinea la tinta contra x=0: el titular va a la izquierda,
-         igual que el H1 de la home, no centrado. */
-      const bb = fuente.getPath(ln.txt, 0, 0, FS, { kerning: true }).getBoundingBox();
-      fuente.getPaths(ln.txt, -bb.x1, ln.y, FS, { kerning: true }).forEach((p, i) => {
-        const b = p.getBoundingBox();
-        if (!b || !isFinite(b.x1) || b.x2 <= b.x1) return;
-        caja.x2 = Math.max(caja.x2, b.x2);
-        caja.y1 = Math.min(caja.y1, b.y1);
-        caja.y2 = Math.max(caja.y2, b.y2);
-        letras.push({
-          d: aCubicas(p),
-          cx: (b.x1 + b.x2) / 2,
-          cy: (b.y1 + b.y2) / 2,
-          r: Math.max(b.x2 - b.x1, b.y2 - b.y1) * 0.54,
-          /* el punto final: último carácter de la última línea */
-          punto: ln.txt.endsWith('.') && i === ln.txt.length - 1
-        });
-      });
+  const FV = (w) => `'wdth' 100, 'wght' ${w}`;
+  const quieto = () => document.hidden || scrollY > innerHeight * .5;
+  const glitch = () => {
+    if (!em || quieto()) return;
+    em.classList.remove('is-glitch'); void em.offsetWidth; em.classList.add('is-glitch');
+  };
+  em?.addEventListener('animationend', (e) => { if (e.target === em) em.classList.remove('is-glitch'); });
+  const onda = () => {
+    if (quieto()) return;
+    letras.forEach((el, i) => {
+      gsap.timeline({ delay: i * .055 })
+        .fromTo(el, { fontVariationSettings: FV(330) }, { fontVariationSettings: FV(540), duration: .16, ease: 'power2.out' })
+        .to(el, { fontVariationSettings: FV(330), duration: .42, ease: 'power2.inOut', clearProps: 'fontVariationSettings' });
     });
-
-    if (!letras.length) return;
-
-    /* El lienzo se recorta a la tinta REAL, alto incluido. Con el viewBox
-       fijo de 400 sobraban ~90px muertos abajo de la última línea: como el
-       <svg> escala por ancho, ese aire se traducía en un hero de casi 500px
-       que empujaba la grilla entera abajo del pliegue. */
-    const m = 4;
-    const ancho = Math.ceil(caja.x2 + m * 2);
-    svg.setAttribute('viewBox',
-      [-m, Math.floor(caja.y1 - m), ancho, Math.ceil(caja.y2 - caja.y1 + m * 2)].join(' '));
-    /* el ancho medido va al CSS: de ahí sale el tamaño en em (ver .pf-h1) */
-    svg.style.setProperty('--pf-h1-w', ancho);
-
-    const piezas = letras.map((l, i) => {
-      const forma = FORMAS[i % FORMAS.length](l.cx, l.cy, l.r);
-      const el = document.createElementNS(NS, 'path');
-      el.setAttribute('d', forma);
-      el.setAttribute('fill', l.punto ? SIGNAL : GRIS);
-      svg.appendChild(el);
-      return { el, forma, letra: l.d, fin: l.punto ? SIGNAL : HUESO, reposo: l.punto ? SIGNAL : GRIS };
-    });
-
-    /* recién ahora se apaga el texto plano */
-    gsap.set($$('.pf-h1__t', svg), { autoAlpha: 0 });
-
-    ciclo(piezas);
-  }
-
-  function ciclo(piezas) {
-    const ENTRA = .62, PASO = .055, QUIETO = 3.4, SALE = .46, PASO_S = .04;
-    const n = piezas.length;
-    const finEntrada = (n - 1) * PASO + ENTRA;
-
-    const tl = gsap.timeline({ onComplete: () => gsap.delayedCall(1.1, () => ciclo(piezas)) });
-
-    piezas.forEach((p, i) => {
-      tl.to(p.el, {
-        morphSVG: { shape: p.letra, type: 'rotational' },
-        attr: { fill: p.fin },
-        duration: ENTRA,
-        ease: 'power3.inOut'
-      }, i * PASO);
-    });
-
-    /* El descanso es largo a propósito: el titular tiene que leerse armado la
-       mayor parte del tiempo. Un ciclo corto lo vuelve un cartel parpadeando. */
-    tl.to({ x: 0 }, { x: 1, duration: QUIETO }, finEntrada);
-
-    piezas.forEach((p, i) => {
-      tl.to(p.el, {
-        morphSVG: { shape: p.forma, type: 'rotational' },
-        attr: { fill: p.reposo },
-        duration: SALE,
-        ease: 'power3.in'
-      }, finEntrada + QUIETO + (n - 1 - i) * PASO_S);
-    });
-  }
+    setTimeout(glitch, letras.length * 55 + 120);
+  };
+  const agendar = () => setTimeout(() => { onda(); agendar(); }, 6500 + Math.random() * 2500);
+  setTimeout(() => { onda(); agendar(); }, 1400);
+  const suelto = () => setTimeout(() => { glitch(); suelto(); }, 3800 + Math.random() * 3200);
+  suelto();
+  window.__pfTitular = { onda, glitch, letras: letras.length };
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
