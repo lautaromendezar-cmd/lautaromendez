@@ -23,7 +23,7 @@ dice `Ready` igual.
 
 | proyecto | dominio de producción | deployment al 7-sep |
 |---|---|---|
-| `lautaromendez` | lautaromendez.com.ar | `https://lautaromendez-64lnsxc3w-lautaro-mendez-s-projects.vercel.app` (16-oct, origen del lead + Vercel Analytics) · anterior `https://lautaromendez-3xu1dqgou-lautaro-mendez-s-projects.vercel.app` |
+| `lautaromendez` | lautaromendez.com.ar | rediseño «el fresco recorre la página» publicado el 11-dic-2026 (el primero de `vercel ls lautaromendez --prod`) · **anterior, para volver atrás:** `https://lautaromendez-1gn2cw5zx-lautaro-mendez-s-projects.vercel.app` (sitio previo al rediseño) |
 | `batata-studio` | batatastudio.com.ar | `https://batata-studio-gugkz2kd1-lautaro-mendez-s-projects.vercel.app` |
 | `latina` | latina-jet.vercel.app | `https://latina-e44dmvs40-lautaro-mendez-s-projects.vercel.app` |
 | `cyc` | www.papeleracyc.com.ar | `https://cyc-br54g2rgq-lautaro-mendez-s-projects.vercel.app` |
