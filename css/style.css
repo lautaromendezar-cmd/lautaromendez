@@ -238,17 +238,44 @@ button { background: none; border: 0; cursor: pointer; }
 .pre {
   position: fixed; inset: 0;
   z-index: 200;
-  background: var(--void);
-  display: grid;
-  place-items: center;
 }
-.pre__lock { text-align: center; padding-inline: var(--gut); }
-.lock--pre { font-size: clamp(30px, 7.4vw, 88px); }
+/* cinco columnas hacen de fondo; se pisan 1px para que no se vea la junta */
+.pre__cols { position: absolute; inset: 0; display: flex; }
+.pre__cols i { flex: 1; margin-right: -1px; background: var(--void); will-change: transform; }
+.pre__cols i:last-child { margin-right: 0; }
+.pre__in {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 0 var(--gut) clamp(18px, 3vw, 40px);
+}
+/* la marca va donde después queda la del encabezado: al abrirse no salta */
+.pre__top {
+  height: var(--hd-h);
+  display: flex; align-items: center; justify-content: space-between;
+  color: var(--bone);
+}
+.pre__tag {
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--fog);
+}
+.pre__num {
+  font-family: var(--sans);
+  font-variation-settings: 'wdth' 100, 'wght' 300;
+  font-size: clamp(120px, 30vw, 460px);
+  line-height: .76;
+  letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums;
+  color: var(--bone);
+  margin-left: -.05em;
+}
+.pre__num .gx { --gx-a: var(--signal); }
+.pre__pie { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+.pre__pie .pre__tag { text-align: right; line-height: 1.7; padding-bottom: 1.2em; }
 .pre__bar {
   position: absolute;
   left: 0; right: 0; bottom: 0;
-  height: 1px;
-  background: var(--steel);
+  height: 3px;
+  background: var(--bone-06);
 }
 .pre__fill {
   display: block;
@@ -257,6 +284,47 @@ button { background: none; border: 0; cursor: pointer; }
   background: var(--signal);
   transform: scaleX(0);
   transform-origin: 0 50%;
+}
+
+/* ── Glitch ───────────────────────────────────────────────────────────────
+   Dos copias del texto (data-t) recortadas en franjas que saltan de lado, y
+   el original que tiembla. Dura lo que dura la clase .is-glitch: la pone el
+   JS en el contador del preloader y en «siete segundos» del título. */
+.gx { position: relative; display: inline-block; }
+.gx::before, .gx::after {
+  content: attr(data-t);
+  position: absolute; left: 0; top: 0;
+  white-space: nowrap; pointer-events: none;
+  opacity: 0;
+}
+.gx::before { color: var(--gx-a, var(--bone)); }
+.gx::after  { color: var(--gx-b, #2DE2FF); mix-blend-mode: screen; }
+.gx.is-glitch { animation: gx-m .44s steps(1) both; }
+.gx.is-glitch::before { animation: gx-a .44s steps(1) both; }
+.gx.is-glitch::after  { animation: gx-b .44s steps(1) both; }
+@keyframes gx-m {
+  0%   { transform: translate(-.03em, 0) skewX(-9deg); }
+  14%  { transform: translate(.022em, 0); }
+  30%  { transform: translate(-.012em, .012em) skewX(6deg); }
+  46%  { transform: none; }
+  62%  { transform: translate(.018em, 0) skewX(-3deg); }
+  78%, 100% { transform: none; }
+}
+@keyframes gx-a {
+  0%   { opacity: 1; clip-path: inset(6% 0 64% 0);  transform: translate(-.07em, 0); }
+  16%  { opacity: 1; clip-path: inset(58% 0 14% 0); transform: translate(.06em, 0); }
+  32%  { opacity: 1; clip-path: inset(30% 0 42% 0); transform: translate(-.045em, 0); }
+  50%  { opacity: 0; }
+  62%  { opacity: 1; clip-path: inset(74% 0 4% 0);  transform: translate(.08em, 0); }
+  78%, 100% { opacity: 0; }
+}
+@keyframes gx-b {
+  0%   { opacity: .9; clip-path: inset(44% 0 30% 0); transform: translate(.06em, 0); }
+  16%  { opacity: .9; clip-path: inset(10% 0 70% 0); transform: translate(-.05em, 0); }
+  32%  { opacity: .9; clip-path: inset(66% 0 8% 0);  transform: translate(.04em, 0); }
+  50%  { opacity: 0; }
+  62%  { opacity: .9; clip-path: inset(20% 0 56% 0); transform: translate(-.06em, 0); }
+  78%, 100% { opacity: 0; }
 }
 .pre.is-off { display: none; }
 
@@ -490,6 +558,8 @@ body:has(.hero) .hd__in { max-width: none; }
 .hero__h1 em {
   font-family: var(--serif); font-style: italic; font-weight: 400;
   font-variation-settings: normal; font-size: 1.09em; letter-spacing: -.01em;
+  /* el único rojo del título: es la promesa, y es lo que glitchea */
+  color: var(--signal);
 }
 .hero__h1 .ln, .hero__h1 .ln > span { display: block; }
 /* letras sueltas para la onda del título (heroTexto en main.js) */
@@ -1394,7 +1464,11 @@ main > :where(section:not(.hero)) { position: relative; z-index: 3; }
   .hero__acts { margin-top: 0; }
 
   .hero__h2 { max-width: 100%; font-size: 15px; margin-top: 14px; z-index: 1; }
-  .hero__scene { top: auto; right: auto; height: 60svh; left: calc(50vw - 74.7svh); }
+  /* La escena termina arriba del botón: si llegara al borde, el botón le
+     taparía los pies al que escribe y asomarían las esquinas de la caja.
+     El alto también afloja en pantallas bajas para no pisar la bajada. */
+  .hero { --sh: min(54svh, calc(100svh - 400px)); }
+  .hero__scene { top: auto; right: auto; bottom: 78px; height: var(--sh); left: calc(50vw - var(--sh) * 1.245); }
   /* acá el título pasa por detrás de la piedra y de las dos figuras */
   .hero__layer--fondo { z-index: 0; }
   .hero__h1 { z-index: 1; }
@@ -1405,6 +1479,11 @@ main > :where(section:not(.hero)) { position: relative; z-index: 3; }
   .hero::before { display: none; }
   .hero__floor { height: 30%; }
   .hero__tag { font-size: 10px; }
+
+  /* preloader: el contador ocupa el ancho y la leyenda va arriba de él */
+  .pre__num { font-size: 50vw; }
+  .pre__pie { flex-direction: column-reverse; align-items: flex-start; gap: 6px; }
+  .pre__pie .pre__tag { text-align: left; padding-bottom: 0; }
 
   .hd__nav { display: none; }
 

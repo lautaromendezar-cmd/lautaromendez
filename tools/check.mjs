@@ -44,9 +44,9 @@ console.log('\n[1] Preloader');
   const alInicio = await page.$('#pre');
   is(!!alInicio, 'aparece en la primera visita');
 
-  await sleep(2000);
+  await sleep(2900);
   const sigue = await page.$('#pre');
-  is(!sigue, 'se removió del DOM antes de los 2s');
+  is(!sigue, 'se removió del DOM antes de los 3s');
 
   await page.reload({ waitUntil: 'networkidle0' });
   await sleep(120);

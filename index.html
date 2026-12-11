@@ -152,8 +152,17 @@
      PRELOADER — una vez por sesión, máximo 1,5s. Lo remueve main.js.
      ═══════════════════════════════════════════════════════════════════════ -->
 <div class="pre" id="pre" aria-hidden="true">
-  <div class="pre__lock">
-    <span class="lock lock--pre"><span class="lock__a">Lautaro</span><span class="lock__b">Mendez.</span></span>
+  <!-- el fondo son cinco columnas: al terminar suben de a una y abren la página -->
+  <div class="pre__cols"><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="pre__in">
+    <p class="pre__top">
+      <span class="lock lock--mark"><span class="lock__a">Lautaro</span><span class="lock__b">Mendez.</span></span>
+      <span class="pre__tag">Cargando</span>
+    </p>
+    <div class="pre__pie">
+      <p class="pre__num"><span class="gx" id="preNum" data-t="000">000</span></p>
+      <p class="pre__tag">Diseño y desarrollo web<br>Buenos Aires</p>
+    </div>
   </div>
   <div class="pre__bar"><i class="pre__fill"></i></div>
 </div>
@@ -243,7 +252,7 @@
     <h1 class="hero__h1">
       <span class="ln"><span>Diseño sitios web</span></span>
       <span class="ln"><span>que convencen</span></span>
-      <span class="ln"><span>en <em>siete segundos.</em></span></span>
+      <span class="ln"><span>en <em class="gx" data-t="siete segundos.">siete segundos.</em></span></span>
     </h1>
 
     <h2 class="hero__h2">Diseño y desarrollo web en Buenos Aires. Sitios hechos a mano, uno por uno, para que el que entra te escriba.</h2>

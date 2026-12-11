@@ -35,16 +35,23 @@ function preloader() {
   sessionStorage.setItem('lm_pre', '1');
 
   return new Promise((listo) => {
+    const num = $('#preNum'), n = { v: 0 };
     const tl = gsap.timeline({
       onComplete: () => { pre.remove(); ScrollTrigger.refresh(); }
     });
 
-    tl.from('.pre .lock__a', { yPercent: 34, opacity: 0, duration: .55, ease: 'expo.out' })
-      .from('.pre .lock__b', { yPercent: 34, opacity: 0, duration: .6, ease: 'expo.out' }, .1)
-      .to('.pre__fill',    { scaleX: 1, duration: .78, ease: 'power1.inOut' }, 0)
-      .to('.pre__lock',    { yPercent: -14, opacity: 0, duration: .34, ease: 'power2.in' }, .86)
-      /* la cortina sale hacia arriba; el hero ya está abajo esperando */
-      .to(pre, { yPercent: -100, duration: .52, ease: 'expo.inOut', onStart: listo }, .98);
+    /* el contador llena la pantalla y sube a los saltos, no parejo; al llegar
+       a 100 glitchea y las columnas del fondo suben de a una */
+    tl.from('.pre__top > *, .pre__pie .pre__tag', { opacity: 0, y: -10, duration: .4, ease: 'power2.out', stagger: .06 }, 0)
+      .from('.pre__num', { yPercent: 18, opacity: 0, duration: .5, ease: 'expo.out' }, 0)
+      .to(n, {
+        v: 100, duration: 1.1, ease: 'steps(9)',
+        onUpdate: () => { const t = String(Math.round(n.v)).padStart(3, '0'); num.textContent = t; num.dataset.t = t; }
+      }, .05)
+      .to('.pre__fill', { scaleX: 1, duration: 1.1, ease: 'power2.inOut' }, .05)
+      .call(() => num.classList.add('is-glitch'), null, 1.17)
+      .to('.pre__in, .pre__bar', { opacity: 0, duration: .16, ease: 'power1.in' }, 1.5)
+      .to('.pre__cols i', { yPercent: -101, duration: .72, ease: 'expo.inOut', stagger: .065, onStart: listo }, 1.46);
   });
 }
 
@@ -389,8 +396,9 @@ function heroVivo() {
 /* ══════════════════════════════════════════════════════════════════════════
    HERO — el título respira
    En reposo, cada tantos segundos una onda recorre el título letra por letra:
-   la Archivo es variable y engorda un instante; la cursiva, que no lo es, se
-   levanta apenas. Es lo único que se mueve solo en el hero.
+   la Archivo es variable y engorda un instante. «siete segundos», en rojo,
+   no entra en la onda: glitchea (clase .gx del CSS). Es lo único que se
+   mueve solo en el hero.
    El texto se parte en letras recién acá (después de la entrada) y el h1
    guarda la frase entera en aria-label.
    ══════════════════════════════════════════════════════════════════════════ */
@@ -402,9 +410,9 @@ function heroTexto() {
 
   h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
   const letras = [];
-  const partir = (nodo, cursiva) => {
+  const partir = (nodo) => {
     [...nodo.childNodes].forEach((n) => {
-      if (n.nodeType === 1) { partir(n, cursiva || n.tagName === 'EM'); return; }
+      if (n.nodeType === 1) { if (n.tagName !== 'EM') partir(n); return; }   // la cursiva no se parte: glitchea entera
       if (n.nodeType !== 3 || !n.textContent.trim()) return;
       const frag = document.createDocumentFragment();
       n.textContent.split(/(\s+)/).forEach((trozo) => {
@@ -414,37 +422,42 @@ function heroTexto() {
         const w = document.createElement('span'); w.className = 'hero__w'; w.setAttribute('aria-hidden', 'true');
         [...trozo].forEach((ch) => {
           const l = document.createElement('span'); l.className = 'hero__l'; l.textContent = ch;
-          w.appendChild(l); letras.push({ el: l, cursiva });
+          w.appendChild(l); letras.push(l);
         });
         frag.appendChild(w);
       });
       n.replaceWith(frag);
     });
   };
-  $$('.ln > span', h1).forEach((s) => partir(s, false));
+  $$('.ln > span', h1).forEach((s) => partir(s));
   if (!letras.length) return;
 
   const FV = (w) => `'wdth' 100, 'wght' ${w}`;
   let visible = true;
+  const em = $('em', h1);
+  const quieto = () => !visible || document.hidden || scrollY > innerHeight * .25;
+  const glitch = () => {
+    if (!em || quieto()) return;
+    em.classList.remove('is-glitch'); void em.offsetWidth; em.classList.add('is-glitch');
+  };
+  em?.addEventListener('animationend', (e) => { if (e.target === em) em.classList.remove('is-glitch'); });
   const onda = () => {
-    if (!visible || document.hidden || scrollY > innerHeight * .25) return;
-    letras.forEach((l, i) => {
-      const t = i * .055;
-      if (l.cursiva) {
-        gsap.timeline({ delay: t })
-          .to(l.el, { yPercent: -8, duration: .16, ease: 'power2.out' })
-          .to(l.el, { yPercent: 0, duration: .42, ease: 'power2.inOut' });
-      } else {
-        gsap.timeline({ delay: t })
-          .fromTo(l.el, { fontVariationSettings: FV(330) }, { fontVariationSettings: FV(540), duration: .16, ease: 'power2.out' })
-          .to(l.el, { fontVariationSettings: FV(330), duration: .42, ease: 'power2.inOut', clearProps: 'fontVariationSettings' });
-      }
+    if (quieto()) return;
+    letras.forEach((el, i) => {
+      gsap.timeline({ delay: i * .055 })
+        .fromTo(el, { fontVariationSettings: FV(330) }, { fontVariationSettings: FV(540), duration: .16, ease: 'power2.out' })
+        .to(el, { fontVariationSettings: FV(330), duration: .42, ease: 'power2.inOut', clearProps: 'fontVariationSettings' });
     });
+    /* cuando la onda llega al final de la frase, «siete segundos» glitchea */
+    setTimeout(glitch, letras.length * 55 + 120);
   };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: .3 }).observe(h1);
-  const agendar = () => setTimeout(() => { onda(); agendar(); }, 6000 + Math.random() * 2500);
+  const agendar = () => setTimeout(() => { onda(); agendar(); }, 6500 + Math.random() * 2500);
   setTimeout(() => { onda(); agendar(); }, 2200);
-  window.__heroTexto = { onda };
+  /* y a veces glitchea solo, entre onda y onda */
+  const suelto = () => setTimeout(() => { glitch(); suelto(); }, 3800 + Math.random() * 3200);
+  suelto();
+  window.__heroTexto = { onda, glitch };
 }
 
 /* ══════════════════════════════════════════════════════════════════════════

@@ -209,10 +209,17 @@ funciona igual abriendo el `index.html` desde el disco.
   rastro pintado. Quieta, la obra no se mueve. No corre con
   reduced-motion, con ahorro de datos ni abriendo el archivo suelto
   (`file://`): para verlo hace falta un servidor.
-- **En reposo lo que se mueve es el título** (`heroTexto`): cada 6 a 8
+- **En reposo lo que se mueve es el título** (`heroTexto`): cada 6 a 9
   segundos una onda lo recorre letra por letra (la Archivo engorda un
-  instante, la cursiva se levanta apenas). El h1 se parte en letras
-  después de la entrada y guarda la frase en `aria-label`.
+  instante). «siete segundos» va en rojo y no entra en la onda: glitchea
+  (clase `.gx`: dos copias del texto en franjas, vía `data-t`), al final
+  de cada onda y a veces solo. El h1 se parte en letras después de la
+  entrada y guarda la frase en `aria-label`.
+- **Preloader:** contador gigante de 000 a 100 que sube a los saltos,
+  glitchea al llegar y el fondo, que son cinco columnas, sube de a una y
+  abre la página. Dura unos 2,4 s y sale una vez por sesión.
+- **Hero en el teléfono:** la escena termina arriba del botón de
+  WhatsApp (`--sh`), para que no le tape los pies al que escribe.
 - **Preguntas entra en una pantalla.** Tres columnas: título, las siete
   preguntas y la respuesta de la elegida (click, foco o pasar el mouse).
   En el teléfono es un acordeón que arranca cerrado. Las respuestas están
