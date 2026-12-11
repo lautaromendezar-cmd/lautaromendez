@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#2A0D10" />
+  <meta name="theme-color" content="#0D0D0D" />
   <meta name="description" content="Propuesta para Temple: rediseño de la tienda online y publicidad para que le llegue gente, con tres opciones." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_AR" />
@@ -24,8 +24,8 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --marino: #3B1418; --marino-2: #2A0D10; --verde: #A03A2C; --agua: #EBC968;
-      --texto: #453B3A; --gris: #7A6F6D; --linea: #E6E1DE; --fondo: #F6F3F0;
+      --marino: #161616; --marino-2: #0D0D0D; --verde: #6F6F6F; --agua: #B9B9B9;
+      --texto: #3C3C3C; --gris: #767676; --linea: #E3E3E3; --fondo: #F4F4F4;
       --sans: 'Switzer', system-ui, -apple-system, 'Segoe UI', sans-serif;
       --serif: 'Zodiak', Georgia, 'Times New Roman', serif;
       --suave: cubic-bezier(.16, 1, .3, 1);
@@ -51,7 +51,7 @@
     body.revisar .verificar { background: #fff3a6; color: #111; outline: 1px dashed #c9a400; }
 
     /* Portada */
-    .hero { background: radial-gradient(110% 90% at 90% 0%, #6A2229 0%, rgb(106 34 41 / 0) 60%), var(--marino-2); color: #fff; padding: clamp(96px, 16vh, 170px) 0 0; }
+    .hero { background: radial-gradient(110% 90% at 90% 0%, #2E2E2E 0%, rgb(46 46 46 / 0) 60%), var(--marino-2); color: #fff; padding: clamp(96px, 16vh, 170px) 0 0; }
     .hero .mono { color: var(--agua); }
     .hero h1 { color: #fff; font-size: clamp(2.7rem, 6.4vw, 6rem); letter-spacing: -.045em; max-width: 15ch; }
     .hero h1 em { color: var(--agua); }
@@ -62,8 +62,8 @@
 
     /* Boceto */
     .vistas { position: relative; margin-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(30px, 5vw, 70px); }
-    .pc { width: 86%; border-radius: 10px; overflow: hidden; box-shadow: 0 50px 100px -40px rgb(42 13 16 / .5), 0 0 0 1px rgb(42 13 16 / .08); }
-    .cel { position: absolute; right: 0; bottom: 0; width: 21%; min-width: 150px; border-radius: 26px; overflow: hidden; border: 7px solid var(--marino-2); background: var(--marino-2); box-shadow: 0 40px 80px -30px rgb(42 13 16 / .7); }
+    .pc { width: 86%; border-radius: 10px; overflow: hidden; box-shadow: 0 50px 100px -40px rgb(0 0 0 / .5), 0 0 0 1px rgb(0 0 0 / .08); }
+    .cel { position: absolute; right: 0; bottom: 0; width: 21%; min-width: 150px; border-radius: 26px; overflow: hidden; border: 7px solid var(--marino-2); background: var(--marino-2); box-shadow: 0 40px 80px -30px rgb(0 0 0 / .7); }
     .abrir { margin-top: clamp(28px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; gap: 18px 36px; }
     .abrir p { max-width: 30em; font-size: 16.5px; color: var(--gris); }
 
@@ -113,7 +113,7 @@
     .cond p { margin-top: 8px; font-size: 16.5px; }
 
     /* Cierre */
-    .fin { background: radial-gradient(110% 90% at 8% 100%, #6A2229 0%, rgb(106 34 41 / 0) 60%), var(--marino-2); color: rgb(255 255 255 / .82); }
+    .fin { background: radial-gradient(110% 90% at 8% 100%, #2E2E2E 0%, rgb(46 46 46 / 0) 60%), var(--marino-2); color: rgb(255 255 255 / .82); }
     .fin h2 { color: #fff; font-size: clamp(2.6rem, 6vw, 5.4rem); }
     .fin .acc { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 30px; }
     .fin .otro { color: #fff; text-underline-offset: 6px; padding: 8px 0; }
@@ -183,6 +183,19 @@
           <p class="cambio"><b>Lo que cambio</b>Una campaña en Instagram y Facebook que muestra los productos a gente de Santiago y La Banda y la lleva directo a la tienda.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0">
+    <div class="ancho">
+      <p class="mono rv">El boceto</p>
+      <h2 class="rv" data-visto="boceto">Así podría quedar <em>la portada.</em></h2>
+      <p class="bajada rv">Es una idea, armada con el logo y las fotos que ya tienen cargadas. Con fotos de los locales queda mejor.</p>
+      <div class="vistas rv">
+        <img class="pc" src="boceto-pc.jpg" width="1440" height="2466" alt="Boceto de la portada nueva de la tienda de Temple en una computadora" loading="lazy" />
+        <img class="cel" src="boceto-movil.jpg" width="780" height="1688" alt="Boceto de la portada nueva en un celular" loading="lazy" />
+      </div>
+      <p class="aclara rv">Es una imagen, no una tienda navegable. Los productos, el carrito y el pago siguen funcionando como hoy en Tienda Nube.</p>
     </div>
   </section>
 
