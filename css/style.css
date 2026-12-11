@@ -492,6 +492,9 @@ body:has(.hero) .hd__in { max-width: none; }
   font-variation-settings: normal; font-size: 1.09em; letter-spacing: -.01em;
 }
 .hero__h1 .ln, .hero__h1 .ln > span { display: block; }
+/* letras sueltas para la onda del título (heroTexto en main.js) */
+.hero__w { display: inline-block; white-space: nowrap; }
+.hero__l { display: inline-block; will-change: transform; }
 
 /* la bajada es un h2: dice qué hago y dónde, que el título solo no dice */
 .hero__h2 {

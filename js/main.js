@@ -124,7 +124,7 @@ function heroPrep() {
 }
 
 function heroIntro() {
-  if (!heroCorre) { heroMedir(); heroVivo(); return null; }
+  if (!heroCorre) { heroMedir(); heroVivo(); heroTexto(); return null; }
 
   const movil = matchMedia('(max-width: 860px)').matches;
   const reloj = { t: 0 };
@@ -134,7 +134,7 @@ function heroIntro() {
       heroReloj(HERO_SEG);
       heroMedir();
       try { sessionStorage.setItem(HERO_KEY, '1'); } catch (e) { /* nada */ }
-      heroVivo();
+      heroVivo(); heroTexto();
     }
   });
 
@@ -190,14 +190,13 @@ function heroIntro() {
 
 /* ══════════════════════════════════════════════════════════════════════════
    HERO — la escena reacciona
-   Dos cosas, las dos sobre las mismas capas y sin mover la escena de lugar:
-
-   · El mouse deja una estela. Por donde pasa, la imagen se estira en la
-     dirección del movimiento y los canales rojo, verde y azul se separan; al
-     soltarla vuelve sola. Es un "flowmap": una textura chica donde se pinta
-     la velocidad del cursor y que se va disipando cuadro a cuadro.
-   · Quieta, cada tantos segundos un barrido recorre al que escribe de arriba
-     abajo, como si se volviera a leer la capa seleccionada.
+   Por donde pasa el mouse la imagen se corre en la dirección del movimiento,
+   como si se la empujara, con un filo de color (los canales rojo, verde y
+   azul se separan mientras dura el empujón), y al soltarla vuelve sola a su
+   lugar en medio segundo. No queda pintado ningún rastro: lo que se guarda es
+   la velocidad del cursor en una textura chica ("flowmap") que se apaga
+   rápido. Quieta, la obra no se mueve: lo que tiene vida en reposo es el
+   título (heroTexto).
 
    Un solo contexto WebGL dibuja cada capa y la copia a un canvas 2D que vive
    DENTRO de esa capa: así hereda su z-index (el título sigue pasando entre la
@@ -213,9 +212,9 @@ function heroVivo() {
 
   const hero = $('.hero');
   const CAPAS = [
-    { el: $('.hero__layer--fondo'),    img: $('.hero__layer--fondo img'),             barrido: 0 },
-    { el: $('.hero__layer--medio'),    img: $('.hero__layer--medio img'),             barrido: 0 },
-    { el: $('.hero__layer--escritor'), img: $('.hero__layer--escritor img.is-rojo'),  barrido: 1 }
+    { el: $('.hero__layer--fondo'),    img: $('.hero__layer--fondo img') },
+    { el: $('.hero__layer--medio'),    img: $('.hero__layer--medio img') },
+    { el: $('.hero__layer--escritor'), img: $('.hero__layer--escritor img.is-rojo') }
   ];
   if (CAPAS.some((c) => !c.el || !c.img)) return;
   const fino = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -224,8 +223,7 @@ function heroVivo() {
   let W = 0, H = 0, activo = false, visible = true;
   const FW = 128, FH = 72;
   const m = { x: .5, y: .5, vx: 0, vy: 0, px: 0, py: 0, t: 0, hay: false, energia: 0 };
-  const scan = { pos: -1, amp: 0 };
-  let tl = null, proximo = 0, barriendo = false, antes = 0;
+  let antes = 0;
 
   const VERT = 'attribute vec2 p; varying vec2 v; void main(){ v = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }';
   /* la velocidad se guarda corrida a 0..1 (0,5 = quieto) para no depender de
@@ -240,20 +238,15 @@ function heroVivo() {
       c = mix(c, sello, f);
       gl_FragColor = vec4(c + vec3(.5, .5, 0.), 1.);
     }`;
+  /* se corre un área ancha y blanda (el objeto se mueve, no se raya) y el
+     filo de color sale sólo de cuánto se está corriendo en ese instante */
   const F_IMG = `precision highp float; varying vec2 v;
-    uniform sampler2D tMap, tFlow; uniform float uScan, uAmp, uT, uBarrido;
+    uniform sampler2D tMap, tFlow;
     void main(){
       vec2 uv = vec2(v.x, 1. - v.y);
-      vec3 fl = texture2D(tFlow, v).rgb; vec2 f = (fl.xy - .5) * 2.;
-      vec2 off = vec2(f.x, -f.y) * .11;
-      float sep = fl.z * .014 + length(f) * .02;
-      float d = uv.y - uScan, banda = smoothstep(.07, 0., abs(d)) * uAmp * uBarrido;
-      float fila = floor(uv.y * 110.);
-      float n = fract(sin(fila * 12.9898 + floor(uT * 20.) * 78.233) * 43758.5453) - .5;
-      off.x += banda * (n * .018 + sin(d * 70.) * .003);
-      sep += banda * .006;
-      vec2 u = uv - off, dir = length(f) > .001 ? normalize(vec2(f.x, -f.y)) : vec2(1., 0.);
-      vec4 r = texture2D(tMap, u + dir * sep), g = texture2D(tMap, u), b = texture2D(tMap, u - dir * sep);
+      vec2 f = (texture2D(tFlow, v).xy - .5) * 2.; f.y = -f.y;
+      vec2 u = uv - f * .085, sep = f * .014;
+      vec4 r = texture2D(tMap, u + sep), g = texture2D(tMap, u), b = texture2D(tMap, u - sep);
       gl_FragColor = vec4(r.r, g.g, b.b, max(g.a, max(r.a, b.a)));
     }`;
 
@@ -328,19 +321,18 @@ function heroVivo() {
   function cuadro(ahora) {
     if (!activo) return;
     if (roto || !visible) { apagar(); return; }
-    const t = ahora / 1000;
     /* todo decae por tiempo y no por cuadro: a 30 fps tiene que durar lo mismo que a 144 */
     const k = Math.min(4, antes ? (ahora - antes) / 16.67 : 1); antes = ahora;
-    const dis = Math.pow(.955, k);
+    const dis = Math.pow(.915, k);
 
-    /* la estela: se pinta la velocidad del cursor y todo lo anterior se apaga un poco */
+    /* se pinta la velocidad del cursor y todo lo anterior se apaga rápido */
     const a = fb[cual], b = fb[1 - cual]; cual = 1 - cual;
     gl.bindFramebuffer(gl.FRAMEBUFFER, b.f); gl.viewport(0, 0, FW, FH);
     gl.useProgram(pFlow.p);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, a.t); gl.uniform1i(pFlow.u.tMap, 0);
     gl.uniform2f(pFlow.u.uMouse, m.x, 1 - m.y);
     gl.uniform2f(pFlow.u.uVel, m.vx, -m.vy);
-    gl.uniform1f(pFlow.u.uAspect, 16 / 9); gl.uniform1f(pFlow.u.uFalloff, .16);
+    gl.uniform1f(pFlow.u.uAspect, 16 / 9); gl.uniform1f(pFlow.u.uFalloff, .3);
     gl.uniform1f(pFlow.u.uAlpha, m.hay ? 1 : 0); gl.uniform1f(pFlow.u.uDis, dis);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
@@ -351,19 +343,17 @@ function heroVivo() {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H);
     gl.useProgram(pImg.p);
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, b.t); gl.uniform1i(pImg.u.tFlow, 1);
-    gl.uniform1f(pImg.u.uScan, scan.pos); gl.uniform1f(pImg.u.uAmp, scan.amp); gl.uniform1f(pImg.u.uT, t);
     gl.activeTexture(gl.TEXTURE0); gl.uniform1i(pImg.u.tMap, 0);
     for (const c of CAPAS) {
       gl.bindTexture(gl.TEXTURE_2D, c.tex);
-      gl.uniform1f(pImg.u.uBarrido, c.barrido);
       gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       c.ctx.clearRect(0, 0, W, H); c.ctx.drawImage(glc, 0, 0);
     }
     scene.classList.add('is-gl');
 
-    /* cuando la estela se apagó y no hay barrido, vuelven las imágenes y se deja de dibujar */
-    if (m.energia < .004 && !barriendo) { apagar(); return; }
+    /* cuando todo volvió a su lugar, vuelven las imágenes y se deja de dibujar */
+    if (m.energia < .004) { apagar(); return; }
     requestAnimationFrame(cuadro);
   }
 
@@ -381,8 +371,8 @@ function heroVivo() {
       const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, ahora = performance.now();
       if (m.t) {
         const dt = Math.max(8, ahora - m.t);
-        /* en anchos de escena por cada 100 ms, suavizado para que un tirón no pegue un latigazo */
-        const vx = (x - m.px) / dt * 100, vy = (y - m.py) / dt * 100;
+        /* en anchos de escena por cada 300 ms, suavizado para que un tirón no pegue un latigazo */
+        const vx = (x - m.px) / dt * 300, vy = (y - m.py) / dt * 300;
         m.vx += (Math.max(-.5, Math.min(.5, vx)) - m.vx) * .5;
         m.vy += (Math.max(-.5, Math.min(.5, vy)) - m.vy) * .5;
       }
@@ -391,24 +381,70 @@ function heroVivo() {
     }, { passive: true });
   }
 
-  /* el barrido: recorre la caja del que escribe (17 % a 96 % del alto) */
-  function barrer() {
-    if (!visible || document.hidden || scrollY > innerHeight * .25 || !armar()) return;
-    tl?.kill();
-    barriendo = true;
-    tl = gsap.timeline({ onComplete: () => { scan.amp = 0; barriendo = false; } })
-      .set(scan, { pos: .2, amp: 0 })
-      .to(scan, { amp: 1, duration: .25, ease: 'power2.out' }, 0)
-      .to(scan, { pos: .98, duration: 1.5, ease: 'power1.inOut' }, 0)
-      .to(scan, { amp: 0, duration: .3, ease: 'power2.in' }, 1.2);
-    prender();
-  }
-  const agendar = () => { proximo = setTimeout(() => { barrer(); agendar(); }, 5200 + Math.random() * 2600); };
-  setTimeout(() => { barrer(); agendar(); }, 1800);
-
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: .2 }).observe(hero);
   addEventListener('resize', () => { if (armado) medir(); }, { passive: true });
-  window.__heroVivo = { barrer, estado: () => ({ activo, armado, roto, barriendo }) };
+  window.__heroVivo = { estado: () => ({ activo, armado, roto }) };
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   HERO — el título respira
+   En reposo, cada tantos segundos una onda recorre el título letra por letra:
+   la Archivo es variable y engorda un instante; la cursiva, que no lo es, se
+   levanta apenas. Es lo único que se mueve solo en el hero.
+   El texto se parte en letras recién acá (después de la entrada) y el h1
+   guarda la frase entera en aria-label.
+   ══════════════════════════════════════════════════════════════════════════ */
+let heroTextoListo = false;
+function heroTexto() {
+  const h1 = $('.hero__h1');
+  if (heroTextoListo || !h1 || REDUCED) return;
+  heroTextoListo = true;
+
+  h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
+  const letras = [];
+  const partir = (nodo, cursiva) => {
+    [...nodo.childNodes].forEach((n) => {
+      if (n.nodeType === 1) { partir(n, cursiva || n.tagName === 'EM'); return; }
+      if (n.nodeType !== 3 || !n.textContent.trim()) return;
+      const frag = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach((trozo) => {
+        if (!trozo) return;
+        if (/^\s+$/.test(trozo)) { frag.appendChild(document.createTextNode(' ')); return; }
+        /* la palabra entera no se corta, aunque sus letras cambien de ancho */
+        const w = document.createElement('span'); w.className = 'hero__w'; w.setAttribute('aria-hidden', 'true');
+        [...trozo].forEach((ch) => {
+          const l = document.createElement('span'); l.className = 'hero__l'; l.textContent = ch;
+          w.appendChild(l); letras.push({ el: l, cursiva });
+        });
+        frag.appendChild(w);
+      });
+      n.replaceWith(frag);
+    });
+  };
+  $$('.ln > span', h1).forEach((s) => partir(s, false));
+  if (!letras.length) return;
+
+  const FV = (w) => `'wdth' 100, 'wght' ${w}`;
+  let visible = true;
+  const onda = () => {
+    if (!visible || document.hidden || scrollY > innerHeight * .25) return;
+    letras.forEach((l, i) => {
+      const t = i * .055;
+      if (l.cursiva) {
+        gsap.timeline({ delay: t })
+          .to(l.el, { yPercent: -8, duration: .16, ease: 'power2.out' })
+          .to(l.el, { yPercent: 0, duration: .42, ease: 'power2.inOut' });
+      } else {
+        gsap.timeline({ delay: t })
+          .fromTo(l.el, { fontVariationSettings: FV(330) }, { fontVariationSettings: FV(540), duration: .16, ease: 'power2.out' })
+          .to(l.el, { fontVariationSettings: FV(330), duration: .42, ease: 'power2.inOut', clearProps: 'fontVariationSettings' });
+      }
+    });
+  };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: .3 }).observe(h1);
+  const agendar = () => setTimeout(() => { onda(); agendar(); }, 6000 + Math.random() * 2500);
+  setTimeout(() => { onda(); agendar(); }, 2200);
+  window.__heroTexto = { onda };
 }
 
 /* ══════════════════════════════════════════════════════════════════════════
