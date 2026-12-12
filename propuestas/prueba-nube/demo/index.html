@@ -11,7 +11,7 @@
   <meta property="og:url" content="https://lautaromendez.com.ar/propuestas/prueba-nube/demo/" />
   <meta property="og:title" content="Boceto de tu web" />
   <meta property="og:description" content="Una idea de cómo se vería la web, pensada para que te encuentren en Google." />
-  <meta property="og:image" content="https://lautaromendez.com.ar/propuestas/prueba-nube/og.jpg" />
+  <meta property="og:image" content="https://lautaromendez.com.ar/assets/og.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -49,21 +49,17 @@
     .menu { display: flex; gap: 32px; list-style: none; font-size: 15px; }
     .menu a:hover { color: var(--acento); }
 
-    /* Portada: título grande que monta sobre la foto */
+    /* Portada: título grande que monta sobre el bloque de color */
     .hero { position: relative; min-height: min(92vh, 860px); display: grid; grid-template-columns: repeat(12, 1fr); }
-    .hero-foto { grid-column: 6 / -1; grid-row: 1; position: relative; overflow: hidden; }
+    .hero-bloque { grid-column: 7 / -1; grid-row: 1; position: relative; }
     .hero-txt { grid-column: 1 / 9; grid-row: 1; align-self: end; position: relative; z-index: 2; padding: 0 0 clamp(48px, 8vh, 96px) var(--pad); }
     .hero h1 { font-size: clamp(56px, 9.6vw, 156px); font-weight: 600; line-height: .9; letter-spacing: -.055em; color: var(--negro); }
     .hero h1 span { display: block; }
     .impacto { margin-top: 30px; max-width: 15em; font-size: clamp(24px, 2.4vw, 34px); font-weight: 400; line-height: 1.18; letter-spacing: -.03em; color: var(--negro); }
     .hero-acc { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
 
-    /* Espacio de foto: en la web real va la foto del consultorio */
-    .foto { position: absolute; inset: 0; background:
-      radial-gradient(80% 70% at 70% 30%, #dfe9e6 0%, rgb(223 233 230 / 0) 70%),
-      linear-gradient(160deg, #cfd6d3 0%, #a9b4b0 55%, #8c9894 100%); }
-    .foto.calida { background: radial-gradient(70% 60% at 30% 30%, #efe7dc 0%, rgb(239 231 220 / 0) 70%), linear-gradient(200deg, #ddd5ca 0%, #b9b0a5 100%); }
-    .foto figcaption { position: absolute; right: 20px; bottom: 18px; max-width: 18em; text-align: right; font-size: 13px; line-height: 1.4; color: rgb(22 22 22 / .62); }
+    /* Bloques de color liso (el boceto va sin fotos) */
+    .bloque { position: absolute; inset: 0; background: var(--acento-claro); }
 
     section { padding: clamp(88px, 11vw, 160px) 0; }
     h2 { font-size: clamp(40px, 5.4vw, 84px); font-weight: 600; line-height: .96; letter-spacing: -.05em; color: var(--negro); }
@@ -81,12 +77,12 @@
     .trat .ver { font-size: 15px; font-weight: 500; color: var(--acento); white-space: nowrap; }
     .ejemplo { margin-top: 22px; font-size: 14px; color: var(--gris); }
 
-    /* Primera sesión: foto grande a sangre y texto chico al costado */
+    /* Primera sesión: bloque de color a sangre y texto chico al costado */
     .sesion { background: var(--gris-3); padding: 0; }
-    .ses-grid { display: grid; grid-template-columns: repeat(12, 1fr); min-height: 720px; }
-    .ses-foto { grid-column: 1 / 8; position: relative; overflow: hidden; }
+    .ses-grid { display: grid; grid-template-columns: repeat(12, 1fr); min-height: 680px; }
+    .ses-color { grid-column: 1 / 8; background: var(--acento); display: flex; align-items: flex-end; padding: clamp(48px, 6vw, 96px) var(--pad); }
+    .ses-color h2 { color: #fff; font-size: clamp(48px, 6.6vw, 112px); max-width: 8ch; }
     .ses-txt { grid-column: 9 / 12; align-self: center; padding: clamp(64px, 8vw, 120px) 0; }
-    .ses-txt h2 { font-size: clamp(38px, 4.4vw, 66px); margin-left: calc(-1 * clamp(80px, 12vw, 200px)); position: relative; z-index: 2; }
     .pasos { list-style: none; margin-top: 40px; counter-reset: p; }
     .pasos li { counter-increment: p; padding: 18px 0; border-top: 1px solid #dcdcdc; font-size: 16.5px; }
     .pasos li::before { content: counter(p); display: inline-block; width: 30px; font-weight: 600; color: var(--acento); }
@@ -115,7 +111,7 @@
       header { top: 33px; }
       .menu { display: none; }
       .hero { min-height: 0; grid-template-columns: 1fr; }
-      .hero-foto { grid-column: 1; grid-row: 1; height: 62vh; min-height: 380px; margin-top: 84px; }
+      .hero-bloque { grid-column: 1; grid-row: 1; height: 38vh; min-height: 260px; margin-top: 84px; margin-left: 30%; }
       .hero-txt { grid-column: 1; grid-row: 2; margin-top: -0.62em; padding: 0 var(--pad) 64px; }
       .hero h1 { font-size: clamp(58px, 17vw, 96px); }
       .hero-acc .btn { flex: 1 1 100%; }
@@ -123,9 +119,8 @@
       .trat-cab h2, .trat-cab .bajada, .turnos-grid h2, .turnos-der { grid-column: 1; }
       .trat { grid-template-columns: 1fr; gap: 10px; padding: 28px 0; }
       .ses-grid { grid-template-columns: 1fr; min-height: 0; }
-      .ses-foto { grid-column: 1; height: 56vh; min-height: 320px; }
-      .ses-txt { grid-column: 1; padding: 0 var(--pad) 80px; }
-      .ses-txt h2 { margin: -0.55em 0 0; }
+      .ses-color { grid-column: 1; min-height: 340px; }
+      .ses-txt { grid-column: 1; padding: 48px var(--pad) 80px; }
       .datos li { grid-template-columns: 1fr; gap: 2px; }
       .turnos-der .btn { width: 100%; }
     }
@@ -152,9 +147,7 @@
 
 <main id="inicio">
   <div class="hero">
-    <div class="hero-foto">
-      <figure class="foto"><figcaption>Acá va una foto grande del consultorio o de una sesión, sin tu cara si no querés.</figcaption></figure>
-    </div>
+    <div class="hero-bloque"><div class="bloque"></div></div>
     <div class="hero-txt rv">
       <h1><span>Kinesiología</span><span>en Córdoba</span></h1>
       <p class="impacto">Volvé a moverte sin dolor, con un plan pensado para vos.</p>
@@ -183,11 +176,10 @@
 
   <section class="sesion" id="sesion">
     <div class="ses-grid">
-      <div class="ses-foto">
-        <figure class="foto calida"><figcaption>Acá va una foto del espacio de trabajo: la camilla, los elementos, la luz.</figcaption></figure>
+      <div class="ses-color">
+        <h2 class="rv">Cómo es la primera sesión</h2>
       </div>
       <div class="ses-txt rv">
-        <h2>Cómo es la primera sesión</h2>
         <ol class="pasos">
           <li>Me contás qué te pasa y desde cuándo.</li>
           <li>Te evalúo y vemos qué se puede trabajar.</li>

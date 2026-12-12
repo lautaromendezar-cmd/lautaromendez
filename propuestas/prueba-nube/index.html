@@ -12,7 +12,7 @@
   <meta property="og:url" content="https://lautaromendez.com.ar/propuestas/prueba-nube/" />
   <meta property="og:title" content="Propuesta para Laura" />
   <meta property="og:description" content="Tu web para que te encuentren en Google, con boceto y tres opciones." />
-  <meta property="og:image" content="https://lautaromendez.com.ar/propuestas/prueba-nube/og.jpg" />
+  <meta property="og:image" content="https://lautaromendez.com.ar/assets/og.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -61,9 +61,7 @@
     .datos span { display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--agua); margin-bottom: 4px; }
 
     /* Boceto */
-    .vistas { position: relative; margin-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(30px, 5vw, 70px); }
-    .pc { width: 86%; border-radius: 10px; overflow: hidden; box-shadow: 0 50px 100px -40px rgb(15 35 64 / .5), 0 0 0 1px rgb(15 35 64 / .08); }
-    .cel { position: absolute; right: 0; bottom: 0; width: 21%; min-width: 150px; border-radius: 26px; overflow: hidden; border: 7px solid var(--marino-2); background: var(--marino-2); box-shadow: 0 40px 80px -30px rgb(15 35 64 / .7); }
+    .marco-boceto { display: block; width: 100%; height: 70vh; margin-top: clamp(40px, 5vw, 64px); border: 1px solid var(--linea); border-radius: 14px; background: #fff; }
     .abrir { margin-top: clamp(28px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; gap: 18px 36px; }
     .abrir p { max-width: 30em; font-size: 16.5px; color: var(--gris); }
 
@@ -122,9 +120,7 @@
       .datos span { margin: 0; }
       .planes, .mes, .cond { grid-template-columns: 1fr; }
       .cond { gap: 28px; }
-      .pc { width: 100%; }
-      .cel { width: 36%; right: 6px; bottom: -6px; border-width: 5px; border-radius: 20px; }
-      .vistas { padding-bottom: 130px; }
+      .marco-boceto { height: 560px; }
       .abrir .boton, .fin .boton { width: 100%; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -153,13 +149,10 @@
     <div class="ancho">
       <p class="mono rv">El boceto</p>
       <h2 class="rv">Así se vería <em>tu web.</em></h2>
-      <div class="vistas rv">
-        <img class="pc" src="vista-pc.jpg" width="1440" height="900" alt="Boceto de la portada de la web en una computadora" />
-        <img class="cel" src="vista-movil.jpg" width="780" height="1688" alt="Boceto de la web en un celular" loading="lazy" />
-      </div>
+      <iframe class="marco-boceto rv" src="demo/" title="Boceto de la web" loading="lazy"></iframe>
       <div class="abrir rv">
         <a class="boton" href="demo/" target="_blank" rel="noopener">Abrir el boceto</a>
-        <p>Los tratamientos, los textos y los datos de contacto son de ejemplo. Donde dice «acá va una foto» van fotos de tu consultorio.</p>
+        <p>Los tratamientos, los textos y los datos de contacto son de ejemplo. Las fotos de tu consultorio se suman cuando las tengas.</p>
       </div>
     </div>
   </section>
