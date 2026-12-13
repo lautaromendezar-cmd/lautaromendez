@@ -240,14 +240,17 @@
       .aviso { font-size: 12px; }
       .aviso-largo { display: none; }
       .aviso-corto { display: inline; }
-      .portada { min-height: 600px; }
-      .portada .gigante { top: calc(100svh - 64svh * .985 - 23.5vw * 1.05); font-size: 23.5vw; }
-      .portada .figura { height: 64svh; transform: translateX(-46%); bottom: 0; }
-      .portada::after { height: 58%; background: linear-gradient(180deg, rgb(120 113 108 / 0) 0%, rgb(70 64 60 / .55) 45%, rgb(40 36 34 / .82) 100%); }
-      .portada .pie-portada { bottom: 24px; }
-      .portada h1 { font-size: 2.1rem; }
-      .portada .bajada { font-size: 14.5px; }
-      .portada .acc { margin-top: 18px; }
+      .portada { height: auto; min-height: 0; display: flex; flex-direction: column; padding-top: 104px; background: linear-gradient(180deg, #A9A39E 0%, #B3ADA8 45%, #A8A29D 100%); }
+      .portada .gigante { position: relative; top: auto; font-size: 23.5vw; }
+      .portada .figura { position: relative; left: auto; bottom: auto; transform: none; width: 100vw; height: auto; margin: -15vw 0 0 -2vw; filter: none; }
+      .portada .figura img { width: 100%; height: auto; -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 96%); mask-image: linear-gradient(180deg, #000 62%, transparent 96%); }
+      .portada::after { display: none; }
+      .portada .pie-portada { position: relative; bottom: auto; margin-top: -34vw; padding-bottom: 44px; }
+      .portada h1 { font-size: 2.1rem; color: var(--tinta-2); }
+      .portada .bajada { font-size: 14.5px; color: var(--tinta); }
+      .portada .acc { margin-top: 20px; }
+      .portada .btn.blanco { background: var(--tinta-2); color: #fff; }
+      .portada .btn.borde { color: var(--tinta-2); border-color: rgb(15 27 42 / .45); }
       .portada .cifras { display: none; }
       .barra .ancho { height: 66px; }
       .logo { font-size: 16px; letter-spacing: .03em; }
@@ -620,7 +623,7 @@
   let pend = false;
   const mover = () => {
     pend = false;
-    hero.style.transform = `translate(${innerWidth <= 600 ? -46 : -38}%, ${Math.min(scrollY, innerHeight) * .1}px)`;
+    hero.style.transform = innerWidth <= 600 ? '' : `translate(-38%, ${Math.min(scrollY, innerHeight) * .1}px)`;
     const r = expSec.getBoundingClientRect();
     if (r.bottom > 0 && r.top < innerHeight) exp.style.transform = `translateY(${(r.top / innerHeight) * -60}px)`;
   };
