@@ -240,24 +240,26 @@
       .aviso { font-size: 12px; }
       .aviso-largo { display: none; }
       .aviso-corto { display: inline; }
-      .portada { height: auto; min-height: 0; display: flex; flex-direction: column; padding-top: 104px; background: linear-gradient(180deg, #A9A39E 0%, #B3ADA8 45%, #A8A29D 100%); }
-      .portada .gigante { position: relative; top: auto; font-size: 23.5vw; }
-      .portada .figura { position: relative; left: auto; bottom: auto; transform: none; width: 100vw; height: auto; margin: -15vw 0 0 -2vw; filter: none; }
-      .portada .figura img { width: 100%; height: auto; -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent 96%); mask-image: linear-gradient(180deg, #000 62%, transparent 96%); }
+      .portada { height: calc(100svh - var(--aviso, 0px)); min-height: 470px; display: flex; flex-direction: column; padding-top: 82px; background: linear-gradient(180deg, #A9A39E 0%, #B3ADA8 45%, #A8A29D 100%); }
+      .portada .gigante { position: relative; top: auto; flex: none; font-size: min(22.5vw, 12.6svh); }
+      .portada .figura { position: relative; left: auto; bottom: auto; transform: none; flex: 1 1 auto; min-height: 0; width: 100%; height: auto; margin-top: -13vw; display: flex; justify-content: center; filter: none; }
+      .portada .figura img { height: 100%; width: auto; max-width: none; -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 92%); mask-image: linear-gradient(180deg, #000 58%, transparent 92%); }
       .portada::after { display: none; }
-      .portada .pie-portada { position: relative; bottom: auto; margin-top: -34vw; padding-bottom: 44px; }
-      .portada h1 { font-size: 2.1rem; color: var(--tinta-2); }
-      .portada .bajada { font-size: 14.5px; color: var(--tinta); }
-      .portada .acc { margin-top: 20px; }
+      .portada .pie-portada { position: absolute; bottom: 18px; }
+      .portada h1 { font-size: 1.95rem; color: var(--tinta-2); }
+      .portada .bajada { display: none; }
+      .portada .acc { margin-top: 16px; flex-wrap: nowrap; gap: 10px; }
+      .portada .acc .btn { width: auto; flex: 1; min-height: 48px; padding: 10px 12px; font-size: 14.5px; }
       .portada .btn.blanco { background: var(--tinta-2); color: #fff; }
       .portada .btn.borde { color: var(--tinta-2); border-color: rgb(15 27 42 / .45); }
+      .wa { opacity: 0; pointer-events: none; transform: translateY(16px); transition: opacity .4s, transform .4s var(--suave); }
+      .wa.ve { opacity: 1; pointer-events: auto; transform: none; }
       .portada .cifras { display: none; }
       .barra .ancho { height: 66px; }
       .logo { font-size: 16px; letter-spacing: .03em; }
       .logo small { font-size: 8px; letter-spacing: .22em; }
       .barra .ancho { gap: 12px; }
       .barra .btn { min-height: 42px; padding: 8px 16px; font-size: 13.5px; }
-      .portada .acc .btn { width: 100%; }
       .cifras { gap: 18px 32px; }
       .item { grid-template-columns: 1fr; }
       .item .mas { grid-row: auto; grid-column: 1; order: 3; margin-top: 4px; }
@@ -557,7 +559,8 @@
   /* Barra fija al bajar */
   const barra = $('#barra');
   const aviso = $('.aviso');
-  const fijar = () => { const f = scrollY > aviso.offsetHeight; barra.classList.toggle('fija', f); barra.style.top = f ? '0px' : aviso.offsetHeight + 'px'; };
+  const wa = $('.wa');
+  const fijar = () => { document.documentElement.style.setProperty('--aviso', aviso.offsetHeight + 'px'); const f = scrollY > aviso.offsetHeight; barra.classList.toggle('fija', f); wa.classList.toggle('ve', scrollY > innerHeight * .6); barra.style.top = f ? '0px' : aviso.offsetHeight + 'px'; };
   addEventListener('resize', fijar);
   fijar(); addEventListener('scroll', fijar, { passive: true });
 
