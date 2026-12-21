@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#2F4A37" />
+  <title>SETA · Almacén de plantas & deco · Boceto</title>
+  <meta name="description" content="Boceto de la tienda online de SETA, almacén de plantas y deco en Carlos Casares." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="Lautaro Méndez" />
+  <meta property="og:url" content="https://lautaromendez.com.ar/propuestas/seta-plantas/demo/" />
+  <meta property="og:title" content="Boceto para SETA" />
+  <meta property="og:description" content="Así se vería la tienda online de SETA." />
+  <meta property="og:image" content="https://lautaromendez.com.ar/propuestas/seta-plantas/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <link rel="icon" href="img/logo.jpg" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&f[]=erode@400,500,401&display=swap" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --verde: #2F4A37; --verde-2: #22382A; --hoja: #5E7F5F; --rosa: #A8495F;
+      --texto: #2A2B28; --gris: #6E706A; --linea: #E4E5E2; --fondo: #F4F4F5;
+      --sans: 'General Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --serif: 'Erode', Georgia, serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); font-size: 16px; line-height: 1.5; color: var(--texto); background: #fff; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--hoja); outline-offset: 3px; border-radius: 4px; }
+    .ancho { width: min(1240px, 100% - 64px); margin-inline: auto; }
+    h1, h2, h3 { font-weight: 500; letter-spacing: -.025em; line-height: 1.08; color: var(--verde-2); text-wrap: balance; }
+    h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); }
+    em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--hoja); }
+    .sec { padding: clamp(56px, 7vw, 96px) 0; }
+    .cab { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+    .cab a { font-weight: 500; font-size: 15px; border-bottom: 1px solid currentColor; padding-bottom: 2px; white-space: nowrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 12px 26px; border-radius: 999px; background: var(--verde); color: #fff; font-weight: 500; transition: background .2s, transform .2s; }
+    .btn:hover { background: var(--verde-2); }
+    .btn:active { transform: scale(.97); }
+    .btn.borde { background: transparent; color: var(--verde); box-shadow: inset 0 0 0 1px var(--verde); }
+    .btn.borde:hover { background: var(--verde); color: #fff; }
+
+    /* Aviso de boceto */
+    .aviso { background: #FFF6C9; color: #5A4A00; font-size: 13px; text-align: center; padding: 7px 16px; }
+    /* Barra de promos: cambia sola, sin desplazarse */
+    .promo { background: var(--verde-2); color: #fff; font-size: 13.5px; letter-spacing: .02em; height: 38px; position: relative; overflow: hidden; }
+    .promo p { position: absolute; inset: 0; display: grid; place-items: center; padding: 0 16px; text-align: center; opacity: 0; transition: opacity .6s; }
+    .promo p.on { opacity: 1; }
+    @media (min-width: 1000px) {
+      .promo { display: flex; justify-content: center; gap: 56px; align-items: center; }
+      .promo p { position: static; opacity: 1; display: block; padding: 0; }
+    }
+
+    /* Encabezado */
+    .top { position: sticky; top: 0; z-index: 30; background: rgb(255 255 255 / .96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--linea); }
+    .top .fila { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 84px; }
+    .marca { display: flex; flex-direction: column; align-items: center; line-height: 1; color: var(--verde); }
+    .marca .s { font-family: var(--serif); font-weight: 500; font-size: 34px; letter-spacing: .22em; margin-right: -.22em; display: flex; align-items: center; gap: 4px; }
+    .marca .s svg { width: 22px; height: 22px; margin-left: 2px; }
+    .marca small { font-size: 9.5px; letter-spacing: .26em; margin-top: 7px; text-transform: uppercase; font-weight: 500; }
+    .busca { display: flex; align-items: center; gap: 10px; max-width: 280px; border: 1px solid var(--linea); border-radius: 999px; padding: 9px 16px; color: var(--gris); font-size: 14.5px; }
+    .iconos { display: flex; justify-content: end; gap: 6px; }
+    .ico { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; position: relative; }
+    .ico:hover { background: var(--fondo); }
+    .ico svg { width: 22px; height: 22px; }
+    .ico .n[hidden] { display: none; }
+    .ico .n { position: absolute; top: 5px; right: 4px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--rosa); color: #fff; font-size: 11px; font-weight: 600; display: grid; place-items: center; }
+    .menu-btn { display: none; }
+    nav.cats { border-top: 1px solid var(--linea); }
+    nav.cats ul { list-style: none; display: flex; justify-content: center; gap: 34px; height: 48px; align-items: center; font-size: 15px; font-weight: 500; }
+    nav.cats a:hover { color: var(--hoja); }
+
+    /* Portada */
+    .hero { display: grid; grid-template-columns: 1.05fr 1fr; min-height: min(78vh, 720px); }
+    .hero .txt { display: flex; flex-direction: column; justify-content: center; padding: 56px clamp(32px, 6vw, 96px); background: var(--fondo); }
+    .hero .chip { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--hoja); margin-bottom: 18px; }
+    .hero h1 { font-size: clamp(2.6rem, 5.2vw, 4.6rem); max-width: 11ch; }
+    .hero p { margin-top: 20px; font-size: 1.12rem; max-width: 30em; color: #45463F; }
+    .hero .acc { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero .foto { position: relative; overflow: hidden; }
+    .hero .foto img { width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+    .hero .foto span { position: absolute; left: 20px; bottom: 20px; background: rgb(255 255 255 / .92); padding: 8px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 500; }
+
+    /* Beneficios */
+    .benef { border-bottom: 1px solid var(--linea); }
+    .benef ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); }
+    .benef li { padding: 22px 20px; display: flex; gap: 14px; align-items: center; font-size: 14.5px; line-height: 1.35; }
+    .benef li + li { border-left: 1px solid var(--linea); }
+    .benef svg { flex: none; width: 28px; height: 28px; color: var(--hoja); }
+    .benef b { display: block; font-weight: 500; font-size: 15px; color: var(--verde-2); }
+
+    /* Categorías */
+    .catgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+    .cat { position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 3 / 4; background: var(--fondo); }
+    .cat img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+    .cat:hover img { transform: scale(1.05); }
+    .cat span { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; color: #fff; font-weight: 500; font-size: 1.05rem; background: linear-gradient(transparent, rgb(0 0 0 / .55)); }
+
+    /* Filtro «¿Cuál va con vos?» */
+    .filtro { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .filtro button { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--linea); font-size: 14.5px; font-weight: 500; }
+    .filtro button[aria-pressed="true"] { background: var(--verde); border-color: var(--verde); color: #fff; }
+
+    /* Productos */
+    .prods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px 18px; }
+    .prod { display: flex; flex-direction: column; }
+    .prod[hidden] { display: none; }
+    .prod .img { position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 4 / 5; background: var(--fondo); }
+    .prod .img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+    .prod:hover .img img { transform: scale(1.04); }
+    .prod .off { position: absolute; top: 12px; left: 12px; background: var(--rosa); color: #fff; font-size: 12.5px; font-weight: 600; padding: 4px 9px; border-radius: 4px; }
+    .prod .ver { position: absolute; inset: 0; }
+    .prod h3 { margin-top: 14px; font-size: 1.02rem; font-weight: 500; letter-spacing: -.01em; line-height: 1.3; color: var(--texto); }
+    .prod .cuida { margin-top: 6px; font-size: 13px; color: var(--gris); }
+    .prod .pr { margin-top: 10px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+    .prod .pr b { font-size: 1.15rem; font-weight: 600; color: var(--verde-2); font-variant-numeric: tabular-nums; }
+    .prod .pr s { color: var(--gris); font-size: 14px; }
+    .prod .cuotas { font-size: 13.5px; color: var(--gris); margin-top: 2px; }
+    .prod .transf { font-size: 13.5px; color: var(--hoja); font-weight: 500; }
+    .prod .env { align-self: start; margin-top: 8px; font-size: 12.5px; display: inline-flex; gap: 6px; align-items: center; color: var(--texto); }
+    .prod .env::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--hoja); }
+    .prod .env.ret::before { background: #C98A2B; }
+    .prod .add { margin-top: 14px; min-height: 44px; border-radius: 999px; border: 1px solid var(--verde); color: var(--verde); font-weight: 500; font-size: 15px; transition: background .2s, color .2s; }
+    .prod .add:hover, .prod .add.ok { background: var(--verde); color: #fff; }
+
+    /* Combos */
+    .gris { background: var(--fondo); }
+    .combos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .combo { background: #fff; border-radius: 10px; overflow: hidden; display: grid; grid-template-columns: 44% 1fr; }
+    .combo img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 4 / 5; }
+    .combo div { padding: 28px 26px; display: flex; flex-direction: column; justify-content: center; }
+    .combo .et { font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; font-weight: 500; color: var(--rosa); }
+    .combo h3 { margin-top: 10px; font-size: 1.45rem; }
+    .combo p { margin-top: 10px; color: #4A4B45; font-size: 15px; }
+    .combo .pr { margin-top: 16px; font-size: 1.3rem; font-weight: 600; color: var(--verde-2); }
+    .combo .pr s { font-size: 15px; color: var(--gris); font-weight: 400; margin-left: 6px; }
+    .combo .btn { margin-top: 18px; align-self: start; }
+
+    /* Laura */
+    .laura { display: grid; grid-template-columns: 1fr 1.1fr; gap: clamp(32px, 6vw, 88px); align-items: center; }
+    .laura img { border-radius: 10px; width: 100%; aspect-ratio: 1; object-fit: cover; }
+    .laura blockquote { font-family: var(--serif); font-size: clamp(1.6rem, 2.8vw, 2.4rem); line-height: 1.2; color: var(--verde-2); letter-spacing: -.01em; }
+    .laura p { margin-top: 22px; font-size: 1.05rem; color: #45463F; max-width: 32em; }
+    .laura .firma { margin-top: 20px; font-weight: 500; }
+    .laura .btn { margin-top: 26px; }
+
+    /* Reseñas */
+    .resenas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .res { border: 1px solid var(--linea); border-radius: 10px; padding: 26px; }
+    .res .est { color: #C98A2B; letter-spacing: 3px; }
+    .res p { margin-top: 12px; font-size: 15.5px; }
+    .res small { display: block; margin-top: 14px; color: var(--gris); font-size: 13px; }
+
+    /* Local */
+    .local { display: grid; grid-template-columns: 1.1fr 1fr; background: var(--verde-2); color: rgb(255 255 255 / .85); border-radius: 12px; overflow: hidden; }
+    .local img { width: 100%; height: 100%; object-fit: cover; min-height: 340px; }
+    .local > div { padding: clamp(32px, 5vw, 64px); display: flex; flex-direction: column; justify-content: center; }
+    .local h2 { color: #fff; }
+    .local h2 em { color: #B9D0B4; }
+    .local dl { margin-top: 24px; display: grid; gap: 14px; font-size: 15.5px; }
+    .local dt { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #B9D0B4; }
+    .local .btn { margin-top: 28px; align-self: start; background: #fff; color: var(--verde-2); }
+
+    /* Pie */
+    footer { margin-top: clamp(56px, 7vw, 96px); border-top: 1px solid var(--linea); padding: 48px 0 40px; font-size: 14.5px; }
+    footer .cols { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; }
+    footer h4 { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; margin-bottom: 12px; color: var(--verde-2); }
+    footer li { list-style: none; padding: 4px 0; color: #4A4B45; }
+    footer .marca { align-items: start; }
+    footer .marca .s { font-size: 28px; }
+    footer .pagos { margin-top: 18px; color: var(--gris); font-size: 13.5px; max-width: 26em; }
+    footer .legal { margin-top: 36px; padding-top: 18px; border-top: 1px solid var(--linea); color: var(--gris); font-size: 13px; }
+
+    /* WhatsApp flotante */
+    .wa { position: fixed; right: 18px; bottom: 18px; z-index: 25; width: 56px; height: 56px; border-radius: 50%; background: #25D366; display: grid; place-items: center; box-shadow: 0 10px 30px -8px rgb(0 0 0 / .35); }
+    .wa svg { width: 28px; height: 28px; color: #fff; }
+
+    /* Carrito y vista rápida */
+    .velo { position: fixed; inset: 0; background: rgb(0 0 0 / .4); z-index: 40; opacity: 0; pointer-events: none; transition: opacity .3s; }
+    .velo.on { opacity: 1; pointer-events: auto; }
+    .carrito { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%); background: #fff; z-index: 50; transform: translateX(100%); transition: transform .4s cubic-bezier(.16, 1, .3, 1); display: flex; flex-direction: column; }
+    .carrito.on { transform: none; }
+    .carrito header { display: flex; justify-content: space-between; align-items: center; padding: 20px 24px; border-bottom: 1px solid var(--linea); }
+    .carrito header h3 { font-size: 1.2rem; }
+    .carrito .items { flex: 1; overflow: auto; padding: 8px 24px; }
+    .carrito .vacio { color: var(--gris); padding: 30px 0; }
+    .item { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--linea); align-items: center; font-size: 14.5px; }
+    .item img { width: 64px; height: 80px; object-fit: cover; border-radius: 6px; }
+    .item small { display: block; color: var(--gris); font-size: 12.5px; }
+    .item .q { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+    .item .q button { width: 26px; height: 26px; border: 1px solid var(--linea); border-radius: 50%; line-height: 1; }
+    .carrito footer { margin: 0; padding: 20px 24px 24px; border-top: 1px solid var(--linea); font-size: 15px; }
+    .carrito .tot { display: flex; justify-content: space-between; font-weight: 600; font-size: 1.1rem; }
+    .carrito .tr { display: flex; justify-content: space-between; color: var(--hoja); font-weight: 500; margin-top: 4px; }
+    .carrito .nota { margin-top: 12px; font-size: 13px; color: var(--gris); }
+    .carrito .btn { width: 100%; margin-top: 16px; }
+    .quick { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -46%); opacity: 0; pointer-events: none; z-index: 50; width: min(860px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: auto; background: #fff; border-radius: 12px; display: grid; grid-template-columns: 1fr 1fr; transition: opacity .3s, transform .4s cubic-bezier(.16, 1, .3, 1); }
+    .quick.on { opacity: 1; transform: translate(-50%, -50%); pointer-events: auto; }
+    .quick img { width: 100%; height: 100%; object-fit: cover; min-height: 320px; }
+    .quick .info { padding: 32px 30px; position: relative; }
+    .quick h3 { font-size: 1.5rem; padding-right: 36px; }
+    .quick .pr { margin-top: 12px; font-size: 1.4rem; font-weight: 600; color: var(--verde-2); }
+    .quick .pr s { font-size: 15px; font-weight: 400; color: var(--gris); margin-left: 8px; }
+    .quick .ficha { margin-top: 18px; display: grid; gap: 8px; font-size: 14.5px; }
+    .quick .ficha div { display: flex; justify-content: space-between; gap: 16px; border-bottom: 1px solid var(--linea); padding-bottom: 8px; }
+    .quick .ficha span { color: var(--gris); }
+    .quick .desc { margin-top: 16px; font-size: 15px; color: #45463F; }
+    .quick .btn { width: 100%; margin-top: 22px; }
+    .cerrar { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; font-size: 22px; line-height: 1; }
+    .cerrar:hover { background: var(--fondo); }
+    .toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); background: var(--verde-2); color: #fff; padding: 12px 20px; border-radius: 999px; font-size: 14.5px; z-index: 60; opacity: 0; transition: opacity .3s, transform .3s; pointer-events: none; max-width: calc(100% - 32px); text-align: center; }
+    .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 1000px) {
+      .ancho { width: calc(100% - 32px); }
+      .top .fila { height: 68px; }
+      .busca { display: none; }
+      .menu-btn { display: grid; }
+      .marca .s { font-size: 26px; }
+      .marca small { font-size: 8px; margin-top: 5px; }
+      nav.cats ul { justify-content: start; overflow-x: auto; gap: 22px; padding: 0 16px; scrollbar-width: none; }
+      nav.cats ul::-webkit-scrollbar { display: none; }
+      nav.cats li { white-space: nowrap; }
+      .hero { grid-template-columns: 1fr; min-height: 0; }
+      .hero .foto { order: -1; aspect-ratio: 4 / 3.4; }
+      .hero .txt { padding: 36px 20px 40px; }
+      .benef ul { grid-template-columns: 1fr 1fr; }
+      .benef li { padding: 16px 10px; font-size: 13px; gap: 10px; }
+      .benef li:nth-child(3) { border-left: 0; }
+      .benef li:nth-child(n+3) { border-top: 1px solid var(--linea); }
+      .catgrid { grid-template-columns: repeat(5, 46%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; }
+      .cat { scroll-snap-align: start; }
+      .prods { grid-template-columns: 1fr 1fr; gap: 24px 12px; }
+      .prod h3 { font-size: .95rem; }
+      .prod .pr b { font-size: 1.05rem; }
+      .combos, .laura, .local, .resenas { grid-template-columns: 1fr; }
+      .combo { grid-template-columns: 40% 1fr; }
+      .combo div { padding: 18px 16px; }
+      .combo h3 { font-size: 1.15rem; }
+      .combo p { font-size: 14px; }
+      .combo .btn { min-height: 44px; padding: 10px 18px; font-size: 14.5px; }
+      footer .cols { grid-template-columns: 1fr 1fr; }
+      footer .cols > div:first-child { grid-column: 1 / -1; }
+      .quick { grid-template-columns: 1fr; }
+      .quick img { min-height: 0; aspect-ratio: 4 / 3; }
+      .quick .info { padding: 24px 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <div class="aviso">Boceto: los precios, el stock, los horarios y algunas reseñas son de ejemplo.</div>
+  <div class="promo" aria-live="polite">
+    <p class="on">Retiro gratis en el local de Carlos Casares</p>
+    <p>10% off pagando con transferencia</p>
+    <p>3 cuotas sin interés con tarjeta</p>
+  </div>
+
+  <header class="top">
+    <div class="ancho fila">
+      <div>
+        <button class="ico menu-btn" aria-label="Menú"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+        <div class="busca"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Buscar plantas, macetas…</div>
+      </div>
+      <a class="marca" href="#" aria-label="SETA, inicio">
+        <span class="s">SETA<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 19c0-7 5-12 14-13-1 9-6 14-13 14"/><path d="M5 19 13 11"/></svg></span>
+        <small>Almacén de plantas &amp; deco</small>
+      </a>
+      <div class="iconos">
+        <a class="ico" href="https://www.instagram.com/seta.plantas/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
+        <button class="ico" id="abrirCarrito" aria-label="Carrito"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg><span class="n" id="cuenta" hidden>0</span></button>
+      </div>
+    </div>
+    <nav class="cats" aria-label="Categorías">
+      <ul>
+        <li><a href="#tienda" data-ir="interior">Plantas de interior</a></li>
+        <li><a href="#tienda" data-ir="patio">Patio y jardín</a></li>
+        <li><a href="#tienda" data-ir="regalo">Flores y ramos</a></li>
+        <li><a href="#categorias">Macetas</a></li>
+        <li><a href="#categorias">Deco y textiles</a></li>
+        <li><a href="#local">El local</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="txt">
+        <p class="chip">Carlos Casares, Buenos Aires</p>
+        <h1>Calidez botánica <em>para tu hogar.</em></h1>
+        <p>Plantas, flores, macetas y objetos elegidos uno por uno. Comprá online y retiralo en el local, o recibilo en tu casa.</p>
+        <div class="acc">
+          <a class="btn" href="#tienda">Ver la tienda</a>
+          <a class="btn borde" href="#tienda" data-ir="regalo">Pedir un ramo</a>
+        </div>
+      </div>
+      <div class="foto">
+        <img src="img/local.webp" width="640" height="897" alt="Frente del local de SETA en Carlos Casares" fetchpriority="high" />
+        <span>Pasá por el local o pedí online</span>
+      </div>
+    </section>
+
+    <div class="benef">
+      <ul class="ancho">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10 12 4l8 6v10H4z"/><path d="M10 20v-6h4v6"/></svg><span><b>Retiro en el local</b>Sin costo, listo en el día</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><span><b>Envíos a todo el país</b>Macetas, textiles y objetos</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><span><b>3 cuotas sin interés</b>Con tarjeta de crédito</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 21c-5-3-8-7-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 4-3 8-8 11Z"/></svg><span><b>Te ayudo a elegir</b>Escribime y lo vemos juntas</span></li>
+      </ul>
+    </div>
+
+    <section class="sec" id="categorias">
+      <div class="ancho">
+        <div class="cab"><h2>¿Qué <em>estás buscando?</em></h2></div>
+        <div class="catgrid">
+          <a class="cat" href="#tienda" data-ir="interior"><img src="img/philodendron.webp" alt="" loading="lazy" /><span>Plantas de interior</span></a>
+          <a class="cat" href="#tienda" data-ir="patio"><img src="img/exterior.webp" alt="" loading="lazy" /><span>Patio y jardín</span></a>
+          <a class="cat" href="#tienda" data-ir="regalo"><img src="img/flores.webp" alt="" loading="lazy" /><span>Flores y ramos</span></a>
+          <a class="cat" href="#tienda"><img src="img/macetas.webp" alt="" loading="lazy" /><span>Macetas</span></a>
+          <a class="cat" href="#tienda"><img src="img/deco.webp" alt="" loading="lazy" /><span>Deco y textiles</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="tienda" style="padding-top: 0">
+      <div class="ancho">
+        <div class="cab"><h2>Recién llegados <em>a SETA.</em></h2><a href="#tienda">Ver todo</a></div>
+        <div class="filtro" role="group" aria-label="¿Cuál va con vos?">
+          <button aria-pressed="true" data-f="todo">Todo</button>
+          <button aria-pressed="false" data-f="interior">Para adentro</button>
+          <button aria-pressed="false" data-f="patio">Para el patio</button>
+          <button aria-pressed="false" data-f="riego">Me olvido de regar</button>
+          <button aria-pressed="false" data-f="regalo">Para regalar</button>
+        </div>
+        <div class="prods" id="prods"></div>
+      </div>
+    </section>
+
+    <section class="sec gris">
+      <div class="ancho">
+        <div class="cab"><h2>Combos <em>que ya pensé por vos.</em></h2></div>
+        <div class="combos">
+          <article class="combo">
+            <img src="img/monstera.webp" alt="Monstera en una pecera de vidrio con piedras" loading="lazy" />
+            <div>
+              <p class="et">Combo · 15% off</p>
+              <h3>Planta en agua + pecera de vidrio</h3>
+              <p>La solución para los que se olvidan de regar: cambiás el agua cada tanto y listo.</p>
+              <p class="pr">$38.250 <s>$45.000</s></p>
+              <button class="btn" data-add="combo-agua">Agregar combo</button>
+            </div>
+          </article>
+          <article class="combo">
+            <img src="img/exterior.webp" alt="Salvias, gauras y lavandas en el vivero" loading="lazy" />
+            <div>
+              <p class="et">Combo · 3 plantas</p>
+              <h3>Trío de exterior: salvia, gaura y lavanda</h3>
+              <p>Combinaciones espectaculares y simples, para un cantero o una jardinera.</p>
+              <p class="pr">$27.000 <s>$33.000</s></p>
+              <button class="btn" data-add="trio">Agregar combo</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="ancho laura">
+        <img src="img/laura2.webp" alt="Laura en el local de SETA, entre estantes con plantas" />
+        <div>
+          <blockquote>«Cada cosa que ingresa a SETA la elijo personalmente.»</blockquote>
+          <p>Recorro el vivero y el mercado imaginando cómo va a quedar cada planta en el local y en tu casa. Si no sabés qué elegir, pasá por SETA o escribime, y vemos juntas qué planta y qué maceta quedan lindas en ese rincón que tenés en mente.</p>
+          <p class="firma">Laura · SETA</p>
+          <a class="btn borde" href="#" data-wa>Escribime por WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" style="padding-top: 0">
+      <div class="ancho">
+        <div class="cab"><h2>Lo que <em>nos dicen.</em></h2></div>
+        <div class="resenas">
+          <div class="res"><div class="est" aria-label="5 estrellas">★★★★★</div><p>«Hermosa decoración, muy buen gusto, ¡las felicito!»</p><small>Comentario en Instagram</small></div>
+          <div class="res"><div class="est" aria-label="5 estrellas">★★★★★</div><p>«Llegó la monstera perfecta y con las indicaciones para cuidarla. Ya encargué otra para mi mamá.»</p><small>Reseña de ejemplo</small></div>
+          <div class="res"><div class="est" aria-label="5 estrellas">★★★★★</div><p>«Pedí el ramo por la web a la mañana y lo retiré al mediodía. Divino.»</p><small>Reseña de ejemplo</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="local">
+      <div class="ancho local">
+        <img src="img/cartel.webp" alt="Cartel verde con el nombre SETA en el frente del local" loading="lazy" />
+        <div>
+          <h2>Vení a conocer <em>el local.</em></h2>
+          <dl>
+            <div><dt>Dónde</dt><dd>Calle Carlos Arroyo, Carlos Casares, Buenos Aires</dd></div>
+            <div><dt>Horarios</dt><dd>Lunes a sábados, 9 a 13 y 17 a 21 h</dd></div>
+            <div><dt>Retiro de compras online</dt><dd>Te avisamos por WhatsApp cuando está listo</dd></div>
+          </dl>
+          <a class="btn" href="#" data-wa>Cómo llegar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="ancho">
+      <div class="cols">
+        <div>
+          <span class="marca"><span class="s">SETA</span><small>Almacén de plantas &amp; deco</small></span>
+          <p class="pagos">Pagás con tarjeta de crédito o débito, Mercado Pago o transferencia. Las plantas y las flores se retiran en el local o se envían dentro de Carlos Casares.</p>
+        </div>
+        <div><h4>Tienda</h4><ul><li>Plantas de interior</li><li>Patio y jardín</li><li>Flores y ramos</li><li>Macetas</li><li>Deco y textiles</li></ul></div>
+        <div><h4>Ayuda</h4><ul><li>Cómo comprar</li><li>Envíos y retiro</li><li>Cambios y devoluciones</li><li>Cuidado de tus plantas</li></ul></div>
+        <div><h4>Contacto</h4><ul><li>WhatsApp</li><li>@seta.plantas</li><li>Carlos Casares, Bs. As.</li></ul></div>
+      </div>
+      <p class="legal">SETA · Almacén de plantas &amp; deco · Boceto preparado por Lautaro Méndez</p>
+    </div>
+  </footer>
+
+  <a class="wa" href="#" data-wa aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg></a>
+
+  <div class="velo" id="velo"></div>
+  <aside class="carrito" id="carrito" aria-label="Carrito" aria-hidden="true">
+    <header><h3>Tu carrito</h3><button class="cerrar" style="position: static" data-cerrar aria-label="Cerrar">×</button></header>
+    <div class="items" id="items"></div>
+    <footer>
+      <div class="tot"><span>Total</span><span id="total">$0</span></div>
+      <div class="tr"><span>Con transferencia</span><span id="totalTr">$0</span></div>
+      <p class="nota" id="nota">Elegís retiro en el local o envío en el paso siguiente.</p>
+      <button class="btn" id="comprar">Iniciar compra</button>
+    </footer>
+  </aside>
+  <div class="quick" id="quick" role="dialog" aria-modal="true" aria-label="Producto">
+    <img id="qImg" src="" alt="" />
+    <div class="info">
+      <button class="cerrar" data-cerrar aria-label="Cerrar">×</button>
+      <h3 id="qTit"></h3>
+      <p class="pr" id="qPr"></p>
+      <div class="ficha" id="qFicha"></div>
+      <p class="desc" id="qDesc"></p>
+      <button class="btn" id="qAdd">Agregar al carrito</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const WA = 'https://wa.me/5492396468723?text=' + encodeURIComponent('Hola Laura, vi la tienda de SETA y quería consultarte por…');
+  const P = [
+    { id: 'philo', n: 'Philodendron variegado en maceta de cerámica', img: 'philodendron', p: 42000, a: 48000, t: ['interior'], luz: 'Mucha luz, sin sol directo', riego: 'Cada 7 a 10 días', env: 'local', d: 'Hojas grandes manchadas de blanco, ya en su maceta de cerámica con relieve. Lista para un rincón luminoso.' },
+    { id: 'ficus', n: 'Ficus lyrata (gomero lira) en maceta negra', img: 'ficus', p: 58000, t: ['interior'], luz: 'Mucha luz, cerca de una ventana', riego: 'Una vez por semana', env: 'local', d: 'La planta de interior que más pide la gente. Crece en altura y llena un rincón entero.' },
+    { id: 'agua', n: 'Monstera en agua, en pecera de vidrio', img: 'monstera', p: 36000, t: ['interior', 'riego', 'regalo'], luz: 'Luz indirecta', riego: 'No se riega: se cambia el agua', env: 'local', d: 'Directamente al agua, con piedras en el fondo. Para los que se olvidan de regar.' },
+    { id: 'ramo', n: 'Ramo de estación, armado vara por vara', img: 'ramo', p: 15000, desde: true, t: ['regalo'], luz: '—', riego: 'Cambiar el agua cada 2 días', env: 'local', d: 'Con las flores que entraron esa semana. Lo armamos el mismo día y te avisamos cuando está listo.' },
+    { id: 'florero', n: 'Florero de cerámica pintado', img: 'florero', p: 24000, t: ['regalo', 'riego'], luz: '—', riego: '—', env: 'pais', d: 'Pieza única, pintado con pinceladas de colores. Va bien solo o con un par de varas.' },
+    { id: 'jazmin', n: 'Jazmín paraguayo', img: 'jazmin', p: 19000, a: 22000, t: ['patio'], luz: 'Sol o media sombra', riego: '2 veces por semana en verano', env: 'local', d: 'Sus flores pasan del violeta al blanco y el perfume se siente desde lejos.' },
+    { id: 'trio', n: 'Trío de exterior: salvia, gaura y lavanda', img: 'exterior', p: 27000, a: 33000, t: ['patio'], luz: 'Pleno sol', riego: 'Cada 3 o 4 días', env: 'local', d: 'Tres plantas que combinan solas, para un cantero o una jardinera.' },
+    { id: 'macetas', n: 'Macetas de cerámica con plato, varios modelos', img: 'macetas', p: 9500, desde: true, t: ['interior', 'regalo'], luz: '—', riego: '—', env: 'pais', d: 'Redondas, con relieve, lisas o esmaltadas, en varios tamaños. Si no sabés cuál va con tu planta, escribime.' },
+  ];
+  P.push({ id: 'combo-agua', n: 'Combo: planta en agua + pecera', img: 'monstera', p: 38250, oculto: true, env: 'local' });
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const $f = n => '$' + Math.round(n).toLocaleString('es-AR');
+  const porId = id => P.find(x => x.id === id);
+
+  $('#prods').innerHTML = P.filter(x => !x.oculto).map(x => {
+    const off = x.a ? Math.round((1 - x.p / x.a) * 100) : 0;
+    return `<article class="prod" data-t="${x.t.join(' ')}">
+      <div class="img"><img src="img/${x.img}.webp" alt="${x.n}" loading="lazy" />${off ? `<span class="off">${off}% OFF</span>` : ''}<button class="ver" data-ver="${x.id}" aria-label="Ver ${x.n}"></button></div>
+      <h3>${x.n}</h3>
+      <p class="cuida">${x.luz !== '—' ? 'Luz: ' + x.luz.toLowerCase() : x.d.split('.')[0]}</p>
+      <div class="pr"><b>${x.desde ? 'Desde ' : ''}${$f(x.p)}</b>${x.a ? `<s>${$f(x.a)}</s>` : ''}</div>
+      <p class="cuotas">3 cuotas sin interés de ${$f(x.p / 3)}</p>
+      <p class="transf">${$f(x.p * .9)} con transferencia</p>
+      <span class="env ${x.env === 'local' ? 'ret' : ''}">${x.env === 'local' ? 'Retiro en el local o envío en Casares' : 'Envío a todo el país'}</span>
+      <button class="add" data-add="${x.id}">Agregar al carrito</button>
+    </article>`;
+  }).join('');
+
+  // Filtro
+  const filtrar = f => {
+    $$('.filtro button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f));
+    $$('.prod').forEach(p => p.hidden = f !== 'todo' && !p.dataset.t.split(' ').includes(f));
+  };
+  $$('.filtro button').forEach(b => b.addEventListener('click', () => filtrar(b.dataset.f)));
+  $$('[data-ir]').forEach(a => a.addEventListener('click', () => filtrar(a.dataset.ir)));
+
+  // Carrito
+  const cart = new Map();
+  const toast = t => { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2600); };
+  const abrir = el => { el.classList.add('on'); el.setAttribute('aria-hidden', 'false'); $('#velo').classList.add('on'); };
+  const cerrar = () => { $$('.carrito, .quick').forEach(e => { e.classList.remove('on'); e.setAttribute('aria-hidden', 'true'); }); $('#velo').classList.remove('on'); };
+  const pintar = () => {
+    let tot = 0, cant = 0, soloLocal = false;
+    $('#items').innerHTML = cart.size ? [...cart].map(([id, q]) => {
+      const x = porId(id); tot += x.p * q; cant += q; if (x.env === 'local') soloLocal = true;
+      return `<div class="item"><img src="img/${x.img}.webp" alt="" /><div>${x.n}<small>${x.env === 'local' ? 'Retiro en el local o envío en Casares' : 'Envío a todo el país'}</small><div class="q"><button data-q="${id}" data-d="-1" aria-label="Uno menos">−</button>${q}<button data-q="${id}" data-d="1" aria-label="Uno más">+</button></div></div><b>${$f(x.p * q)}</b></div>`;
+    }).join('') : '<p class="vacio">Todavía no agregaste nada.</p>';
+    $('#total').textContent = $f(tot); $('#totalTr').textContent = $f(tot * .9);
+    $('#cuenta').hidden = !cant; $('#cuenta').textContent = cant;
+    $('#nota').textContent = soloLocal ? 'Tenés plantas o flores: se retiran en el local o se envían dentro de Carlos Casares.' : 'Elegís retiro en el local o envío en el paso siguiente.';
+  };
+  const agregar = id => { cart.set(id, (cart.get(id) || 0) + 1); pintar(); abrir($('#carrito')); };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-add]'); if (a) { agregar(a.dataset.add); a.classList.add('ok'); a.textContent = '¡Agregado!'; setTimeout(() => { a.classList.remove('ok'); a.textContent = a.classList.contains('add') ? 'Agregar al carrito' : 'Agregar combo'; }, 1500); return; }
+    const q = e.target.closest('[data-q]'); if (q) { const id = q.dataset.q, n = (cart.get(id) || 0) + +q.dataset.d; n > 0 ? cart.set(id, n) : cart.delete(id); pintar(); return; }
+    const v = e.target.closest('[data-ver]'); if (v) {
+      const x = porId(v.dataset.ver);
+      $('#qImg').src = `img/${x.img}.webp`; $('#qImg').alt = x.n; $('#qTit').textContent = x.n;
+      $('#qPr').innerHTML = (x.desde ? 'Desde ' : '') + $f(x.p) + (x.a ? `<s>${$f(x.a)}</s>` : '');
+      $('#qFicha').innerHTML = [['Luz', x.luz], ['Riego', x.riego], ['Entrega', x.env === 'local' ? 'Retiro en el local o envío en Casares' : 'Envío a todo el país'], ['Con transferencia', $f(x.p * .9)]].filter(r => r[1] !== '—').map(r => `<div><span>${r[0]}</span>${r[1]}</div>`).join('');
+      $('#qDesc').textContent = x.d; $('#qAdd').dataset.add = x.id; $('#qAdd').textContent = 'Agregar al carrito';
+      abrir($('#quick')); return;
+    }
+    if (e.target.closest('[data-cerrar]') || e.target.id === 'velo') cerrar();
+    if (e.target.closest('[data-wa]')) { e.preventDefault(); toast('En la tienda real, este botón abre el WhatsApp de SETA.'); }
+  });
+  $('#abrirCarrito').addEventListener('click', () => { pintar(); abrir($('#carrito')); });
+  $('#comprar').addEventListener('click', () => toast(cart.size ? 'En la tienda real, acá eligen envío o retiro y pagan.' : 'Agregá algo primero 🌿'));
+  addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+  $('.menu-btn').addEventListener('click', () => document.querySelector('nav.cats').scrollIntoView({ behavior: 'smooth' }));
+
+  // Barra de promos en celular: cambia de mensaje cada 4 s (no se desplaza)
+  const ps = $$('.promo p'); let i = 0;
+  setInterval(() => { if (innerWidth >= 1000) return; ps[i].classList.remove('on'); i = (i + 1) % ps.length; ps[i].classList.add('on'); }, 4000);
+  pintar();
+})();
+</script>
+<script src="/propuestas/_visto.js" data-p="seta-plantas" data-n="Laura (SETA)" data-e="boceto" defer></script>
+</body>
+</html>
