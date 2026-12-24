@@ -51,7 +51,10 @@ function cabecera(t){
       const base=Math.floor(-mov/fw)-1;
       for(let i=0;i<=k;i++){const n=base+i,X=n*fw+mov;if((X+fw)*s+ox<0||X*s+ox>W)continue;ficha(cx,(((n+f*9)%N)+N)%N,X,Y,fw-sep,fh-sep)}}}
   cx.restore();
-  cx.globalCompositeOperation='destination-out';cx.fill(hoyo);
+  /* quieto, el agujero es del color del fondo (si no, asoma el negro de la
+     grilla y parece un parche); se abre al bajar, cuando el texto ya se fue */
+  const abre=lim((p-.2)/.12);
+  if(abre>0){cx.globalCompositeOperation='destination-out';cx.globalAlpha=abre;cx.fill(hoyo);cx.globalAlpha=1}
   portal.classList.add('lista');
 }
 
