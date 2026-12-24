@@ -41,7 +41,7 @@ están propuestos, no dictados:
 | `/a-medida` | Según alcance |
 
 **2. El contador de proyectos está escrito a mano en tres lugares** de este
-`index.html`: el `#finN` de la cinta, su `aria-label` y el «01 / 49» de cada
+`index.html`: el `#finN` de la cinta, su `aria-label` y el «01 / 50» de cada
 fila de Trabajos. La
 verdad la tiene el array `PROYECTOS` de `portfolio/portfolio.js`, y
 `tools/check.mjs` compara los dos y falla si no coinciden — que es como se

@@ -69,6 +69,7 @@ const PROYECTOS = [
   { img: 'port-el-sol.webp',            n: 'El Sol Panadería',           r: 'Gastronomía · Panadería',           cat: 'gastronomia', url: 'https://elsolpanaderiayconfiteria.com.ar/' },
   { img: 'port-tr3.webp',               n: 'TR3 Viajes y Turismo',       r: 'Turismo · Hotelería',               cat: 'turismo',     url: 'https://www.tr3viajesyturismo.com/' },
   { img: 'port-aldetallemotos.webp',    n: 'Al Detalle Motos',           r: 'Motos · Catálogo de accesorios',    cat: 'ecommerce',   url: 'https://aldetallemotos.vercel.app/' },
+  { img: 'port-enfocando-mentes.webp', n: 'Ailín Fernández',            r: 'Servicios · Consultoría y test online', cat: 'servicios', url: 'https://ailinfernandez.com/' },
   { img: 'port-digital-crams.webp',     n: 'Digital CRAMS',              r: 'Tecnología · Catálogo',             cat: 'tecnologia',  url: 'https://dcrams.com.ar/' },
   { img: 'port-thenosis.webp',          n: 'Thenosis',                   r: 'Servicios · Consultoría cross-border', cat: 'servicios', url: 'https://www.thenosis.com/' },
   { img: 'port-tecnico-clima.webp',     n: 'Técnico Clima',              r: 'Servicios · Gas y plomería',        cat: 'servicios',   url: 'https://tecnicoclima.com.ar/' },
