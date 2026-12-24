@@ -32,7 +32,7 @@ const PROYECTOS = [
   /* El resto alterna rubros y claro/oscuro; las webs de oficios 24 hs nunca
      quedan pegadas. Una web nueva NO va arriba de todo: se ubica donde
      corresponda. `una`: sólo hay captura de portada (el sitio no abría). */
-  { img: 'port-centenaria.webp',        n: 'Yerba Centenaria',           r: 'E-commerce · Yerba mate',           cat: 'ecommerce',   url: 'https://yerbamatecentenaria.com.ar/', una: true },
+  { img: 'port-centenaria.webp',        n: 'Yerba Centenaria',           r: 'E-commerce · Yerba mate',           cat: 'ecommerce',   url: 'https://yerbamatecentenaria.com.ar/' },
   { img: 'port-productos-moneda.webp',  n: 'Productos Moneda',           r: 'Alimentos · Arroz y legumbres',     cat: 'industria',   url: 'https://productosmoneda.com.ar/' },
   { img: 'port-electricista-urgente.webp', n: 'Electricista Urgente',    r: 'Servicios · Electricista 24 hs',    cat: 'servicios',   url: 'https://electricistaurgente.com.ar/' },
   { img: 'port-liliana-donato.webp',    n: 'Liliana Donato',             r: 'Arte · Portfolio de artista',       cat: 'otros',       url: 'https://www.liliana-donato.com.ar/' },
