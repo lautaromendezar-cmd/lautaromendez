@@ -24,8 +24,8 @@ tools/              generadores y chequeos — el sitio NO los necesita
 ```
 
 Dependencias externas: GSAP 3.15 y Google Fonts, las dos por CDN. Nada más.
-El portfolio suma dos plugins de GSAP (MorphSVG) y opentype.js, los tres
-opcionales: si no llegan, esa página queda completa igual.
+El portfolio no usa GSAP: suma matter.js, guardado en su carpeta, para la pila
+del pie. Si no llega, esa página queda completa igual.
 
 ---
 
@@ -87,7 +87,7 @@ cómo caiga el redondeo.
 ```bash
 npm i puppeteer-core sharp    # SÓLO para las herramientas, el sitio no usa nada
 node tools/check.mjs             # la home — 184 aserciones
-node tools/check-portfolio.mjs   # /portfolio — 49 aserciones
+node tools/check-portfolio.mjs   # /portfolio
 node tools/check-pixel.mjs       # el píxel de Meta — 21 aserciones
 ```
 
@@ -100,6 +100,7 @@ Para sumar una captura al portfolio:
 
 ```bash
 node tools/cap-portfolio.mjs https://sitio.com/ port-nombre.webp
+node tools/gen-pilas.mjs nombre
 ```
 
 Instalá eso cuando vayas a correr algo de `tools/`, y después borrá

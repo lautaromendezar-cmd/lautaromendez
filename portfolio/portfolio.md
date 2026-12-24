@@ -1,158 +1,48 @@
 # /portfolio
 
-La grilla completa de trabajos publicados. Usa **el mismo sistema visual que la
-home**: los tokens, el reset, la tipografía, el logotipo, los botones, el header
-y el pie salen de `../css/style.css`. Acá no se declara ni un color ni una
-familia nueva — si cambia la paleta de la home, esta página cambia sola.
+Todos los trabajos publicados. Tokens, tipografía, logotipo, botones y header
+salen de `../css/style.css`.
 
 ```
-index.html      la página
-portfolio.css   sólo lo propio: hero, filtros, grilla, cierre
-portfolio.js    los datos + el comportamiento
-trabajos/       las 50 capturas (webp, 16:9)
+index.html       la página
+portfolio.css    lo propio
+portfolio.js     los datos, la grilla, la lista, los rubros y el buscador
+escenas.js       las dos animaciones: el número gigante y la pila del pie
+cifras.js        trazos de Archivo 0-9 y "+" (lo genera tools/gen-cifras.py)
+matter.min.js    física de la pila (matter-js 0.20, MIT)
+trabajos/        port-*.webp: portadas 1600×900, la fuente
+trabajos/pila/   lo que muestra la grilla: -a portada, -b interior, -m celular
+trabajos/atlas.webp   todas las portadas juntas, en el orden del array
 ```
-
----
 
 ## Agregar un proyecto
 
-Un solo lugar: el array `PROYECTOS` en `portfolio.js`.
+1. Una línea en `PROYECTOS` (`portfolio.js`), en una sola línea y con este orden:
+   `{ img: 'port-NOMBRE.webp', n: 'Cliente', r: 'Rubro · Detalle', cat: 'turismo', url: 'https://…/' },`
+2. `node tools/cap-portfolio.mjs https://sitio.com/ port-NOMBRE.webp [espera_ms]`
+3. `node tools/gen-pilas.mjs NOMBRE` — interior, celular **y atlas**. Si el
+   interior sale vacío: `NOMBRE:1800` baja 1800px.
+4. El número de la home, a mano en `../index.html` (`#finN`, el `aria-label` de
+   la cinta y los tres «01 / N»). `tools/check.mjs` avisa si no coincide.
+5. `node tools/check-portfolio.mjs`
 
-```js
-{ img: 'port-NOMBRE.webp', n: 'Nombre Cliente', r: 'Rubro · Detalle', cat: 'turismo', url: 'https://sitio.com/' },
-```
+El orden está curado: las webs de oficios 24 hs no quedan pegadas y una web
+nueva no va arriba por ser nueva. Con `d: 'una línea'` pasa a destacado (más
+grande): van de a tres. `una: true` si sólo hay portada. Si cambia el orden,
+correr `gen-pilas.mjs` sin argumentos.
 
-**El orden del array es el orden de la grilla, y está curado** (11-nov-2026):
-las 15 primeras son la vidriera, y en toda la lista se alternan rubros y
-capturas claras/oscuras para que no queden pegadas las webs de oficios 24 hs.
-Una web nueva no va arriba de todo por ser nueva: se mete donde corresponda.
+## Decisiones
 
-De ahí salen **solos** la grilla, los botones de rubro, las cuentas de cada
-botón y el número del hero. No hay ningún contador escrito a mano en esta
-página.
-
-La captura va en `trabajos/` en **webp y 16:9** (las demás están a 1600×900).
-La tarjeta recorta con `object-position: 50% 4%`, o sea que muestra la parte de
-arriba del sitio: conviene capturar desde el borde superior.
-
-Para eso está `tools/cap-portfolio.mjs`, que la saca con el mismo formato que
-las que ya están:
-
-```bash
-node tools/cap-portfolio.mjs https://sitio.com/ port-nombre.webp [espera_ms]
-```
-
-Captura al doble y baja a 1600×900 —así el texto chico no queda sucio— y
-espera unos segundos después de `networkidle0`: casi todos estos sitios entran
-con animación y sin esa pausa se captura a mitad del reveal.
-
-Los 3,5 s por defecto alcanzan para casi todos menos para los que abren con
-una intro larga. Fosque tarda unos 15 s en terminar de armar el encabezado: sin
-el tercer argumento la captura salía con el titular solo, sin logotipo ni menú,
-que en una tarjeta de 16:9 no identifica al sitio. Ahí va `16000`.
-
-`cat` tiene que ser una de estas ocho: `ecommerce`, `gastronomia`,
-`servicios`, `educacion`, `turismo`, `industria`, `tecnologia`, `otros`. Los
-botones se arman con los rubros que **tienen** proyectos, así que si un rubro
-se queda vacío el botón desaparece solo en vez de ofrecer una categoría sin
-nada adentro.
-
-### Lo que hay que tocar además
-
-El número de la home **sí** está escrito a mano, en tres lugares de
-`../index.html`: `.hero__meta`, `.card__n` de la celda 5 del bento y el
-`.work__cap-t` (que lo dice con letras: "Cuarenta y un proyectos"). No hay
-JS que los calcule. `tools/check.mjs` compara ese número contra este array y
-falla si no coinciden — que es exactamente cómo se descubrió que la home decía
-26 mientras acá ya había 34.
-
----
-
-## Las animaciones
-
-**El titular es el de la portada.** "Proyectos" en Archivo liviana y
-"reales." en cursiva serif y en rojo, igual que "siete segundos". Cada 6 a 9
-segundos una onda recorre "Proyectos" letra por letra (la fuente es variable y
-engorda un instante) y al final "reales." glitchea (clase `.gx`, definida en
-`../css/style.css`); a veces glitchea solo. Antes el titular se armaba con
-MorphSVG y opentype.js: se sacó para que la página hable igual que la portada,
-y de paso son dos librerías menos.
-
-- **Sin JS, sin GSAP o con reduced-motion queda el texto plano.** El JS lo
-  parte en letras recién al arrancar y deja la frase en `aria-label`.
-- **La cantidad de proyectos va en grande** a la derecha, del tamaño del
-  contador del preloader: sube a los saltos y glitchea al llegar. Sigue
-  saliendo de `PROYECTOS.length`.
-
-**Las capturas llevan un shader al scrollear:** una onda y una separación de
-canales RGB proporcional a la velocidad. Va en **WebGL crudo**, sin three.js:
-el sitio entero se sostiene con GSAP y nada más, y meter 600 KB de librería
-para un split de canales no se paga. (La versión anterior pedía
-`three@0.169/build/three.min.js`, que devuelve **404** porque three sacó el
-build UMD hace varias versiones. El efecto nunca llegó a correr.)
-
-Cuatro cosas de ese shader que parecen detalle y no lo son:
-
-1. **La `<img>` queda visible debajo del canvas.** El navegador aguanta unos 16
-   contextos WebGL vivos; con 35 tarjetas, esconder la imagen significaba que
-   al pasar ese tope las más viejas se quedaban en blanco. Con la foto abajo,
-   perder el contexto sólo cuesta el efecto.
-2. **Al salir de pantalla el contexto se destruye, no se pausa**, y además hay
-   un **tope duro de 10 simultáneos** con desalojo del más lejano al centro de
-   la pantalla. Sin el tope se medían 18 vivos a la vez y ahí Chrome empieza a
-   matar contextos por su cuenta.
-3. **Desde el disco (`file://`) no corre.** Las capturas quedan como origen
-   opaco y `texImage2D` tira `SecurityError` — el mismo motivo por el que la
-   obra del pie viene precocinada en `assets/arte.js`. Está adentro de un
-   `try`: queda la foto y listo.
-4. **Abajo de 861px no se instancia nada.** Son 35 texturas sobre una GPU de
-   teléfono, justo donde peor se conecta. Mismo corte que el zoom del bento.
-
-**Los filtros** desvanecen en dos tiempos (primero la opacidad, después salen
-del flujo); de una sola vez la grilla pega un salto seco.
-
----
-
-## Decisiones que conviene no revertir sin pensarlo
-
-- **Nada se esconde desde CSS esperando que el JS lo revele.** Las tarjetas
-  arrancan visibles y los reveals se hacen con `gsap.from`, que sólo existe si
-  GSAP cargó. Al revés, un CDN caído dejaba la página en negro.
-- **Los reveals van con `clearProps`.** Si GSAP deja el `transform` en línea le
-  gana al `translateY(-3px)` del hover y las tarjetas dejan de levantarse.
-- **La tarjeta es la misma que el bento de la home**: 16:9, foto desaturada que
-  vuelve al color al pasar por encima, epígrafe sobre un degradé al pie, y el
-  nombre en `wght 500` y no en el 330 del display, que a 15px sobre una foto
-  desaparece.
-- **El botón de filtro activo va en hueso, no en rojo.** Mismo criterio que el
-  CTA principal de la home: el acento no rellena bloques.
-- **Abajo de 560px se apagan el desaturado y el hover.** En el teléfono no hay
-  hover: sin eso la foto se quedaba gris para siempre y el "ver sitio" no
-  aparecía nunca.
-- **El pie va sin la obra en trama de puntos.** Ese canvas cierra la portada,
-  no una subpágina; por eso `.pf-page .ft` le baja el aire de arriba, que
-  estaba puesto para que la obra respirara.
-
----
-
-## Chequeo
-
-`tools/check-portfolio.mjs` — 49 aserciones. Se sirve por HTTP y no por
-`file://` a propósito: con `file://` las capturas son origen opaco y el shader
-no se podría probar nunca.
-
-```bash
-npm i puppeteer-core          # sólo para la herramienta
-node tools/check-portfolio.mjs
-```
-
-**El total no está escrito en el chequeo**: lo lee del array de `portfolio.js`,
-igual que la página. Sumar un proyecto no obliga a tocarlo.
-
-Verifica lo que no se ve mirando: que la grilla se arme completa, que las
-cuentas de los rubros sumen el total, que el filtro deje sólo lo que
-corresponde, que el titular respete la escala del H1 de la home, que el tope de
-contextos WebGL se respete al recorrer todas las tarjetas, que con
-`prefers-reduced-motion` quede completa y quieta, que **sin GSAP la página no
-quede en negro**, que los links vuelvan a la home, que no haya scroll
-horizontal entre 360 y 1920px y que el foco de teclado tenga outline rojo.
+- **El número muestra la decena**: 50, y «+50» de 51 a 59. Tiene que terminar
+  en cero porque se entra por el agujero del cero. La cantidad exacta está en
+  la barra. Se compone solo.
+- **Lo de atrás del cero es la grilla de verdad**, no una copia: el canvas es
+  transparente ahí y `.dentro` sube por debajo con margen negativo.
+- **Sin movimiento o sin escenas.js la página queda entera**: la clase `.viva`
+  (que activa el zoom) sólo se pone sin reduced-motion y se saca si el script
+  no llega.
+- **La ficha roja toca el botón de WhatsApp**, no abre la URL: así la miden el
+  píxel, GA4 y origen.js.
+- **En el teléfono las fichas no se arrastran**: trabaría el scroll.
+- El rojo sobre hueso es `--rojo-claro`: `--signal` ahí no llega al contraste.
+- Referencia: improvs.com/our-works. Se descartó un proyecto por pantalla.

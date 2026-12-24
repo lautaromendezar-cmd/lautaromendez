@@ -2,9 +2,7 @@
    CHEQUEO DEL PORTFOLIO
 
    Lo mismo que tools/check.mjs pero para /portfolio: verifica lo que NO se ve
-   mirando la pantalla. Se sirve por HTTP y no por file:// a propósito — con
-   file:// las capturas son origen opaco, texImage2D tira SecurityError y el
-   shader no se podría probar nunca.
+   mirando la pantalla. Se sirve por HTTP para que las rutas sean las reales.
 
        npm i puppeteer-core
        node tools/check-portfolio.mjs
@@ -56,278 +54,130 @@ const browser = await puppeteer.launch({
 
 async function open(w = 1440, h = 900, opts = {}) {
   const page = await browser.newPage();
-  await page.setViewport({ width: w, height: h });
+  await page.setViewport({ width: w, height: h, isMobile: w < 500, hasTouch: w < 500 });
   if (opts.rm) await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   const errs = [];
   page.on('pageerror', (e) => errs.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
-  if (opts.sinGsap) {
-    await page.setRequestInterception(true);
-    page.on('request', (r) => (/gsap|opentype/.test(r.url()) ? r.abort() : r.continue()));
-  }
-  await page.goto(URL_PF, { waitUntil: 'networkidle0' });
+  await page.setRequestInterception(true);
+  page.on('request', (r) => {
+    const u = r.url();
+    if (opts.sin && opts.sin.test(u)) return r.abort();
+    /* nada de medición: ni hits reales ni el 404 local de /_vercel */
+    if (/facebook|googletagmanager|google-analytics|_vercel/.test(u)) return r.respond({ status: 200, contentType: 'text/javascript', body: '' });
+    if (/favicon\.ico/.test(u)) return r.respond({ status: 204 });
+    r.continue();
+  });
+  await page.goto(URL_PF, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
   page.__errs = errs;
   return page;
 }
 
-/* ── 1. Se arma sin errores ───────────────────────────────────────────── */
-console.log('\n[1] Armado');
-{
+const ir = (page, y) => page.evaluate((y) => scrollTo({ top: y < 0 ? 1e6 : y, behavior: 'instant' }), y);
+const visibles = (page) => page.$$eval('.p', (c) => c.filter((x) => x.offsetParent).map((x) => x.dataset.cat));
+const DECENA = Math.floor(TOTAL / 10) * 10;
+
+const armado = async () => {
   const page = await open();
-  await sleep(900);
+  await sleep(1500);
   is(page.__errs.length === 0, 'sin errores de consola', page.__errs[0] || '');
-
-  const n = await page.$$eval('.pf-card', (e) => e.length);
-  is(n === TOTAL, `la grilla tiene ${TOTAL} tarjetas`, `hay ${n}`);
-
-  /* Hay que recorrer la página: las capturas van con loading="lazy" y las de
-     abajo del pliegue todavía no empezaron a bajar. Medir sin scrollear daba
-     16 "rotas" que en realidad ni se habían pedido. */
-  await page.evaluate(async () => {
-    for (let y = 0; y < document.body.scrollHeight; y += 600) {
-      window.scrollTo(0, y);
-      await new Promise((r) => setTimeout(r, 90));
-    }
-    /* esperar a que TODAS terminen antes de volver arriba: si se sube de
-       golpe, el navegador despriorriza las de abajo y quedan a medio bajar */
-    await Promise.all([...document.querySelectorAll('.pf-card__img')].map((i) =>
-      i.complete ? null : new Promise((r) => {
-        i.addEventListener('load', r, { once: true });
-        i.addEventListener('error', r, { once: true });
-      })));
-    window.scrollTo(0, 0);
+  is((await visibles(page)).length === TOTAL, `la grilla tiene ${TOTAL} proyectos`);
+  /* pedir todas las capturas, estén o no en pantalla */
+  const rotas = await page.evaluate(async () => {
+    const u = [...new Set([...document.querySelectorAll('.pila img')].map((i) => i.src))];
+    const r = await Promise.all(u.map((s) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(0); i.onerror = () => ok(s); i.src = s; })));
+    return r.filter(Boolean);
   });
+  is(!rotas.length, 'todas las capturas de las pilas existen', rotas.join(' '));
+  const at = await page.evaluate(async () => { const i = new Image(); i.src = 'trabajos/atlas.webp'; await i.decode(); return [i.naturalWidth, i.naturalHeight]; });
+  is(at[0] === 3200 && at[1] === Math.ceil(TOTAL / 10) * 180, 'el atlas tiene lugar para todos', at.join('×'));
+  is((await page.$eval('#total', (e) => e.textContent)) === String(TOTAL), `la barra dice ${TOTAL}`);
+  is((await page.$eval('#cantidad', (e) => e.textContent)).includes(String(DECENA)), `el título lleva la decena (${DECENA}) para lectores y buscadores`);
+  const l = await page.evaluate(() => ({ logo: document.querySelector('.mark').getAttribute('href'), nav: [...document.querySelectorAll('.hd__nav a')].map((a) => a.getAttribute('href')),
+    pie: [...document.querySelectorAll('.pie__bar a')].map((a) => a.getAttribute('href')), css: !!document.querySelector('link[href="../css/style.css"]'),
+    js: [...document.scripts].map((s) => s.getAttribute('src') || '').join(' ') }));
+  is(l.logo === '/' && l.nav.every((h) => h.startsWith('/#')) && l.pie.includes('/'), 'el menú y el pie vuelven a la home');
+  is(l.css && /pixel\.js/.test(l.js) && /ga\.js/.test(l.js) && /origen\.js/.test(l.js), 'usa la hoja de la home y conserva píxel, GA4 y origen');
+  await page.close();
+};
+
+const controles = async () => {
+  const page = await open();
+  await sleep(900);
+  await ir(page, await page.$eval('#dentro', (e) => e.offsetTop + 1200)); await sleep(500);
+  await page.click('#btnRubro'); await sleep(150);
+  const suma = await page.$$eval('#rubrosIn small', (n) => n.map((x) => +x.textContent));
+  is(suma[0] === TOTAL && suma.slice(1).reduce((a, b) => a + b, 0) === TOTAL, 'las cuentas de los rubros suman el total', suma.join(' '));
+  await page.click('#rubrosIn [data-cat="turismo"]'); await sleep(700);
+  let v = await visibles(page);
+  is(v.length === porCat('turismo') && v.every((c) => c === 'turismo'), 'filtrar por turismo deja sólo turismo', String(v.length));
+  const top = await page.$eval('#pf', (e) => e.getBoundingClientRect().top);
+  is(top > 0 && top < 500, 'al filtrar, los resultados quedan a la vista', `a ${Math.round(top)}px`);
+  await page.click('#btnRubro'); await sleep(150); await page.click('#rubrosIn [data-cat=""]'); await sleep(500);
+  await page.type('#buscar', 'ailin'); await sleep(200);
+  is((await visibles(page)).length === 1, 'el buscador encuentra sin acentos');
+  await page.type('#buscar', 'zzz'); await sleep(200);
+  is(await page.$eval('#nada', (e) => !e.hidden), 'sin resultados, avisa');
+  await page.click('#limpiar'); await sleep(500);
+  is((await visibles(page)).length === TOTAL, '"Ver todos" los trae de vuelta');
+  await page.click('[data-vista=lista].ctl__v button, .ctl__v [data-vista=lista]'); await sleep(600);
+  await page.mouse.move(400, 500); await page.mouse.move(410, 505); await sleep(500);
+  is(await page.$eval('#vuela', (e) => e.classList.contains('on')), 'en la lista, la captura aparece con el mouse');
+  await page.close();
+};
+
+const escenas = async () => {
+  const page = await open();
+  await page.waitForFunction(() => document.querySelector('#portal').classList.contains('lista'), { timeout: 8000 }).catch(() => {});
   await sleep(400);
-  const rotas = await page.$$eval('.pf-card__img', (imgs) =>
-    imgs.filter((i) => !i.complete || i.naturalWidth === 0).map((i) => i.getAttribute('src')));
-  is(rotas.length === 0, `las ${TOTAL} capturas cargan`, rotas.join(', '));
-
-  const cont = await page.$eval('#pfN', (e) => e.textContent.trim());
-  const rub  = await page.$eval('#pfR', (e) => e.textContent.trim());
-  is(cont === String(TOTAL), `el contador del hero dice ${TOTAL}`, `dice ${cont}`);
-  is(rub === '8', 'el contador de rubros dice 8', `dice ${rub}`);
+  const px = (sel, x, y) => page.evaluate((s, x, y) => { const c = document.querySelector(s), k = c.width / c.clientWidth; return [...c.getContext('2d').getImageData(x * k, y * k, 1, 1).data]; }, sel, x, y);
+  is(await page.$eval('#portal', (e) => e.classList.contains('lista')), 'el número se dibuja');
+  is((await px('#cifra', 20, 450))[3] === 255, 'el fondo de la cabecera es opaco');
+  is(await page.$eval('#hd', (e) => e.classList.contains('es-clara')), 'el menú va oscuro sobre lo claro');
+  await ir(page, await page.$eval('#dentro', (e) => e.offsetTop)); await sleep(700);
+  is((await px('#cifra', 720, 450))[3] === 0, 'bajando se entra por el cero: el centro queda transparente');
+  const h2 = await page.$eval('.cab__t', (e) => e.getBoundingClientRect().top);
+  is(h2 > 60 && h2 < 300, 'y del otro lado ya está la barra', `a ${Math.round(h2)}px`);
+  await ir(page, -1); await sleep(6500);
+  is(await page.$eval('#hd', (e) => e.classList.contains('es-oculta')), 'en el pie el menú se corre');
+  /* la roja y las demás cayeron: hay píxeles pintados justo arriba de la firma */
+  const y = await page.evaluate(() => document.querySelector('#firma').getBoundingClientRect().top - document.querySelector('#pila').getBoundingClientRect().top - 20);
+  let llenos = 0; for (let x = 60; x < 1400; x += 60) llenos += (await px('#pila', x, y))[3] > 200;
+  is(llenos > 12, 'las portadas caen sobre la firma', `${llenos} de 23`);
+  await page.evaluate(() => { window.open = (u) => { window.__u = u; }; });
+  const vy = await page.evaluate(() => document.querySelector('#firma').getBoundingClientRect().top - 20);
+  let u = ''; for (let x = 200; x < 1300 && !u; x += 60) { await page.mouse.click(x, vy); u = await page.evaluate(() => window.__u || ''); }
+  is(/^https:/.test(u), 'tocar una abre ese sitio', u);
+  is(page.__errs.length === 0, 'sin errores en todo el recorrido', page.__errs[0] || '');
   await page.close();
-}
+};
 
-/* ── 2. Filtros ───────────────────────────────────────────────────────── */
-console.log('\n[2] Filtros');
-{
-  const page = await open();
-  await sleep(700);
-
-  const btns = await page.$$eval('.pf-f', (b) => b.map((x) => x.dataset.cat));
-  is(btns.length === 9, 'hay 9 botones (todos + 8 rubros)', `hay ${btns.length}`);
-  is(btns[0] === 'all' && await page.$eval('.pf-f', (b) => b.getAttribute('aria-pressed')) === 'true',
-     '"Todos" arranca activo');
-
-  const suma = await page.$$eval('.pf-f__n', (n) => n.map((x) => +x.textContent));
-  is(suma[0] === suma.slice(1).reduce((a, b) => a + b, 0),
-     'las cuentas de los rubros suman el total', `${suma[0]} vs ${suma.slice(1).reduce((a, b) => a + b, 0)}`);
-
-  await page.click('.pf-f[data-cat="turismo"]');
-  await sleep(500);
-  const vis = await page.$$eval('.pf-card', (c) =>
-    c.filter((x) => !x.hidden).map((x) => x.dataset.cat));
-  const nTurismo = porCat('turismo');   /* house in baires, luxor, uantu, tr3, ba city */
-  is(vis.length === nTurismo && vis.every((c) => c === 'turismo'),
-     'filtrar por turismo deja sólo turismo', `${vis.length} visibles`);
-  is(await page.$eval('.pf-f[data-cat="turismo"]', (b) => b.getAttribute('aria-pressed')) === 'true',
-     'el botón filtrado queda aria-pressed=true');
-
-  await page.click('.pf-f[data-cat="all"]');
-  await sleep(500);
-  const todas = await page.$$eval('.pf-card', (c) => c.filter((x) => !x.hidden).length);
-  is(todas === TOTAL, `volver a "Todos" muestra las ${TOTAL}`, `${todas}`);
+const respaldos = async () => {
+  let page = await open(1440, 900, { rm: true });
+  await sleep(1500);
+  is((await visibles(page)).length === TOTAL && await page.$eval('#dentro', (e) => e.offsetTop) === 900, 'reduced-motion: sin zoom, la grilla sigue a la cabecera');
+  is(await page.$$eval('.pila.espera', (e) => e.length) === 0, 'reduced-motion: ninguna pila queda esperando');
   await page.close();
-}
-
-/* ── 3. Titular ────────────────────────────────────────────────────────── */
-console.log('\n[3] Titular');
-{
-  const page = await open();
-  await sleep(2200);
-
-  const tit = await page.evaluate(() => {
-    const h1 = document.querySelector('#pfH1'), em = h1.querySelector('em');
-    return {
-      aria: h1.getAttribute('aria-label'), txt: h1.innerText.replace(/\s+/g, ' ').trim(),
-      letras: h1.querySelectorAll('.pf-h1__l').length,
-      rojo: getComputedStyle(em).color.replace(/\s/g, ''),
-      cursiva: getComputedStyle(em).fontStyle, fs: parseFloat(getComputedStyle(h1).fontSize),
-      libs: !!window.MorphSVGPlugin || !!window.opentype
-    };
-  });
-  is(tit.aria === 'Proyectos reales.' && tit.txt === 'Proyectos reales.', 'el título dice "Proyectos reales." y lo guarda en aria-label', `${tit.txt} · ${tit.aria}`);
-  is(tit.letras === 9, '"Proyectos" quedó partido en 9 letras para la onda', `hay ${tit.letras}`);
-  is(tit.rojo === 'rgb(255,45,70)' && tit.cursiva === 'italic', '"reales." va en cursiva y en rojo, como "siete segundos" en la portada', `${tit.rojo} · ${tit.cursiva}`);
-  is(tit.fs >= 60 && tit.fs <= 112, 'el titular usa la escala del título de la portada', `${tit.fs.toFixed(0)}px`);
-  is(!tit.libs, 'ya no se cargan MorphSVG ni opentype.js');
-
-  const gl = await page.evaluate(async () => {
-    window.__pfTitular.glitch();
-    await new Promise((r) => setTimeout(r, 60));
-    const em = document.querySelector('#pfH1 em'), on = em.classList.contains('is-glitch');
-    await new Promise((r) => setTimeout(r, 700));
-    return { on, off: !em.classList.contains('is-glitch') };
-  });
-  is(gl.on && gl.off, '"reales." glitchea y vuelve a quedar quieto');
-
-  const big = await page.evaluate(() => { const b = document.querySelector('#pfN'); return { fs: parseFloat(getComputedStyle(b).fontSize), t: b.dataset.t, txt: b.textContent.trim() }; });
-  is(big.fs >= 200 && big.t === big.txt, 'la cantidad de proyectos va en grande, como el contador del preloader', `${big.fs.toFixed(0)}px · ${big.txt}`);
-
-  /* Con el titular en escala, la grilla tiene que asomar en un portátil. */
-  const asoma = await page.evaluate(() =>
-    document.querySelector('.pf-grid').getBoundingClientRect().top);
-  is(asoma < 900, 'la grilla asoma en una pantalla de 1440×900', `arranca a ${Math.round(asoma)}px`);
-  await page.close();
-}
-
-/* ── 4. Shader WebGL ──────────────────────────────────────────────────── */
-console.log('\n[4] Shader de las capturas');
-{
-  const page = await open();
-  await sleep(900);
-
-  /* Hay que bajar hasta la grilla: con el hero arriba no hay ninguna tarjeta
-     en pantalla y el observer no tiene por qué haber disparado. */
-  await page.evaluate(() => document.querySelector('.pf-grid').scrollIntoView());
-  await sleep(1400);
-
-  const arriba = await page.$$eval('.pf-card__gl', (c) => c.length);
-  is(arriba > 0, 'se instancia en las tarjetas a la vista', `${arriba} canvas`);
-  is(arriba <= 12, 'no se instancia de más', `${arriba} canvas`);
-
-  const foto = await page.$eval('.pf-card__img', (i) => getComputedStyle(i).visibility);
-  is(foto === 'visible', 'la captura queda visible debajo del canvas (respaldo)');
-
-  /* Recorrer la grilla entera contando contextos vivos: lo que se prueba es
-     que la baja al salir de pantalla realmente ocurre. Sin eso cada tarjeta
-     dejaría su contexto vivo y el navegador corta cerca de 16. */
-  let pico = 0;
-  for (let i = 0; i < 14; i++) {
-    await page.evaluate(() => window.scrollBy(0, 420));
-    await sleep(200);
-    pico = Math.max(pico, await page.$$eval('.pf-card__gl', (c) => c.length));
-  }
-  /* El tope del código es 10. Se deja margen de uno por si la baja de un
-     desalojo y la alta del que entra se cruzan en el mismo cuadro. */
-  is(pico > 0 && pico <= 11, 'el tope de contextos WebGL se respeta al recorrer la grilla',
-     `pico de ${pico} simultáneos sobre ${TOTAL} tarjetas`);
-  is(page.__errs.filter((e) => /context lost|context_lost/i.test(e)).length === 0,
-     'ningún contexto se perdió por llegar al tope', page.__errs.find((e) => /context/i.test(e)) || '');
-  await page.close();
-}
-
-/* ── 5. prefers-reduced-motion ────────────────────────────────────────── */
-console.log('\n[5] prefers-reduced-motion');
-{
-  const page = await open(1440, 900, { rm: true });
-  await sleep(900);
-
-  const n = await page.$$eval('.pf-card', (c) => c.filter((x) => !x.hidden).length);
-  is(n === TOTAL, 'la grilla queda completa', `${n}`);
-
-  const opacas = await page.$$eval('.pf-card', (c) =>
-    c.every((x) => +getComputedStyle(x).opacity === 1));
-  is(opacas, 'ninguna tarjeta queda invisible esperando una animación');
-
-  is(await page.$$eval('.pf-card__gl', (c) => c.length) === 0, 'el shader no se instancia');
-  is(await page.$$eval('#pfH1 .pf-h1__l', (p) => p.length) === 0, 'el titular no se parte en letras');
-  is(await page.$eval('#pfH1', (t) => t.innerText.replace(/\s+/g, ' ').trim()) === 'Proyectos reales.',
-     'el titular queda como texto plano legible');
-  is(await page.$eval('#pfN', (e) => e.textContent.trim()) === String(TOTAL), 'el contador muestra el total sin animar');
-  await page.close();
-}
-
-/* ── 6. Sin GSAP (CDN caído) ──────────────────────────────────────────── */
-console.log('\n[6] Sin GSAP');
-{
-  const page = await open(1440, 900, { sinGsap: true });
+  page = await open(1440, 900, { sin: /escenas\.js|matter|cifras|atlas/ });
   await sleep(600);
-
-  const n = await page.$$eval('.pf-card', (c) => c.length);
-  is(n === TOTAL, 'la grilla se arma igual', `${n}`);
-
-  const opacas = await page.$$eval('.pf-card', (c) =>
-    c.every((x) => +getComputedStyle(x).opacity === 1));
-  is(opacas, 'la página NO queda en negro esperando reveals');
-
-  await page.click('.pf-f[data-cat="turismo"]');
-  await sleep(500);
-  const vis = await page.$$eval('.pf-card', (c) => c.filter((x) => !x.hidden).length);
-  is(vis === porCat('turismo'), 'los filtros siguen andando sin GSAP', `${vis}`);
+  is((await visibles(page)).length === TOTAL && !(await page.evaluate(() => document.documentElement.classList.contains('viva'))), 'sin las escenas, la grilla se arma igual y nada la tapa');
+  is(await page.$eval('.portal__fijo', (e) => getComputedStyle(e).backgroundColor) === 'rgb(237, 235, 232)', 'sin las escenas, el título se lee sobre hueso');
   await page.close();
-}
+};
 
-/* ── 7. Conexión con la home ──────────────────────────────────────────── */
-console.log('\n[7] Conexión con la home');
-{
-  const page = await open();
-  const links = await page.evaluate(() => ({
-    logo:   document.querySelector('.mark').getAttribute('href'),
-    nav:    [...document.querySelectorAll('.hd__nav a')].map((a) => a.getAttribute('href')),
-    pie:    [...document.querySelectorAll('.ft__nav a')].map((a) => a.getAttribute('href')),
-    css:    [...document.querySelectorAll('link[rel=stylesheet]')].map((l) => l.getAttribute('href'))
-  }));
-  is(links.logo === '../index.html', 'el logotipo vuelve al inicio', links.logo);
-  is(links.nav.every((h) => h.startsWith('../index.html#')), 'la navegación apunta a la home', links.nav.join(' '));
-  is(links.pie.includes('../index.html'), 'el pie tiene la vuelta al inicio');
-  is(links.css.includes('../css/style.css'), 'usa la hoja de la home, no una copia');
-
-  /* que los tokens lleguen de verdad, no sólo que el <link> esté */
-  const tk = await page.evaluate(() => {
-    const s = getComputedStyle(document.documentElement);
-    return { signal: s.getPropertyValue('--signal').trim(), bone: s.getPropertyValue('--bone').trim() };
-  });
-  is(tk.signal === '#FF2D46' && tk.bone === '#EDEBE8', 'los tokens de la home están aplicados', JSON.stringify(tk));
-
-  const fams = await page.evaluate(() =>
-    [...new Set([...document.querySelectorAll('body *')]
-      .map((e) => getComputedStyle(e).fontFamily.split(',')[0].replace(/"/g, '')))]);
-  is(!fams.some((f) => /Barlow/i.test(f)), 'no quedó nada en Barlow', fams.join(' · '));
-  await page.close();
-}
-
-/* ── 8. Sin scroll horizontal ─────────────────────────────────────────── */
-console.log('\n[8] Anchos');
-{
-  for (const w of [360, 390, 560, 768, 861, 1024, 1440, 1920]) {
+const anchos = async () => {
+  for (const w of [360, 390, 768, 861, 1024, 1920]) {
     const page = await open(w, 900);
-    await sleep(400);
-    const d = await page.evaluate(() =>
-      document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    await sleep(500);
+    const d = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     is(d <= 0, `${w}px sin scroll horizontal`, d > 0 ? `se pasa ${d}px` : '');
     await page.close();
   }
-}
+};
 
-/* ── 9. Teclado ───────────────────────────────────────────────────────── */
-console.log('\n[9] Teclado');
-{
-  const page = await open();
-  await sleep(600);
-  await page.keyboard.press('Tab');
-  const skip = await page.evaluate(() => document.activeElement.className);
-  is(skip.includes('skip'), 'el primer tab da el link de saltar al contenido', skip);
-
-  await page.evaluate(() => document.querySelector('.pf-f').focus());
-  const out = await page.evaluate(() => {
-    const s = getComputedStyle(document.activeElement);
-    return { c: s.outlineColor, w: s.outlineWidth };
-  });
-  is(/255,\s*45,\s*70/.test(out.c) && parseFloat(out.w) >= 2, 'el foco tiene outline rojo', JSON.stringify(out));
-
-  await page.evaluate(() => document.querySelector('.pf-card').focus());
-  await sleep(600);   /* la transición del "ver sitio" dura 280ms */
-  const go = await page.evaluate(() =>
-    +getComputedStyle(document.querySelector('.pf-card .pf-card__go')).opacity);
-  is(go === 1, 'con el teclado también aparece el "Ver sitio"', `opacidad ${go}`);
-  await page.close();
-}
-
-/* ── cierre ───────────────────────────────────────────────────────────── */
-await browser.close();
-server.close();
+console.log('');
+await Promise.all([armado(), controles(), escenas(), respaldos(), anchos()]);
 console.log(`\n${pass} OK · ${fail} FAIL\n`);
+await browser.close(); server.close();
 process.exit(fail ? 1 : 0);

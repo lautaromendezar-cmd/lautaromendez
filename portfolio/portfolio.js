@@ -1,49 +1,41 @@
 /* ══════════════════════════════════════════════════════════════════════════
-   PORTFOLIO — comportamiento
+   PORTFOLIO — los datos, la grilla, la lista, los rubros y el buscador.
+   Las dos animaciones grandes (el número y la pila del pie) están en
+   escenas.js. Si ese archivo no llega, esto anda igual.
 
-   Mismo criterio que js/main.js: todo son funciones con nombre que llama
-   init() al final. Y la regla que manda por encima de todo: la página tiene
-   que quedar COMPLETA y usable sin nada de esto. Nada se esconde desde CSS
-   esperando que el JS lo revele — las tarjetas se ven, el titular se lee y
-   los filtros funcionan aunque no llegue ni GSAP ni three.js.
+   Para sumar un proyecto: portfolio.md.
    ══════════════════════════════════════════════════════════════════════════ */
+const QUIETO = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MOUSE  = matchMedia('(hover: hover)').matches;
+const $  = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
-const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-const $  = (sel, ctx = document) => ctx.querySelector(sel);
-const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
-
-const token = (name) =>
-  getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-
-/* ══════════════════════════════════════════════════════════════════════════
-   DATOS
-
-   Una sola lista y de acá sale todo: la grilla, los botones de rubro, los
-   contadores y el número del hero. Para sumar un proyecto se agrega un objeto
-   y no hay que tocar nada más.
-   ══════════════════════════════════════════════════════════════════════════ */
 const RUBROS = {
-  ecommerce:   'E-commerce',
-  gastronomia: 'Gastronomía',
-  servicios:   'Servicios',
-  educacion:   'Educación',
-  turismo:     'Turismo',
-  industria:   'Industria',
-  tecnologia:  'Tecnología',
-  otros:       'Otros'
+  ecommerce: 'E-commerce', gastronomia: 'Gastronomía', servicios: 'Servicios', educacion: 'Educación',
+  turismo: 'Turismo', industria: 'Industria', tecnologia: 'Tecnología', otros: 'Otros'
 };
 
 const PROYECTOS = [
-  /* Vidriera: las 15 primeras son las más fuertes. Todo el orden alterna rubros
-     y claro/oscuro; las webs de oficios 24 hs nunca quedan pegadas. */
-  { img: 'port-smc.webp',               n: 'SMC Arquitectura',           r: 'Construcción · Llave en mano',      cat: 'industria',   url: 'https://smconstrucciones.com.ar/' },
-  { img: 'port-centenaria.webp',        n: 'Yerba Centenaria',           r: 'E-commerce · Yerba mate',           cat: 'ecommerce',   url: 'https://yerbamatecentenaria.com.ar/' },
-  { img: 'port-pll.webp',               n: 'PLL Estudio Jurídico',       r: 'Servicios · Estudio jurídico',      cat: 'servicios',   url: 'https://www.estudiopll.com.ar/' },
+  /* Destacados: los que tienen `d` van más grandes y con esa línea abajo. */
+  { img: 'port-smc.webp',               n: 'SMC Arquitectura',           r: 'Construcción · Llave en mano',      cat: 'industria',   url: 'https://smconstrucciones.com.ar/',
+    d: 'Una constructora que se explica por etapas: del plano a la llave en mano.' },
+  { img: 'port-pll.webp',               n: 'PLL Estudio Jurídico',       r: 'Servicios · Estudio jurídico',      cat: 'servicios',   url: 'https://www.estudiopll.com.ar/',
+    d: 'Un estudio jurídico con cada especialidad en su propia sección.' },
+  { img: 'port-santabarrica.webp',      n: 'Santa Barrica',              r: 'Club de vinos · Membresías',        cat: 'ecommerce',   url: 'https://club.santabarrica.com.ar/',
+    d: 'Un club de vinos: elegís la membresía y te suscribís desde la web.' },
+  { img: 'port-vipexotic.webp',          n: 'VIP&EXOTIC Travel Group',    r: 'Turismo · Viajes a medida, 8 idiomas', cat: 'turismo', url: 'https://vipexotictravel.com/',
+    d: 'Viajes a medida, con el sitio completo en ocho idiomas.' },
+  { img: 'port-fosque.webp',            n: 'Fosque',                     r: 'Servicios · Pilates Reformer',      cat: 'servicios',   url: 'https://fosque.com/',
+    d: 'Pilates Reformer: la marca, el programa y cómo empezar.' },
+  { img: 'port-enfocando-mentes.webp', n: 'Ailín Fernández',            r: 'Servicios · Consultoría y test online', cat: 'servicios', url: 'https://ailinfernandez.com/',
+    d: 'Una consultoría con un test que se paga online y entrega el informe solo.' },
+  /* El resto alterna rubros y claro/oscuro; las webs de oficios 24 hs nunca
+     quedan pegadas. Una web nueva NO va arriba de todo: se ubica donde
+     corresponda. `una`: sólo hay captura de portada (el sitio no abría). */
+  { img: 'port-centenaria.webp',        n: 'Yerba Centenaria',           r: 'E-commerce · Yerba mate',           cat: 'ecommerce',   url: 'https://yerbamatecentenaria.com.ar/', una: true },
   { img: 'port-productos-moneda.webp',  n: 'Productos Moneda',           r: 'Alimentos · Arroz y legumbres',     cat: 'industria',   url: 'https://productosmoneda.com.ar/' },
   { img: 'port-electricista-urgente.webp', n: 'Electricista Urgente',    r: 'Servicios · Electricista 24 hs',    cat: 'servicios',   url: 'https://electricistaurgente.com.ar/' },
   { img: 'port-liliana-donato.webp',    n: 'Liliana Donato',             r: 'Arte · Portfolio de artista',       cat: 'otros',       url: 'https://www.liliana-donato.com.ar/' },
-  { img: 'port-santabarrica.webp',      n: 'Santa Barrica',              r: 'Club de vinos · Membresías',        cat: 'ecommerce',   url: 'https://club.santabarrica.com.ar/' },
   { img: 'port-requecho.webp',          n: 'Requecho',                   r: 'Industria · Revestimiento textil',  cat: 'industria',   url: 'https://requecho.com/' },
   { img: 'port-bacity.webp',            n: 'Buenos Aires City Transfers', r: 'Turismo · Transfers',              cat: 'turismo',     url: 'https://www.transferbuenosaires.com/' },
   { img: 'port-folimetto.webp',         n: 'Folimetto',                  r: 'Belleza · Capilar',                 cat: 'otros',       url: 'https://folimetto.com.ar/' },
@@ -52,15 +44,11 @@ const PROYECTOS = [
   { img: 'port-yerba-latina.webp',      n: 'Yerba Latina',               r: 'E-commerce · Yerba mate',           cat: 'ecommerce',   url: 'https://yerbamatelatina.com.ar/' },
   { img: 'port-house-in-baires.webp',   n: 'House in Baires',            r: 'Turismo · Alquiler temporario',     cat: 'turismo',     url: 'https://www.houseinbaires.com.ar/' },
   { img: 'port-indoor-xperience.webp',  n: 'Indoor Xperience',           r: 'Entretenimiento · Racing',          cat: 'otros',       url: 'https://indoorxperience.com/' },
-  /* El resto, mezclado con el mismo criterio. Una web nueva NO va arriba de todo:
-     se ubica donde corresponda. */
   { img: 'port-lga.webp',               n: 'Legal Group Abogados',       r: 'Servicios · Landings por área',     cat: 'servicios',   url: 'https://lga-beta.vercel.app/' },
   { img: 'port-uantu-turismo.webp',     n: 'Uantu Turismo',              r: 'Turismo · Agencia',                 cat: 'turismo',     url: 'https://uantuturismo.com.ar/' },
   { img: 'port-claudio-benitez.webp',   n: 'Claudio Benítez Entertainment', r: 'Espectáculos · Producción y booking', cat: 'servicios', url: 'https://claudiobenitez.com.ar/' },
   { img: 'port-barba.webp',             n: 'Grupo Barba',                r: 'Distribución · One-page',           cat: 'otros',       url: 'https://grupobarba.com.ar/' },
-  { img: 'port-learngroup.webp',        n: 'Learn Group App',            r: 'Educación · Escuela online de IA',  cat: 'educacion',   url: 'https://learngroupapp.com/' },
-  { img: 'port-vipexotic.webp',          n: 'VIP&EXOTIC Travel Group',    r: 'Turismo · Viajes a medida, 8 idiomas', cat: 'turismo', url: 'https://vipexotictravel.com/' },
-  { img: 'port-fosque.webp',            n: 'Fosque',                     r: 'Servicios · Pilates Reformer',      cat: 'servicios',   url: 'https://fosque.com/' },
+  { img: 'port-learngroup.webp',        n: 'Learn Group App',            r: 'Educación · Escuela online de IA',  cat: 'educacion',   url: 'https://learngroupapp.com/', una: true },
   { img: 'port-einar.webp',             n: 'Einar CNC',                  r: 'Industria · CNC',                   cat: 'industria',   url: 'https://einarcnc.com.ar/' },
   { img: 'port-manos-expertas.webp',   n: 'Manos Expertas',             r: 'Servicios · Electricista 24 hs',    cat: 'servicios',   url: 'https://manosexpertas.com.ar/' },
   { img: 'port-place-vendome.webp',     n: 'Place Vendôme',              r: 'Inmobiliaria · Desarrollo premium', cat: 'otros',       url: 'https://placevendome.com.ar/' },
@@ -69,7 +57,6 @@ const PROYECTOS = [
   { img: 'port-el-sol.webp',            n: 'El Sol Panadería',           r: 'Gastronomía · Panadería',           cat: 'gastronomia', url: 'https://elsolpanaderiayconfiteria.com.ar/' },
   { img: 'port-tr3.webp',               n: 'TR3 Viajes y Turismo',       r: 'Turismo · Hotelería',               cat: 'turismo',     url: 'https://www.tr3viajesyturismo.com/' },
   { img: 'port-aldetallemotos.webp',    n: 'Al Detalle Motos',           r: 'Motos · Catálogo de accesorios',    cat: 'ecommerce',   url: 'https://aldetallemotos.vercel.app/' },
-  { img: 'port-enfocando-mentes.webp', n: 'Ailín Fernández',            r: 'Servicios · Consultoría y test online', cat: 'servicios', url: 'https://ailinfernandez.com/' },
   { img: 'port-digital-crams.webp',     n: 'Digital CRAMS',              r: 'Tecnología · Catálogo',             cat: 'tecnologia',  url: 'https://dcrams.com.ar/' },
   { img: 'port-thenosis.webp',          n: 'Thenosis',                   r: 'Servicios · Consultoría cross-border', cat: 'servicios', url: 'https://www.thenosis.com/' },
   { img: 'port-tecnico-clima.webp',     n: 'Técnico Clima',              r: 'Servicios · Gas y plomería',        cat: 'servicios',   url: 'https://tecnicoclima.com.ar/' },
@@ -91,504 +78,123 @@ const PROYECTOS = [
   { img: 'port-luxor-transfers.webp',   n: 'Luxor Transfers',            r: 'Turismo · Transfers',               cat: 'turismo',     url: 'https://luxortransfers.com.ar/' }
 ];
 
-/* ══════════════════════════════════════════════════════════════════════════
-   GRILLA
+const clave   = (p) => p.img.replace(/^port-|\.webp$/g, '');
+const detalle = (p) => p.r.split(' · ').pop();
+/* "Servicios, estudio jurídico", pero sin tocar nombres propios (Pilates Reformer) */
+const rubroYDetalle = (p) => {
+  const d = detalle(p);
+  return RUBROS[p.cat] + ', ' + (/\s[A-ZÁÉÍÓÚ]/.test(d) || /^[A-Z]{2}/.test(d) ? d : d[0].toLowerCase() + d.slice(1));
+};
+const plano = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-   Se arma en un fragment y se inserta de una: 34 appendChild sueltos son 34
-   recálculos de layout.
-   ══════════════════════════════════════════════════════════════════════════ */
-function grilla() {
-  const grid = $('#pfGrid');
-  if (!grid) return;
+/* ═══ GRILLA ═════════════════════════════════════════════════════════════ */
+const pf = $('#pf');
+pf.innerHTML = PROYECTOS.map((p, i) => {
+  const f = (t) => `trabajos/pila/${clave(p)}-${t}.webp`;
+  const img = (cls, t, w, h, alt = '') => `<img class="${cls}" src="${f(t)}" alt="${alt}" width="${w}" height="${h}" loading="lazy" decoding="async">`;
+  return `<a class="p${p.d ? ' es-dest' : ''}" href="${p.url}" target="_blank" rel="noopener" data-i="${i}" data-cat="${p.cat}">
+    ${img('p__mini', 'a', 900, 506)}
+    <span class="p__h"><b class="p__n">${p.n}</b><span class="p__r">${rubroYDetalle(p)}</span></span>
+    <span class="pila">${p.una ? '' : img('c atras', 'b', 900, 506)}${img('c frente', 'a', 900, 506, 'Captura del sitio de ' + p.n)}${p.una ? '' : img('m', 'm', 300, 649)}</span>
+    ${p.d ? `<span class="p__d">${p.d}</span>` : ''}<span class="oculto"> (abre el sitio en otra pestaña)</span>
+  </a>`;
+}).join('');
+const cards = [...pf.children];
 
-  const flecha =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" ' +
-    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
-    '<path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
-
-  const frag = document.createDocumentFragment();
-
-  PROYECTOS.forEach((p) => {
-    const a = document.createElement('a');
-    a.className = 'pf-card';
-    a.href = p.url;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.dataset.cat = p.cat;
-    /* El nombre y el rubro ya están en el epígrafe visible; lo que un lector
-       de pantalla no puede deducir es que el link sale a otro sitio. */
-    a.setAttribute('aria-label', p.n + ' — ' + p.r + ' (abre el sitio en otra pestaña)');
-
-    a.innerHTML =
-      '<img class="pf-card__img" src="trabajos/' + p.img + '" alt="Captura del sitio de ' + p.n + '"' +
-      ' loading="lazy" decoding="async" width="1600" height="900">' +
-      '<span class="pf-card__go">' + flecha + 'Ver sitio</span>' +
-      '<span class="pf-card__cap">' +
-        '<b class="pf-card__n">' + p.n + '</b>' +
-        '<i class="pf-card__r">' + RUBROS[p.cat] + ' · ' + p.r.split(' · ').pop() + '</i>' +
-      '</span>';
-
-    frag.appendChild(a);
-  });
-
-  grid.appendChild(frag);
+/* La pila se abre al entrar en pantalla */
+if (!QUIETO && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e, n) => {
+    if (!e.isIntersecting) return;
+    setTimeout(() => e.target.classList.remove('espera'), 80 + n * 60);
+    io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.pila').forEach((p) => { p.classList.add('espera'); io.observe(p); });
 }
 
-/* ══════════════════════════════════════════════════════════════════════════
-   FILTROS
-
-   Los botones salen de los rubros que REALMENTE tienen proyectos: si mañana
-   se va el último de gastronomía, el botón desaparece solo en vez de quedar
-   ofreciendo una categoría vacía.
-   ══════════════════════════════════════════════════════════════════════════ */
-function filtros() {
-  const bar  = $('#pfBar');
-  const grid = $('#pfGrid');
-  if (!bar || !grid) return;
-
-  const cuenta = (cat) =>
-    cat === 'all' ? PROYECTOS.length : PROYECTOS.filter((p) => p.cat === cat).length;
-
-  const usados = Object.keys(RUBROS).filter((c) => cuenta(c) > 0);
-
-  ['all'].concat(usados).forEach((cat, i) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'pf-f';
-    b.dataset.cat = cat;
-    b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
-    b.innerHTML = (cat === 'all' ? 'Todos' : RUBROS[cat]) +
-                  '<span class="pf-f__n">' + cuenta(cat) + '</span>';
-    bar.appendChild(b);
+/* Con el mouse encima, las capturas se van pasando */
+if (MOUSE && !QUIETO) cards.forEach((c) => {
+  const pila = $('.pila', c), ims = $$('.c', pila);
+  if (ims.length < 2) return;
+  let t;
+  const cambiar = () => ims.forEach((i) => { i.classList.toggle('frente'); i.classList.toggle('atras'); });
+  c.addEventListener('mouseenter', () => {
+    if (pf.dataset.vista !== 'fotos') return;
+    t = setInterval(() => { cambiar(); pila.classList.remove('pasa'); void pila.offsetWidth; pila.classList.add('pasa'); }, 1300);
   });
-
-  const vacio = $('#pfEmpty');
-  let actual = 'all';
-  let timer  = null;
-
-  bar.addEventListener('click', (e) => {
-    const btn = e.target.closest('.pf-f');
-    if (!btn || btn.dataset.cat === actual) return;
-    actual = btn.dataset.cat;
-
-    $$('.pf-f', bar).forEach((b) =>
-      b.setAttribute('aria-pressed', String(b === btn)));
-
-    const cards = $$('.pf-card', grid);
-    const entra = (el) => actual === 'all' || el.dataset.cat === actual;
-
-    /* Dos tiempos: primero se desvanece lo que se va (la clase), y recién
-       después se saca del flujo. Al revés la grilla pega un salto seco. */
-    cards.forEach((el) => { if (!entra(el)) el.classList.add('is-out'); });
-
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      let visibles = 0;
-      cards.forEach((el) => {
-        const va = entra(el);
-        el.hidden = !va;
-        el.classList.remove('is-out');
-        if (va) visibles++;
-      });
-      if (vacio) vacio.hidden = visibles > 0;
-      if (window.ScrollTrigger) ScrollTrigger.refresh();
-    }, REDUCED ? 0 : 240);
+  c.addEventListener('mouseleave', () => {
+    clearInterval(t); pila.classList.remove('pasa');
+    if (!ims[1].classList.contains('frente')) cambiar();
   });
+});
+
+/* ═══ RUBROS, BUSCADOR Y VISTAS ══════════════════════════════════════════ */
+let rubro = '', texto = '';
+const conCambio = (f) => (document.startViewTransition && !QUIETO ? document.startViewTransition(f) : f());
+const alInicio  = () => { const y = $('#dentro').offsetTop; if (scrollY > y) scrollTo({ top: y, behavior: 'instant' }); };
+
+function filtrar() {
+  let n = 0;
+  cards.forEach((c, i) => {
+    const p = PROYECTOS[i];
+    const ok = (!rubro || p.cat === rubro) && (!texto || plano([p.n, p.r, RUBROS[p.cat], clave(p)].join(' ')).includes(texto));
+    c.hidden = !ok; n += ok;
+  });
+  pf.classList.toggle('es-filtro', !!(rubro || texto));
+  pf.hidden = !n; $('#nada').hidden = n > 0;
+  $('#total').textContent = n; $('#totalTxt').textContent = n === 1 ? 'proyecto' : 'proyectos';
+  $('#rubroTxt').textContent = rubro ? RUBROS[rubro].toLowerCase() : 'todos';
+  $$('#rubrosIn button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.cat === rubro));
 }
 
-/* ══════════════════════════════════════════════════════════════════════════
-   CONTADORES del hero — el número sale de la lista, nunca escrito a mano
-   ══════════════════════════════════════════════════════════════════════════ */
-function contadores() {
-  const nEl = $('#pfN');
-  const rEl = $('#pfR');
-  const total  = PROYECTOS.length;
-  const rubros = new Set(PROYECTOS.map((p) => p.cat)).size;
+$('#rubrosIn').innerHTML = [['', 'Todos'], ...Object.entries(RUBROS)]
+  .map(([c, n]) => [c, n, c ? PROYECTOS.filter((p) => p.cat === c).length : PROYECTOS.length]).filter((x) => x[2])
+  .map(([c, n, q]) => `<button type="button" data-cat="${c}">${n}<small>${q}</small></button>`).join('');
 
-  if (rEl) rEl.textContent = rubros;
-  if (!nEl) return;
+const abrirRubros = (v) => { $('#rubros').hidden = !v; $('#btnRubro').setAttribute('aria-expanded', v); };
+$('#btnRubro').addEventListener('click', () => abrirRubros($('#rubros').hidden));
+$('#rubrosIn').addEventListener('click', (e) => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  rubro = b.dataset.cat; abrirRubros(false); alInicio(); conCambio(filtrar);
+});
+addEventListener('keydown', (e) => { if (e.key === 'Escape') abrirRubros(false); });
+$('#buscar').addEventListener('input', (e) => { texto = plano(e.target.value.trim()); alInicio(); filtrar(); });
+$('#limpiar').addEventListener('click', () => { rubro = texto = ''; $('#buscar').value = ''; conCambio(filtrar); });
+$$('.ctl__v button').forEach((b) => b.addEventListener('click', () => conCambio(() => {
+  pf.dataset.vista = b.dataset.vista;
+  $$('.ctl__v button').forEach((x) => x.setAttribute('aria-pressed', x === b));
+  $('#vuela').classList.remove('on'); alInicio();
+})));
+filtrar();
 
-  const poner = (v) => { nEl.textContent = v; nEl.dataset.t = v; };
-  if (REDUCED || !window.gsap) { poner(total); return; }
-
-  /* sube a los saltos, como el contador del preloader, y glitchea al llegar */
-  const obj = { v: 0 };
-  gsap.to(obj, {
-    v: total,
-    duration: 1.1,
-    ease: 'steps(9)',
-    onUpdate: () => poner(Math.round(obj.v)),
-    onComplete: () => { poner(total); nEl.classList.add('is-glitch'); }
-  });
-  nEl.addEventListener('animationend', (e) => { if (e.target === nEl) nEl.classList.remove('is-glitch'); });
-}
-
-/* ══════════════════════════════════════════════════════════════════════════
-   HEADER — igual que en la home: fondo con blur a los 80px + progreso
-   ══════════════════════════════════════════════════════════════════════════ */
-function header() {
-  ScrollTrigger.create({
-    start: 'top -80',
-    end: 99999,
-    toggleClass: { className: 'is-stuck', targets: '.hd' }
-  });
-
-  gsap.to('#hdProg', {
-    scaleX: 1,
-    ease: 'none',
-    scrollTrigger: { start: 0, end: 'max', scrub: .25 }
-  });
-}
-
-/* ══════════════════════════════════════════════════════════════════════════
-   REVEALS — el mismo desplazamiento corto de la home.
-
-   clearProps al terminar es obligatorio: si GSAP deja el transform en línea,
-   le gana al translateY(-3px) del hover y las tarjetas dejan de levantarse.
-   ══════════════════════════════════════════════════════════════════════════ */
-function reveals() {
-  $$('.pf-card').forEach((el) => {
-    gsap.from(el, {
-      y: 22,
-      opacity: 0,
-      duration: .8,
-      ease: 'expo.out',
-      clearProps: 'opacity,transform',
-      scrollTrigger: { trigger: el, start: 'top 94%' }
-    });
-  });
-
-  $$('.pf-end .eyebrow, .pf-end__t, .pf-end__d, .pf-end__acts, .ft__lock').forEach((el) => {
-    gsap.from(el, {
-      y: 26,
-      opacity: 0,
-      duration: .85,
-      ease: 'expo.out',
-      clearProps: 'opacity,transform',
-      scrollTrigger: { trigger: el, start: 'top 88%' }
-    });
-  });
-}
-
-/* ══════════════════════════════════════════════════════════════════════════
-   SHADER de las capturas — onda + separación de canales según la velocidad
-   del scroll.
-
-   Va en WebGL crudo y no con three.js. Dos razones: el sitio entero se
-   sostiene con GSAP y nada más, y meter 600 KB de librería para un split de
-   canales no se paga. (De paso: la versión anterior pedía
-   three@0.169/build/three.min.js, que devuelve 404 porque three sacó el build
-   UMD hace varias versiones. El efecto nunca llegó a correr.)
-
-   Cuatro cosas que NO son detalle:
-
-   1. La captura <img> queda VISIBLE debajo del canvas, no oculta. El navegador
-      aguanta unos 16 contextos WebGL vivos: con 34 tarjetas, esconder la
-      imagen significaba que al pasar ese tope las más viejas se quedaban en
-      blanco. Con la foto abajo, perder el contexto sólo cuesta el efecto.
-   2. Al salir de pantalla el contexto se DESTRUYE, no se pausa. Sin eso se
-      acumulan hasta el tope y el navegador empieza a matarlos solo, en el
-      orden que se le canta.
-   3. Abrir el sitio desde el disco deja las capturas como origen opaco y
-      texImage2D tira SecurityError — el mismo motivo por el que la obra del
-      pie viene precocinada en assets/arte.js. Por eso la subida de la textura
-      va adentro de un try: con file:// queda la foto y listo.
-   4. Abajo de 860px no se instancia nada: son 34 texturas sobre una GPU de
-      teléfono, justo donde peor se conecta. Mismo corte que el zoom del bento.
-   ══════════════════════════════════════════════════════════════════════════ */
-function shader() {
-  if (REDUCED || !window.gsap) return;
-  if (!matchMedia('(min-width: 861px)').matches) return;
-
-  /* Velocidad del scroll compartida por todas las tarjetas: un solo
-     ScrollTrigger para las 34, no uno por tarjeta. */
-  const vel = { v: 0, s: 0 };
-  const clamp = gsap.utils.clamp(-2000, 2000);
-
-  ScrollTrigger.create({
-    start: 0,
-    end: () => document.documentElement.scrollHeight - window.innerHeight,
-    onUpdate: (self) => {
-      const norm = clamp(self.getVelocity()) / 1000;
-      const str  = Math.min(1, Math.abs(norm));
-      if (str > Math.abs(vel.s)) {
-        vel.v = norm; vel.s = str;
-        gsap.to(vel, { v: 0, s: 0, duration: .8, ease: 'sine.inOut', overwrite: true });
-      }
-    }
-  });
-
-  /* El recorte "cover" se resuelve acá y no en CSS: el quad ocupa la tarjeta
-     entera y lo que se ajusta son las coordenadas de la textura. */
-  const VERT = `
-    attribute vec2 aPos;
-    varying vec2 vUv;
-    uniform vec2 uTexSize, uQuadSize;
-    void main() {
-      vec2 uv = aPos * 0.5 + 0.5;
-      float texR  = uTexSize.x / uTexSize.y;
-      float quadR = uQuadSize.x / uQuadSize.y;
-      vec2 s = vec2(1.0);
-      if (quadR > texR) { s.y = texR / quadR; } else { s.x = quadR / texR; }
-      vUv = uv * s + (1.0 - s) * 0.5;
-      gl_Position = vec4(aPos, 0.0, 1.0);
-    }`;
-
-  const FRAG = `
-    precision mediump float;
-    uniform sampler2D uTex;
-    uniform float uTime, uVel, uStr;
-    varying vec2 vUv;
-    void main() {
-      vec2  tc  = vUv;
-      float amt = 0.03 * uStr;
-      float t   = uTime * 0.8;
-      tc.y += sin((tc.x * 8.0) + t) * amt;
-      tc.x += cos((tc.y * 6.0) - t * 0.8) * amt * 0.6;
-      float d = sign(uVel);
-      float r = texture2D(uTex, tc + vec2( amt * 0.50 * d, 0.0)).r;
-      float g = texture2D(uTex, tc + vec2( amt * 0.25 * d, 0.0)).g;
-      float b = texture2D(uTex, tc + vec2(-amt * 0.35 * d, 0.0)).b;
-      gl_FragColor = vec4(r, g, b, 1.0);
-    }`;
-
-  function compilar(gl, tipo, src) {
-    const sh = gl.createShader(tipo);
-    gl.shaderSource(sh, src);
-    gl.compileShader(sh);
-    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
-      console.warn('[portfolio] shader:', gl.getShaderInfoLog(sh));
-      gl.deleteShader(sh);
-      return null;
-    }
-    return sh;
-  }
-
-  function montar(card) {
-    const img = $('.pf-card__img', card);
-    if (!img || !img.complete || !img.naturalWidth) return false;
-
-    const canvas = document.createElement('canvas');
-    canvas.className = 'pf-card__gl';
-
-    const gl = canvas.getContext('webgl', { alpha: true, antialias: false, depth: false });
-    if (!gl) return false;   /* sin WebGL queda la foto, que es exactamente lo mismo */
-
-    const vs = compilar(gl, gl.VERTEX_SHADER, VERT);
-    const fs = compilar(gl, gl.FRAGMENT_SHADER, FRAG);
-    if (!vs || !fs) return false;
-
-    const prog = gl.createProgram();
-    gl.attachShader(prog, vs); gl.attachShader(prog, fs);
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
-    gl.useProgram(prog);
-
-    const buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    const aPos = gl.getAttribLocation(prog, 'aPos');
-    gl.enableVertexAttribArray(aPos);
-    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
-
-    const tex = gl.createTexture();
-    gl.bindTexture(gl.TEXTURE_2D, tex);
-    /* la imagen viene de arriba hacia abajo y la textura de abajo hacia
-       arriba: sin esto la captura sale dada vuelta */
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
-    /* las capturas no son potencia de dos: sin CLAMP_TO_EDGE y sin mipmaps
-       WebGL devuelve negro */
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-
-    try {
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
-    } catch (e) {
-      /* file:// — origen opaco. Queda la foto sola, que es lo mismo. */
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
-      return false;
-    }
-
-    const uTex      = gl.getUniformLocation(prog, 'uTex');
-    const uTexSize  = gl.getUniformLocation(prog, 'uTexSize');
-    const uQuadSize = gl.getUniformLocation(prog, 'uQuadSize');
-    const uTime     = gl.getUniformLocation(prog, 'uTime');
-    const uVel      = gl.getUniformLocation(prog, 'uVel');
-    const uStr      = gl.getUniformLocation(prog, 'uStr');
-
-    gl.uniform1i(uTex, 0);
-    gl.uniform2f(uTexSize, img.naturalWidth, img.naturalHeight);
-
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const medir = () => {
-      const w = Math.max(card.clientWidth, 1);
-      const h = Math.max(card.clientHeight, 1);
-      canvas.width  = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.uniform2f(uQuadSize, w, h);
-    };
-    medir();
-    const ro = new ResizeObserver(medir);
-    ro.observe(card);
-
-    card.appendChild(canvas);
-
-    let t = 0;
-    const tick = (time, delta) => {
-      t += delta * 0.001;
-      gl.uniform1f(uTime, t);
-      gl.uniform1f(uVel, vel.v);
-      gl.uniform1f(uStr, vel.s);
-      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    };
-    gsap.ticker.add(tick);
-
-    card._gl = () => {
-      gsap.ticker.remove(tick);
-      ro.disconnect();
-      canvas.remove();
-      gl.deleteTexture(tex);
-      gl.deleteBuffer(buf);
-      gl.deleteProgram(prog);
-      gl.deleteShader(vs); gl.deleteShader(fs);
-      /* liberar el contexto a mano, no esperar al recolector: es justo lo que
-         mantiene la cuenta abajo del tope del navegador */
-      gl.getExtension('WEBGL_lose_context')?.loseContext();
-      card._gl = null;
-    };
-    return true;
-  }
-
-  /* ── Tope duro de contextos ──────────────────────────────────────────────
-     Salir de pantalla no alcanza como única baja. En un monitor grande entran
-     cuatro filas de tres y con el margen del observer se llegaba a 18 vivos a
-     la vez: por arriba de ~16 Chrome empieza a matar los más viejos por su
-     cuenta y aparecen tarjetas en blanco. Acá el desalojo lo decidimos
-     nosotros y se va SIEMPRE el más lejano del centro de la pantalla, que es
-     el que menos se está mirando. Quedarse sin efecto no se nota: abajo está
-     la foto. */
-  const TOPE = 10;
-  const vivos = new Set();
-
-  const distancia = (el) => {
-    const r = el.getBoundingClientRect();
-    return Math.abs((r.top + r.bottom) / 2 - window.innerHeight / 2);
+/* En la lista, la captura sigue al mouse */
+if (MOUSE) {
+  const vuela = $('#vuela'), [va, vm] = vuela.children;
+  let x = 0, y = 0, tx = 0, ty = 0, raf = 0;
+  const mover = () => {
+    x += (tx - x) * .16; y += (ty - y) * .16;
+    vuela.style.transform = `translate(${x}px,${y}px)`;
+    raf = Math.abs(tx - x) + Math.abs(ty - y) > .3 ? requestAnimationFrame(mover) : 0;
   };
-
-  const bajar = (card) => { card._gl?.(); vivos.delete(card); };
-
-  const alta = (card) => {
-    if (card._gl) return;
-    if (vivos.size >= TOPE) {
-      let lejano = null, max = -1;
-      vivos.forEach((c) => { const d = distancia(c); if (d > max) { max = d; lejano = c; } });
-      /* si el candidato a entrar está más lejos que el peor de los que ya
-         están, no vale la pena el cambio */
-      if (!lejano || max <= distancia(card)) return;
-      bajar(lejano);
+  pf.addEventListener('mousemove', (e) => {
+    const c = pf.dataset.vista === 'lista' && e.target.closest('.p');
+    if (!c) return;
+    tx = Math.min(e.clientX + 40, innerWidth - 450);
+    ty = Math.max(90, Math.min(e.clientY - 110, innerHeight - 280));
+    const p = PROYECTOS[c.dataset.i];
+    if (vuela.dataset.i !== c.dataset.i) {
+      vuela.dataset.i = c.dataset.i;
+      va.src = `trabajos/pila/${clave(p)}-a.webp`;
+      if (p.una) vm.removeAttribute('src'); else vm.src = `trabajos/pila/${clave(p)}-m.webp`;
     }
-    if (montar(card)) vivos.add(card);
-  };
-
-  const io = new IntersectionObserver((entradas) => {
-    entradas.forEach((e) => {
-      const card = e.target;
-      if (!e.isIntersecting) { bajar(card); return; }
-
-      const img = $('.pf-card__img', card);
-      /* con loading="lazy" la captura suele estar a mitad de camino cuando la
-         tarjeta asoma: se espera al load y recién ahí se monta */
-      if (img && !img.complete) img.addEventListener('load', () => alta(card), { once: true });
-      else alta(card);
-    });
-  }, { rootMargin: '80px 0px' });
-
-  $$('.pf-card').forEach((c) => io.observe(c));
-}
-
-/* ══════════════════════════════════════════════════════════════════════════
-   TITULAR — el mismo gesto que el título de la portada.
-
-   Cada tantos segundos una onda recorre "Proyectos" letra por letra (la
-   Archivo es variable y engorda un instante) y, cuando llega al final,
-   "reales." glitchea (clase .gx de style.css). A veces glitchea solo.
-   El h1 guarda la frase entera en aria-label; sin JS o con reduced-motion
-   queda el texto plano.
-   ══════════════════════════════════════════════════════════════════════════ */
-function titular() {
-  const h1 = $('#pfH1'), a = $('.pf-h1__a', h1), em = $('em', h1);
-  if (!h1 || !a || REDUCED || !window.gsap) return;
-
-  h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
-  const letras = [...a.textContent].map((ch) => {
-    const l = document.createElement('span');
-    l.className = 'pf-h1__l'; l.setAttribute('aria-hidden', 'true'); l.textContent = ch;
-    return l;
+    if (!vuela.classList.contains('on')) { x = tx; y = ty; vuela.classList.add('on'); }
+    raf ||= requestAnimationFrame(mover);
   });
-  a.replaceChildren(...letras);
-
-  const FV = (w) => `'wdth' 100, 'wght' ${w}`;
-  const quieto = () => document.hidden || scrollY > innerHeight * .5;
-  const glitch = () => {
-    if (!em || quieto()) return;
-    em.classList.remove('is-glitch'); void em.offsetWidth; em.classList.add('is-glitch');
-  };
-  em?.addEventListener('animationend', (e) => { if (e.target === em) em.classList.remove('is-glitch'); });
-  const onda = () => {
-    if (quieto()) return;
-    letras.forEach((el, i) => {
-      gsap.timeline({ delay: i * .055 })
-        .fromTo(el, { fontVariationSettings: FV(330) }, { fontVariationSettings: FV(540), duration: .16, ease: 'power2.out' })
-        .to(el, { fontVariationSettings: FV(330), duration: .42, ease: 'power2.inOut', clearProps: 'fontVariationSettings' });
-    });
-    setTimeout(glitch, letras.length * 55 + 120);
-  };
-  const agendar = () => setTimeout(() => { onda(); agendar(); }, 6500 + Math.random() * 2500);
-  setTimeout(() => { onda(); agendar(); }, 1400);
-  const suelto = () => setTimeout(() => { glitch(); suelto(); }, 3800 + Math.random() * 3200);
-  suelto();
-  window.__pfTitular = { onda, glitch, letras: letras.length };
+  pf.addEventListener('mouseleave', () => vuela.classList.remove('on'));
 }
 
-/* ══════════════════════════════════════════════════════════════════════════
-   VARIOS
-   ══════════════════════════════════════════════════════════════════════════ */
-function setYear() {
-  const y = $('#year');
-  if (y) y.textContent = new Date().getFullYear();
-}
-
-/* ══════════════════════════════════════════════════════════════════════════
-   INIT
-
-   Primero lo que tiene que andar SIEMPRE (grilla, filtros, contadores) y
-   recién después lo que depende de GSAP. Si el CDN no llegó, la página ya
-   quedó armada y navegable unas líneas más arriba.
-   ══════════════════════════════════════════════════════════════════════════ */
-function init() {
-  setYear();
-  grilla();
-  filtros();
-  contadores();
-
-  if (!window.gsap || !window.ScrollTrigger) {
-    console.warn('[portfolio] GSAP no cargó: la página queda sin animaciones.');
-    return;
-  }
-  gsap.registerPlugin(ScrollTrigger);
-
-  header();
-  titular();
-
-  if (REDUCED) return;   /* el resto es adorno y ya está todo visible */
-
-  reveals();
-  shader();
-
-  document.fonts?.ready.then(() => ScrollTrigger.refresh());
-}
-
-init();
+/* El título de la barra se achica al pegarse arriba */
+const barra = () => $('#cab').classList.toggle('es-chica', scrollY > $('#dentro').offsetTop + 30);
+addEventListener('scroll', barra, { passive: true });
+barra();
+$('#year').textContent = new Date().getFullYear();

@@ -33,9 +33,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@200..700&display=swap">
 
 <!-- El sistema visual entero viene de la hoja de la home. portfolio.css sólo
-     agrega la grilla, los filtros y el titular. -->
+     agrega lo de esta página. -->
 <link rel="stylesheet" href="../css/style.css">
 <link rel="stylesheet" href="portfolio.css">
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('viva');</script>
 </head>
 
 <body class="pf-page">
@@ -61,101 +62,58 @@
       WhatsApp
     </a>
   </div>
-  <i class="hd__prog" id="hdProg" aria-hidden="true"></i>
 </header>
 
 <main id="main">
-
-<!-- ═══════════════════════════════════════════════════════════════════════
-     HERO — el mismo lenguaje de la portada: el título con la onda letra por
-     letra y la cursiva en rojo que glitchea, y la cantidad de proyectos en
-     grande, como el contador del preloader. El número sale de portfolio.js.
-     ═══════════════════════════════════════════════════════════════════════ -->
-<section class="pf-hero">
-  <i class="pf-hero__grain" aria-hidden="true"></i>
-  <div class="wrap pf-hero__in">
-    <div class="pf-hero__txt">
-      <p class="eyebrow"><i class="dot"></i>Portfolio</p>
-
-      <h1 class="pf-h1" id="pfH1"><span class="pf-h1__a">Proyectos</span> <em class="gx" data-t="reales.">reales.</em></h1>
-
-      <p class="pf-hero__sub">Todos publicados y andando. Cada uno tiene su link:
-        <b>entrá y miralos</b>, que es la única forma honesta de mostrar un sitio.</p>
-
-      <ul class="pf-meta">
-        <li><b id="pfR">8</b> rubros</li>
-        <li>Buenos Aires</li>
-      </ul>
+  <section class="portal" id="portal" aria-labelledby="tit">
+    <div class="portal__fijo">
+      <canvas id="cifra" aria-hidden="true"></canvas>
+      <h1 class="portal__t" id="tit"><span class="oculto" id="cantidad">50 </span>proyectos <em>reales.</em></h1>
+      <p class="portal__p">Todos publicados. Entrá por el cero y miralos.</p>
     </div>
-
-    <p class="pf-big"><b class="gx" id="pfN" data-t="36">36</b> <span>proyectos<br>publicados</span></p>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════════════════
-     FILTROS — pegados abajo del header.
-     ═══════════════════════════════════════════════════════════════════════ -->
-<div class="pf-bar">
-  <div class="wrap">
-    <div class="pf-bar__in" id="pfBar" role="group" aria-label="Filtrar por rubro"></div>
-  </div>
-</div>
-
-<!-- ═══════════════════════════════════════════════════════════════════════
-     GRILLA — la arma el JS desde el array de portfolio.js.
-     ═══════════════════════════════════════════════════════════════════════ -->
-<div class="wrap">
-  <div class="pf-grid" id="pfGrid"></div>
-  <p class="pf-empty" id="pfEmpty" hidden>No hay proyectos en este rubro.</p>
-</div>
-
-<!-- ═══════════════════════════════════════════════════════════════════════
-     CIERRE
-     ═══════════════════════════════════════════════════════════════════════ -->
-<section class="pf-end">
-  <div class="wrap">
-    <p class="eyebrow"><i class="dot"></i>El siguiente</p>
-    <h2 class="pf-end__t">Contame qué necesitás<br>y te digo <em>cómo lo haría.</em></h2>
-    <p class="pf-end__d">Sin compromiso y sin vueltas: me escribís, lo charlamos y te paso
-      una propuesta concreta con plazo y precio.</p>
-    <div class="pf-end__acts">
-      <a class="btn btn--solid" href="https://wa.me/5491130011145?text=Hola%20Lautaro%2C%20vi%20tu%20portfolio%20y%20quiero%20cotizar%20un%20sitio." target="_blank" rel="noopener">Escribime por WhatsApp</a>
-      <a class="btn btn--ghost" href="/#servicios">Ver qué hago</a>
+  </section>
+  <div class="dentro" id="dentro">
+  <div class="cab" id="cab">
+    <div class="wrap cab__in">
+      <h2 class="cab__t"><span id="total"></span> <span id="totalTxt">proyectos</span></h2>
+      <div class="ctl">
+        <div class="ctl__v" role="group" aria-label="Cómo verlos">
+          <button type="button" data-vista="fotos" aria-pressed="true">Fotos</button>
+          <button type="button" data-vista="lista" aria-pressed="false">Lista</button>
+        </div>
+        <button type="button" class="ctl__r" id="btnRubro" aria-expanded="false" aria-controls="rubros">Rubro: <span id="rubroTxt">todos</span></button>
+        <input class="ctl__b" id="buscar" type="search" placeholder="Buscar" aria-label="Buscar un proyecto" autocomplete="off">
+      </div>
     </div>
+    <div class="rubros" id="rubros" hidden><div class="wrap rubros__in" id="rubrosIn"></div></div>
   </div>
-</section>
 
+  <div class="wrap">
+    <div class="pf" id="pf" data-vista="fotos"></div>
+    <p class="nada" id="nada" hidden>No hay ningún proyecto con esa búsqueda. <button type="button" id="limpiar">Ver todos</button></p>
+  </div>
+
+  </div>
+  <section class="pie" id="pie">
+    <div class="wrap pie__arriba">
+      <h2 class="pie__t">El próximo<br>es <em>el tuyo.</em></h2>
+      <div class="pie__d"><p>Contame qué necesitás y te digo cómo lo haría, con plazo y precio.</p>
+      <a class="btn pie__b" href="https://wa.me/5491130011145?text=Hola%20Lautaro%2C%20vi%20tu%20portfolio%20y%20quiero%20cotizar%20un%20sitio." target="_blank" rel="noopener">Escribime por WhatsApp</a></div>
+    </div>
+    <canvas id="pila" aria-hidden="true"></canvas>
+    <p class="pie__firma" id="firma" aria-hidden="true">Lautaro <em>Mendez.</em></p>
+    <footer class="wrap pie__bar"><p>© <span id="year">2026</span> Lautaro Mendez, Buenos Aires</p>
+      <nav aria-label="Pie"><a href="/">Inicio</a><a href="/#servicios">Servicios</a><a href="https://www.instagram.com/lautaromendez" target="_blank" rel="noopener">Instagram</a></nav></footer>
+  </section>
 </main>
+<div class="vuela" id="vuela" aria-hidden="true"><img alt=""><img alt=""></div>
 
-<!-- ═══════════════════════════════════════════════════════════════════════
-     FOOTER — el mismo bloque tipográfico de la home, sin la obra en trama
-     de puntos: ese canvas cierra la portada, no una subpágina.
-     ═══════════════════════════════════════════════════════════════════════ -->
-<footer class="ft">
-  <div class="wrap ft__in">
-    <div class="ft__lock" aria-hidden="true">
-      <span class="lock lock--ft"><span class="lock__a">Lautaro</span><span class="lock__b">Mendez.</span></span>
-    </div>
-    <div class="ft__bar">
-      <p>© <span id="year">2026</span> Lautaro Mendez · Buenos Aires</p>
-      <nav class="ft__nav" aria-label="Pie">
-        <a href="/#servicios">Servicios</a>
-        <a href="/">Inicio</a>
-        <a href="https://www.instagram.com/lautaromendez" target="_blank" rel="noopener">Instagram</a>
-        <a href="/#contacto">Contacto</a>
-      </nav>
-    </div>
-  </div>
-</footer>
-
-<!-- ═══ GSAP 3.15 desde jsDelivr, igual que la home ════════════════════════
-     El shader de las capturas va en WebGL crudo, adentro de portfolio.js: no
-     hay three.js ni ninguna otra librería. Si GSAP no llega, la página queda
-     armada y navegable, sin animaciones.
-     ═══════════════════════════════════════════════════════════════════════ -->
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<!-- Sin GSAP: la página no lo necesita. matter.js es la física de la pila del
+     pie. Si escenas.js no llega, quedan el título, la grilla y el pie. -->
 <script src="portfolio.js"></script>
+<script src="matter.min.js"></script>
+<script src="cifras.js"></script>
+<script src="escenas.js" onerror="document.documentElement.classList.remove('viva')"></script>
 <!-- El mismo píxel que la home: mismo archivo, mismo ID -->
 <script src="../js/pixel.js" defer></script>
 <!-- GA4. Mismo criterio que el píxel: el ID vive en el archivo. -->
