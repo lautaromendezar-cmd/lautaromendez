@@ -41,8 +41,11 @@
   let noTocarHasta = 0;   /* tapa el segundo toque de un doble toque */
   let timerAvance = 0;
 
+  /* Fuera del dominio real (pruebas) no se cuenta en Meta ni se carga en la planilla */
+  const REAL = location.hostname === 'lautaromendez.com.ar';
+
   const meta = (tipo, evento, datos, opciones) => {
-    try { if (window.fbq) fbq(tipo, evento, datos, opciones); } catch (e) { /* un bloqueador no frena el contacto */ }
+    try { if (REAL && window.fbq) fbq(tipo, evento, datos, opciones); } catch (e) { /* un bloqueador no frena el contacto */ }
   };
 
   /* GA4: el embudo del formulario, paso por paso, con el anuncio que trajo a
@@ -125,6 +128,14 @@
     fin.focus({ preventScroll: true });
   };
 
+  /* Primera respuesta, sea la que sea: desde enero la primera pregunta es de tocar */
+  const inicio = () => {
+    if (iniciado) return;
+    iniciado = true;
+    meta('trackCustom', 'CotizarInicio');
+    ga('cotizar_inicio');
+  };
+
   const seguirTexto = (nombre) => {
     if (valor(nombre).length < TEXTOS[nombre].min) {
       err.textContent = TEXTOS[nombre].error;
@@ -132,7 +143,6 @@
       $(nombre).focus();
       return;
     }
-    if (!iniciado) { iniciado = true; meta('trackCustom', 'CotizarInicio'); ga('cotizar_inicio'); }
     adelante(actual + 1);
   };
 
@@ -165,6 +175,7 @@
     noTocarHasta = Infinity;
     clearTimeout(timerAvance);
     timerAvance = setTimeout(() => {
+      inicio();
       if (queda(name, value)) return descartar();
       adelante(actual + 1);
     }, 180);
@@ -175,6 +186,7 @@
     if (e.key !== 'Enter' || e.target.type !== 'radio') return;
     e.preventDefault();
     e.target.checked = true;
+    inicio();
     if (queda(e.target.name, e.target.value)) return descartar();
     adelante(actual + 1);
   });
@@ -247,7 +259,7 @@
       ga('formulario_enviado', { value: valorLead, currency: 'ARS', presupuesto: valor('precio'), tiempo: valor('tiempo') });
     }
     /* Queda en la planilla aunque después no toque enviar en WhatsApp */
-    try {
+    if (REAL) try {
       let origen = '';
       try { origen = (JSON.parse(localStorage.getItem('lm_origen') || 'null') || {}).v || ''; } catch (e3) { /* modo privado */ }
       const datos = JSON.stringify({

@@ -208,10 +208,9 @@
 
   /* Cards de precios: la del medio se adelanta, las de los lados llegan después */
   gsap.utils.toArray('.plan').forEach((p, i) => {
-    gsap.from(p, { y: [90, 30, 110][i], rotation: [-1.5, 0, 1.5][i], opacity: 0, ease: 'power2.out',
+    gsap.from(p, { y: [90, 30, 110, 60][i], rotation: [-1.5, 0, 1.5, 0][i], opacity: 0, ease: 'power2.out',
       scrollTrigger: { trigger: '.planes', start: 'top 85%', end: 'top 35%', scrub: .5 } });
   });
-  viaja('.plan--d', -36);
 
   /* Pasos y preguntas: entran en cascada */
   gsap.from('.pasos li', { y: 60, opacity: 0, stagger: .12, ease: 'power2.out',
@@ -222,9 +221,6 @@
 
   /* Texto grande: además de encenderse, se desplaza más lento que la página */
   viaja('#t2', 70);
-
-  /* Rubros en celular: cada web sube un poco más rápido que su nombre */
-  mm.add('(max-width: 899px)', () => { viaja('.r img', 28); });
 
   /* Cierre: el campo de webs flota y el titular se acerca */
   /* La imagen del cierre: se acerca con el scroll y sigue al puntero o al celular */
